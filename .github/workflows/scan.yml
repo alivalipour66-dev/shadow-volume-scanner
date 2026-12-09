@@ -2,9 +2,10 @@
 name: Shadow Volume Scanner
 
 on:
+  push:
+  workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
-  workflow_dispatch:
 
 permissions:
   contents: read
