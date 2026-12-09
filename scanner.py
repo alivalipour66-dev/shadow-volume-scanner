@@ -5,6 +5,7 @@ import requests
 
 TOOBIT = "https://api.toobit.com"
 COINGECKO = "https://api.coingecko.com/api/v3"
+
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
@@ -13,30 +14,52 @@ DAYS_TO_AVERAGE = 7
 TIMEOUT = 20
 
 session = requests.Session()
-session.headers.update({"User-Agent": "ShadowVolumeScanner/1.0"})
+session.headers.update({
+    "User-Agent": "ShadowVolumeScanner/1.0"
+})
 
 
 def get_json(url, params=None):
-    response = session.get(url, params=params, timeout=TIMEOUT)
+    response = session.get(
+        url,
+        params=params,
+        timeout=TIMEOUT
+    )
     response.raise_for_status()
     return response.json()
 
 
 def send_telegram(message):
     if not TELEGRAM_TOKEN or not CHAT_ID:
-        raise RuntimeError("Telegram secrets are not configured.")
+        raise RuntimeError(
+            "Telegram secrets are not configured."
+        )
 
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    url = (
+        f"https://api.telegram.org/"
+        f"bot{TELEGRAM_TOKEN}/sendMessage"
+    )
+
     response = session.post(
         url,
-        data={"chat_id": CHAT_ID, "text": message},
+        data={
+            "chat_id": CHAT_ID,
+            "text": message
+        },
         timeout=TIMEOUT
     )
+
+    print("Telegram status:", response.status_code)
+    print("Telegram response:", response.text)
+
     response.raise_for_status()
 
 
 def load_spot_tickers():
-    info = get_json(f"{TOOBIT}/api/v1/exchangeInfo")
+    info = get_json(
+        f"{TOOBIT}/api/v1/exchangeInfo"
+    )
+
     symbols = info.get("symbols", [])
 
     spot_pairs = {
@@ -47,13 +70,16 @@ def load_spot_tickers():
         and item.get("symbol")
     }
 
-    tickers = get_json(f"{TOOBIT}/quote/v1/ticker/24hr")
+    tickers = get_json(
+        f"{TOOBIT}/quote/v1/ticker/24hr"
+    )
 
     if isinstance(tickers, dict):
         tickers = [tickers]
 
     return [
-        ticker for ticker in tickers
+        ticker
+        for ticker in tickers
         if ticker.get("s") in spot_pairs
     ]
 
@@ -72,6 +98,7 @@ def load_global_market_data():
                 "sparkline": "false"
             }
         )
+
         coins.extend(data)
         time.sleep(1)
 
@@ -79,11 +106,14 @@ def load_global_market_data():
 
     for coin in coins:
         symbol = coin.get("symbol", "").upper()
+
         if not symbol:
             continue
-        by_symbol.setdefault(symbol, []).append(coin)
 
-    # Ambiguous symbols are deliberately excluded.
+        by_symbol.setdefault(
+            symbol, []
+        ).append(coin)
+
     return {
         symbol: items[0]
         for symbol, items in by_symbol.items()
@@ -101,7 +131,6 @@ def get_volume_spike(symbol, current_volume):
         }
     )
 
-    # Exclude the current, possibly incomplete daily candle.
     completed = candles[:-1]
 
     if not completed:
@@ -125,21 +154,31 @@ def get_volume_spike(symbol, current_volume):
 
 def main():
     if not TELEGRAM_TOKEN or not CHAT_ID:
-        raise RuntimeError("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.")
+        raise RuntimeError(
+            "Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID."
+        )
 
     print("Loading Toobit Spot markets...")
+
     tickers = load_spot_tickers()
 
     print("Loading global market data...")
+
     global_data = load_global_market_data()
 
     alerts = []
 
     for ticker in tickers:
         symbol = ticker.get("s", "")
-        base = symbol[:-4] if symbol.endswith("USDT") else ""
+
+        base = (
+            symbol[:-4]
+            if symbol.endswith("USDT")
+            else ""
+        )
 
         coin = global_data.get(base)
+
         if not coin:
             continue
 
@@ -155,10 +194,18 @@ def main():
             continue
 
         try:
-            current_volume = float(ticker.get("qv", 0))
-            price_change = float(ticker.get("pcp", 0))
+            current_volume = float(
+                ticker.get("qv", 0)
+            )
 
-            spike = get_volume_spike(symbol, current_volume)
+            price_change = float(
+                ticker.get("pcp", 0)
+            )
+
+            spike = get_volume_spike(
+                symbol,
+                current_volume
+            )
 
             if spike is None:
                 spike_text = "Not available"
@@ -187,7 +234,9 @@ def main():
         for alert in alerts:
             send_telegram(alert)
             time.sleep(1)
+
         print(f"Sent {len(alerts)} alert(s).")
+
     else:
         print("No matching coins found.")
 
