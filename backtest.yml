@@ -1,0 +1,35 @@
+
+name: EMA200 Backtest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run EMA200 Backtest
+        run: python backtest_ema200.py
+
+      - name: Upload trade results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ema200-backtest-results
+          path: ema200_trades.csv
+          if-no-files-found: warn
