@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "next_number": 2,
+  "next_number": 3,
   "signals": {
     "XDP": {
       "number": 1,
@@ -18,6 +18,23 @@
         "onchain_liquidity": 0.0,
         "chains": []
       }
+    },
+    "AUXR": {
+      "number": 2,
+      "metrics": {
+        "base": "AUXR",
+        "symbol": "AUXRUSDT",
+        "ratio": 5.82677614885819,
+        "price_change": -0.0021,
+        "current_volume": 225750.15651826,
+        "daily_spike": 1.0806016493562367,
+        "hourly_spike": 1.975908877294141,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": []
+      }
     }
   },
   "platform_cache": {
@@ -25,6 +42,12 @@
       "time": 1796897353.0513072,
       "platforms": {
         "base": "0x07b3d902783c3c12b077508c3b5c00113d1291d0"
+      }
+    },
+    "auxite-resrve": {
+      "time": 1796897651.2049675,
+      "platforms": {
+        "base": "0xb145b8e9c02193d55454f534f917cabe704fa042"
       }
     }
   }
