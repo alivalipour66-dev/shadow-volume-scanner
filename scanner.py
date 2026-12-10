@@ -2,11 +2,12 @@
 import os
 import json
 import time
+import math
 import requests
-
 from pathlib import Path
 from datetime import datetime, timezone
 
+# Shadow Volume Scanner 3.0
 TOOBIT = "https://api.toobit.com"
 COINGECKO = "https://api.coingecko.com/api/v3"
 DEXSCREENER = "https://api.dexscreener.com"
@@ -15,6 +16,8 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 RATIO_LIMIT = 2.0
+MIN_SIGNAL_SCORE = 60.0
+MIN_SCORE_COVERAGE = 50.0
 DAYS_TO_AVERAGE = 7
 MAX_ONCHAIN_CHECKS = 10
 MIN_POOL_LIQUIDITY_USD = 10000
@@ -25,21 +28,19 @@ STATE_FILE = Path("scanner_state.json")
 NETWORKS = {
     "ethereum": "ethereum",
     "binance-smart-chain": "bsc",
-    "solana": "solana"
+    "solana": "solana",
 }
 
+# Optional manual CoinGecko ID overrides for verified symbols.
+# Example: {"ABC": "verified-coingecko-coin-id"}
+COINGECKO_ID_OVERRIDES = {}
+
 session = requests.Session()
-session.headers.update({
-    "User-Agent": "ShadowVolumeScanner/2.1"
-})
+session.headers.update({"User-Agent": "ShadowVolumeScanner/3.0"})
 
 
 def get_json(url, params=None):
-    response = session.get(
-        url,
-        params=params,
-        timeout=TIMEOUT
-    )
+    response = session.get(url, params=params, timeout=TIMEOUT)
     response.raise_for_status()
     return response.json()
 
@@ -50,70 +51,60 @@ def today_utc():
 
 def load_state():
     today = today_utc()
-
     default = {
         "date": today,
         "next_number": 1,
         "signals": {},
-        "platform_cache": {}
+        "platform_cache": {},
     }
 
     if not STATE_FILE.exists():
         return default
 
     try:
-        with STATE_FILE.open("r", encoding="utf-8") as file:
-            state = json.load(file)
+        with STATE_FILE.open("r", encoding="utf-8") as f:
+            state = json.load(f)
 
         if not isinstance(state, dict):
             return default
 
         if state.get("date") != today:
-            state["date"] = today
-            state["next_number"] = 1
-            state["signals"] = {}
+            state = {
+                "date": today,
+                "next_number": 1,
+                "signals": {},
+                "platform_cache": state.get("platform_cache", {}),
+            }
 
         state.setdefault("next_number", 1)
         state.setdefault("signals", {})
         state.setdefault("platform_cache", {})
-
         return state
 
-    except Exception as error:
-        print("State loading error:", error)
+    except Exception as exc:
+        print("State loading error:", exc)
         return default
 
 
 def save_state(state):
-    temporary = Path("scanner_state.tmp")
+    tmp = Path("scanner_state.tmp")
 
-    with temporary.open("w", encoding="utf-8") as file:
-        json.dump(
-            state,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
+    with tmp.open("w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
 
-    temporary.replace(STATE_FILE)
+    tmp.replace(STATE_FILE)
 
 
 def send_telegram(message):
     if not TELEGRAM_TOKEN or not CHAT_ID:
         raise RuntimeError("Telegram secrets are missing.")
 
-    url = (
-        f"https://api.telegram.org/"
-        f"bot{TELEGRAM_TOKEN}/sendMessage"
-    )
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
 
     response = session.post(
         url,
-        data={
-            "chat_id": CHAT_ID,
-            "text": message
-        },
-        timeout=TIMEOUT
+        data={"chat_id": CHAT_ID, "text": message},
+        timeout=TIMEOUT,
     )
 
     response.raise_for_status()
@@ -123,9 +114,7 @@ def send_telegram(message):
 
 
 def load_spot_tickers():
-    info = get_json(
-        f"{TOOBIT}/api/v1/exchangeInfo"
-    )
+    info = get_json(f"{TOOBIT}/api/v1/exchangeInfo")
 
     spot_pairs = {
         item["symbol"]
@@ -135,9 +124,7 @@ def load_spot_tickers():
         and item.get("symbol")
     }
 
-    tickers = get_json(
-        f"{TOOBIT}/quote/v1/ticker/24hr"
-    )
+    tickers = get_json(f"{TOOBIT}/quote/v1/ticker/24hr")
 
     if isinstance(tickers, dict):
         tickers = [tickers]
@@ -159,27 +146,54 @@ def load_global_market_data():
                 "order": "volume_desc",
                 "per_page": 250,
                 "page": page,
-                "sparkline": "false"
-            }
+                "sparkline": "false",
+            },
         )
 
         coins.extend(data)
         time.sleep(1)
 
-    by_symbol = {}
+    grouped = {}
 
     for coin in coins:
-        symbol = coin.get("symbol", "").upper()
+        symbol = str(coin.get("symbol", "")).upper()
 
         if symbol:
-            by_symbol.setdefault(symbol, []).append(coin)
+            grouped.setdefault(symbol, []).append(coin)
 
-    # Exclude ambiguous symbols to reduce incorrect matching.
-    return {
+    # Unique symbols reduce ambiguity but do not prove token identity.
+    result = {
         symbol: items[0]
-        for symbol, items in by_symbol.items()
+        for symbol, items in grouped.items()
         if len(items) == 1
     }
+
+    for symbol, coin_id in COINGECKO_ID_OVERRIDES.items():
+        data = get_json(
+            f"{COINGECKO}/coins/{coin_id}",
+            params={
+                "localization": "false",
+                "tickers": "false",
+                "market_data": "true",
+                "community_data": "false",
+                "developer_data": "false",
+                "sparkline": "false",
+            },
+        )
+
+        md = data.get("market_data", {})
+
+        result[symbol.upper()] = {
+            "id": data.get("id"),
+            "name": data.get("name"),
+            "symbol": data.get("symbol"),
+            "market_cap": (md.get("market_cap") or {}).get("usd"),
+            "total_volume": (md.get("total_volume") or {}).get("usd"),
+        }
+
+        time.sleep(1)
+
+    return result
 
 
 def get_volume_statistics(symbol, current_volume):
@@ -188,19 +202,19 @@ def get_volume_statistics(symbol, current_volume):
         params={
             "symbol": symbol,
             "interval": "1d",
-            "limit": DAYS_TO_AVERAGE + 1
-        }
+            "limit": DAYS_TO_AVERAGE + 1,
+        },
     )
 
-    completed_daily = daily[:-1]
-
+    completed_daily = daily[:-1] if len(daily) > 1 else []
     daily_average = None
     daily_spike = None
 
     if completed_daily:
         volumes = [
-            float(candle[7])
-            for candle in completed_daily[-DAYS_TO_AVERAGE:]
+            float(c[7])
+            for c in completed_daily[-DAYS_TO_AVERAGE:]
+            if len(c) > 7
         ]
 
         if volumes:
@@ -214,37 +228,37 @@ def get_volume_statistics(symbol, current_volume):
         params={
             "symbol": symbol,
             "interval": "1h",
-            "limit": 26
-        }
+            "limit": 26,
+        },
     )
 
-    completed_hourly = hourly[:-1]
+    completed_hourly = hourly[:-1] if len(hourly) > 1 else []
     hourly_spike = None
 
     if len(completed_hourly) >= 25:
         last_hour_volume = float(completed_hourly[-1][7])
 
-        previous_volumes = [
-            float(candle[7])
-            for candle in completed_hourly[-25:-1]
+        previous = [
+            float(c[7])
+            for c in completed_hourly[-25:-1]
+            if len(c) > 7
         ]
 
-        average_hour = sum(previous_volumes) / len(previous_volumes)
+        if previous:
+            average_hour = sum(previous) / len(previous)
 
-        if average_hour > 0:
-            hourly_spike = last_hour_volume / average_hour
+            if average_hour > 0:
+                hourly_spike = last_hour_volume / average_hour
 
     return {
         "daily_average": daily_average,
         "daily_spike": daily_spike,
-        "hourly_spike": hourly_spike
+        "hourly_spike": hourly_spike,
     }
-
 
 def get_coin_platforms(coin_id, state):
     cache = state["platform_cache"]
     cached = cache.get(coin_id)
-
     now = time.time()
 
     if cached and now - cached.get("time", 0) < 7 * 86400:
@@ -258,15 +272,15 @@ def get_coin_platforms(coin_id, state):
             "market_data": "false",
             "community_data": "false",
             "developer_data": "false",
-            "sparkline": "false"
-        }
+            "sparkline": "false",
+        },
     )
 
     platforms = data.get("platforms", {})
 
     cache[coin_id] = {
         "time": now,
-        "platforms": platforms
+        "platforms": platforms,
     }
 
     return platforms
@@ -280,7 +294,7 @@ def get_onchain_data(coin_id, state):
         "liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
-        "checked": True
+        "checked": True,
     }
 
     platforms = get_coin_platforms(coin_id, state)
@@ -293,8 +307,7 @@ def get_onchain_data(coin_id, state):
 
         try:
             pairs = get_json(
-                f"{DEXSCREENER}/token-pairs/v1/"
-                f"{dex_chain}/{address}"
+                f"{DEXSCREENER}/token-pairs/v1/{dex_chain}/{address}"
             )
 
             if not isinstance(pairs, list):
@@ -307,30 +320,24 @@ def get_onchain_data(coin_id, state):
                 base_token = pair.get("baseToken") or {}
                 quote_token = pair.get("quoteToken") or {}
 
-                base_address = (
+                base_address = str(
                     base_token.get("address") or ""
                 ).lower()
 
-                quote_address = (
+                quote_address = str(
                     quote_token.get("address") or ""
                 ).lower()
 
-                target_address = address.lower()
-
-                target_is_base = (
-                    base_address == target_address
-                )
-
-                target_is_quote = (
-                    quote_address == target_address
-                )
+                target = address.lower()
+                target_is_base = base_address == target
+                target_is_quote = quote_address == target
 
                 if not target_is_base and not target_is_quote:
                     continue
 
-                pair_address = pair.get("pairAddress", "")
+                pair_address = pair.get("pairAddress")
 
-                if pair_address in seen_pairs:
+                if not pair_address or pair_address in seen_pairs:
                     continue
 
                 seen_pairs.add(pair_address)
@@ -339,20 +346,15 @@ def get_onchain_data(coin_id, state):
                     (pair.get("liquidity") or {}).get("usd") or 0
                 )
 
-                # Ignore pools below the minimum liquidity.
                 if liquidity < MIN_POOL_LIQUIDITY_USD:
                     continue
 
                 volume = pair.get("volume") or {}
-                transactions = pair.get("txns") or {}
-                hour = transactions.get("h1") or {}
+                hour = (pair.get("txns") or {}).get("h1") or {}
 
                 buys = int(hour.get("buys") or 0)
                 sells = int(hour.get("sells") or 0)
 
-                # DEX Screener buy/sell direction is based
-                # on the pair's base token.
-                # Reverse it when our token is quote token.
                 if target_is_quote:
                     buys, sells = sells, buys
 
@@ -370,10 +372,10 @@ def get_onchain_data(coin_id, state):
             if chain_found:
                 result["chains"].append(dex_chain)
 
-        except Exception as error:
+        except Exception as exc:
             print(
                 f"DEX error for {coin_id} on {dex_chain}:",
-                error
+                exc
             )
 
         time.sleep(0.2)
@@ -387,142 +389,253 @@ def get_metrics(ticker, coin, onchain):
 
     current_volume = float(ticker.get("qv") or 0)
     price_change = float(ticker.get("pcp") or 0)
-
     market_cap = float(coin.get("market_cap") or 0)
     global_volume = float(coin.get("total_volume") or 0)
 
     if market_cap <= 0:
         return None
 
-    ratio = global_volume / market_cap
-
-    volume_stats = get_volume_statistics(
-        symbol,
-        current_volume
-    )
+    stats = get_volume_statistics(symbol, current_volume)
 
     return {
         "base": base,
         "symbol": symbol,
-        "ratio": ratio,
+        "coin_name": coin.get("name", base),
+        "market_cap": market_cap,
+        "ratio": global_volume / market_cap,
         "price_change": price_change,
         "current_volume": current_volume,
-        "daily_spike": volume_stats["daily_spike"],
-        "hourly_spike": volume_stats["hourly_spike"],
+        "daily_spike": stats["daily_spike"],
+        "hourly_spike": stats["hourly_spike"],
         "onchain_volume_h1": onchain["volume_h1"],
         "onchain_buys_h1": onchain["buys_h1"],
         "onchain_sells_h1": onchain["sells_h1"],
         "onchain_liquidity": onchain["liquidity"],
         "chains": onchain["chains"],
         "pool_count": onchain["pool_count"],
-        "onchain_checked": onchain["checked"]
+        "onchain_checked": onchain["checked"],
     }
 
 
-def materially_improved(old, new):
+def clamp(value, low=0.0, high=1.0):
+    return max(low, min(high, value))
+
+
+def calculate_score(metrics):
+    earned = 0.0
+    available = 0.0
+
+    # Global volume / market cap: 20 points
+    available += 20
+    earned += 20 * clamp(
+        (metrics["ratio"] - 2.0) / 4.0
+    )
+
+    # Toobit 24h volume vs 7-day average: 20 points
+    if metrics["daily_spike"] is not None:
+        available += 20
+        earned += 20 * clamp(
+            (metrics["daily_spike"] - 1.0) / 3.0
+        )
+
+    # Last completed hour vs previous 24 completed hours: 20 points
+    if metrics["hourly_spike"] is not None:
+        available += 20
+        earned += 20 * clamp(
+            (metrics["hourly_spike"] - 1.0) / 2.0
+        )
+
+    # DEX buy/sell imbalance: 15 points
+    if metrics["onchain_checked"] and metrics["pool_count"] > 0:
+        buys = metrics["onchain_buys_h1"]
+        sells = metrics["onchain_sells_h1"]
+
+        if buys + sells >= 10:
+            available += 15
+            buy_ratio = buys / max(sells, 1)
+            earned += 15 * clamp(
+                (buy_ratio - 0.8) / 1.2
+            )
+
+        # Eligible DEX liquidity: 15 points
+        available += 15
+        liquidity = metrics["onchain_liquidity"]
+
+        liquidity_factor = (
+            math.log10(
+                max(liquidity, MIN_POOL_LIQUIDITY_USD)
+                / MIN_POOL_LIQUIDITY_USD
+            )
+            / math.log10(50)
+        )
+
+        earned += 15 * clamp(liquidity_factor)
+
+    # Price momentum: 10 points
+    available += 10
+    earned += 10 * clamp(
+        (metrics["price_change"] + 2.0) / 7.0
+    )
+
+    score = earned / available * 100.0 if available else 0.0
+
+    return round(score), round(available)
+
+
+def materially_improved(old, new, old_score=None, new_score=None):
     thresholds = {
         "ratio": 1.20,
         "current_volume": 1.25,
         "daily_spike": 1.30,
         "hourly_spike": 1.30,
-        "onchain_volume_h1": 1.30,
-        "onchain_buys_h1": 1.30
     }
 
     for key, multiplier in thresholds.items():
         previous = old.get(key)
         current = new.get(key)
 
-        if previous is None or current is None:
-            continue
+        if (
+            previous is not None
+            and current is not None
+            and previous > 0
+            and current >= previous * multiplier
+        ):
+            return True
 
-        if previous > 0 and current >= previous * multiplier:
+    if new.get("onchain_checked"):
+        for key in (
+            "onchain_volume_h1",
+            "onchain_buys_h1",
+            "onchain_liquidity",
+        ):
+            previous = old.get(key)
+            current = new.get(key)
+
+            if (
+                previous is not None
+                and current is not None
+                and previous > 0
+                and current >= previous * 1.30
+            ):
+                return True
+
+        old_buys = old.get("onchain_buys_h1") or 0
+        old_sells = old.get("onchain_sells_h1") or 0
+        new_buys = new.get("onchain_buys_h1") or 0
+        new_sells = new.get("onchain_sells_h1") or 0
+
+        old_ratio = old_buys / max(old_sells, 1)
+        new_ratio = new_buys / max(new_sells, 1)
+
+        if new_buys >= 5 and new_ratio >= old_ratio + 0.5:
             return True
 
     old_price = old.get("price_change")
     new_price = new.get("price_change")
 
-    if old_price is not None and new_price is not None:
-        if new_price >= old_price + 1.5:
-            return True
+    if (
+        old_price is not None
+        and new_price is not None
+        and new_price >= old_price + 1.5
+    ):
+        return True
 
-    old_buys = old.get("onchain_buys_h1") or 0
-    old_sells = old.get("onchain_sells_h1") or 0
-    new_buys = new.get("onchain_buys_h1") or 0
-    new_sells = new.get("onchain_sells_h1") or 0
-
-    old_ratio = old_buys / max(old_sells, 1)
-    new_ratio = new_buys / max(new_sells, 1)
-
-    if new_buys >= 5 and new_ratio >= old_ratio + 0.5:
+    if (
+        old_score is not None
+        and new_score is not None
+        and new_score >= old_score + 10
+    ):
         return True
 
     return False
 
+def format_money(value):
+    if value >= 1_000_000_000:
+        return f"${value / 1_000_000_000:,.2f}B"
 
-def format_message(number, metrics, update=False):
+    if value >= 1_000_000:
+        return f"${value / 1_000_000:,.2f}M"
+
+    if value >= 1_000:
+        return f"${value / 1_000:,.2f}K"
+
+    return f"${value:,.2f}"
+
+
+def format_message(number, metrics, score, coverage, update=False):
     label = "SIGNAL UPDATE" if update else "NEW SIGNAL"
 
     if not metrics["onchain_checked"]:
-        onchain_status = "Not checked (API request limit)"
+        pool_status = "Not checked in this scan"
+        chains = "Not checked"
+        dex_volume = "N/A"
+        buy_sell = "N/A"
+        liquidity = "N/A"
+
     elif metrics["pool_count"] == 0:
-        onchain_status = (
-            "No eligible pool with liquidity >= "
-            f"${MIN_POOL_LIQUIDITY_USD:,.0f}"
+        pool_status = (
+            f"No eligible pool "
+            f"(minimum ${MIN_POOL_LIQUIDITY_USD:,.0f})"
         )
+        chains = "No eligible network found"
+        dex_volume = "$0.00"
+        buy_sell = "0 / 0"
+        liquidity = "$0.00"
+
     else:
-        onchain_status = (
-            f"{metrics['pool_count']} eligible pool(s)"
+        pool_status = f"{metrics['pool_count']} eligible pool(s)"
+        chains = ", ".join(metrics["chains"]) or "Unknown"
+        dex_volume = f"${metrics['onchain_volume_h1']:,.2f}"
+        buy_sell = (
+            f"{metrics['onchain_buys_h1']} / "
+            f"{metrics['onchain_sells_h1']}"
         )
+        liquidity = f"${metrics['onchain_liquidity']:,.2f}"
 
-    chains = (
-        ", ".join(metrics["chains"])
-        if metrics["chains"]
-        else "No eligible network found"
+    daily = (
+        f"{metrics['daily_spike']:.2f}x"
+        if metrics["daily_spike"] is not None
+        else "N/A"
     )
 
-    daily_spike = metrics["daily_spike"]
-    hourly_spike = metrics["hourly_spike"]
-
-    daily_text = (
-        f"{daily_spike:.2f}x"
-        if daily_spike is not None
-        else "Not available"
+    hourly = (
+        f"{metrics['hourly_spike']:.2f}x"
+        if metrics["hourly_spike"] is not None
+        else "N/A"
     )
 
-    hourly_text = (
-        f"{hourly_spike:.2f}x"
-        if hourly_spike is not None
-        else "Not available"
-    )
+    if score >= 80:
+        grade = "STRONG"
+    elif score >= 60:
+        grade = "WATCHLIST"
+    else:
+        grade = "BELOW THRESHOLD"
 
     return (
-        f"🔔 Shadow Volume Scanner\n"
+        f"🔔 Shadow Volume Scanner 3.0\n"
         f"{label} #{number:03d}\n\n"
-        f"Coin: {metrics['base']}\n"
+        f"Coin: {metrics['base']} ({metrics['coin_name']})\n"
         f"Pair: {metrics['symbol']}\n"
         f"UTC date: {today_utc()}\n\n"
         f"🌍 GLOBAL MARKET\n"
+        f"Market Cap: {format_money(metrics['market_cap'])}\n"
         f"Volume / Market Cap: {metrics['ratio']:.2f}x\n"
-        f"24h Price Change: {metrics['price_change']:.2f}%\n\n"
+        f"24h Price Change: {metrics['price_change']:+.2f}%\n\n"
         f"📊 TOOBIT SPOT\n"
-        f"24h Quote Volume: "
-        f"{metrics['current_volume']:,.2f} USDT\n"
-        f"24h Volume / 7-day average: {daily_text}\n"
-        f"Last completed hour / prior hourly average: "
-        f"{hourly_text}\n\n"
+        f"24h Quote Volume: {metrics['current_volume']:,.2f} USDT\n"
+        f"24h Volume / 7-day average: {daily}\n"
+        f"Last completed hour / prior hourly average: {hourly}\n\n"
         f"🔗 ON-CHAIN DEX ACTIVITY\n"
         f"Networks: {chains}\n"
-        f"Pool status: {onchain_status}\n"
-        f"DEX Volume (1h): "
-        f"${metrics['onchain_volume_h1']:,.2f}\n"
-        f"Buy transactions (1h): "
-        f"{metrics['onchain_buys_h1']}\n"
-        f"Sell transactions (1h): "
-        f"{metrics['onchain_sells_h1']}\n"
-        f"Total eligible pool liquidity: "
-        f"${metrics['onchain_liquidity']:,.2f}\n\n"
-        f"⚠️ Volume activity is not a guaranteed buy signal."
+        f"Pool status: {pool_status}\n"
+        f"DEX Volume (1h): {dex_volume}\n"
+        f"Buy / Sell transactions (1h): {buy_sell}\n"
+        f"Total eligible pool liquidity: {liquidity}\n\n"
+        f"🎯 SIGNAL SCORE: {score}/100 ({grade})\n"
+        f"Data coverage: {coverage}%\n\n"
+        f"⚠️ Screening score only; not a guaranteed buy signal.\n"
+        f"CoinGecko matching uses unique symbols unless manually mapped; "
+        f"contract identity is not automatically verified."
     )
 
 
@@ -535,7 +648,7 @@ def main():
     print("Loading Toobit Spot markets...")
     tickers = load_spot_tickers()
 
-    print("Loading global CoinGecko market data...")
+    print("Loading CoinGecko market data...")
     global_data = load_global_market_data()
 
     candidates = []
@@ -543,12 +656,10 @@ def main():
     for ticker in tickers:
         symbol = ticker.get("s", "")
 
-        base = (
-            symbol[:-4]
-            if symbol.endswith("USDT")
-            else ""
-        )
+        if not symbol.endswith("USDT"):
+            continue
 
+        base = symbol[:-4]
         coin = global_data.get(base)
 
         if not coin:
@@ -576,20 +687,19 @@ def main():
     for ratio, ticker, coin in candidates:
         symbol = ticker.get("s", "")
         base = symbol[:-4]
+        previous = state["signals"].get(base)
+
+        onchain = {
+            "volume_h1": 0.0,
+            "buys_h1": 0,
+            "sells_h1": 0,
+            "liquidity": 0.0,
+            "chains": [],
+            "pool_count": 0,
+            "checked": False,
+        }
 
         try:
-            previous = state["signals"].get(base)
-
-            onchain = {
-                "volume_h1": 0.0,
-                "buys_h1": 0,
-                "sells_h1": 0,
-                "liquidity": 0.0,
-                "chains": [],
-                "pool_count": 0,
-                "checked": False
-            }
-
             if onchain_checked < MAX_ONCHAIN_CHECKS:
                 onchain = get_onchain_data(
                     coin["id"],
@@ -606,6 +716,31 @@ def main():
             if metrics is None:
                 continue
 
+            # Preserve last known DEX figures in state when not checked.
+            if previous and not metrics["onchain_checked"]:
+                old_metrics = previous.get("metrics", {})
+
+                for key in (
+                    "onchain_volume_h1",
+                    "onchain_buys_h1",
+                    "onchain_sells_h1",
+                    "onchain_liquidity",
+                    "chains",
+                    "pool_count",
+                ):
+                    metrics[key] = old_metrics.get(
+                        key,
+                        metrics[key]
+                    )
+
+            score, coverage = calculate_score(metrics)
+
+            if score < MIN_SIGNAL_SCORE:
+                continue
+
+            if coverage < MIN_SCORE_COVERAGE:
+                continue
+
             if previous is None:
                 number = int(state["next_number"])
                 update = False
@@ -615,14 +750,18 @@ def main():
                 update = True
 
                 if not materially_improved(
-                    previous["metrics"],
-                    metrics
+                    previous.get("metrics", {}),
+                    metrics,
+                    previous.get("score"),
+                    score,
                 ):
                     continue
 
             message = format_message(
                 number,
                 metrics,
+                score,
+                coverage,
                 update
             )
 
@@ -633,7 +772,9 @@ def main():
 
             state["signals"][base] = {
                 "number": number,
-                "metrics": metrics
+                "metrics": metrics,
+                "score": score,
+                "coverage": coverage,
             }
 
             save_state(state)
@@ -641,13 +782,13 @@ def main():
 
             print(
                 f"Sent {'update' if update else 'new signal'} "
-                f"#{number:03d} for {base}"
+                f"#{number:03d} for {base}; score={score}"
             )
 
             time.sleep(1)
 
-        except Exception as error:
-            print(f"Skipped {symbol}: {error}")
+        except Exception as exc:
+            print(f"Skipped {symbol}: {exc}")
 
     save_state(state)
 
