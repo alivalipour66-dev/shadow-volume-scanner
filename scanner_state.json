@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "next_number": 6,
+  "next_number": 7,
   "signals": {
     "XDP": {
       "number": 1,
@@ -95,6 +95,27 @@
         "pool_count": 3,
         "onchain_checked": true
       }
+    },
+    "EVAA": {
+      "number": 6,
+      "metrics": {
+        "base": "EVAA",
+        "symbol": "EVAAUSDT",
+        "ratio": 3.1230510440792973,
+        "price_change": -0.0465,
+        "current_volume": 340708.08028,
+        "daily_spike": 0.3886985299255691,
+        "hourly_spike": 0.8768750942513738,
+        "onchain_volume_h1": 45505.90000000001,
+        "onchain_buys_h1": 747,
+        "onchain_sells_h1": 761,
+        "onchain_liquidity": 299530.91,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 4,
+        "onchain_checked": true
+      }
     }
   },
   "platform_cache": {
@@ -128,6 +149,13 @@
       "platforms": {
         "binance-smart-chain": "0x235b6fe22b4642ada16d311855c49ce7de260841",
         "ethereum": "0x24a3d725c37a8d1a66eb87f0e5d07fe67c120035"
+      }
+    },
+    "evaa-protocol": {
+      "time": 1796898890.875899,
+      "platforms": {
+        "the-open-network": "EQBKMfjX_a_dsOLm-juxyVZytFP7_KKnzGv6J01kGc72gVBp",
+        "binance-smart-chain": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1"
       }
     }
   }
