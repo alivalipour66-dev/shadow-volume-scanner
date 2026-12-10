@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "next_number": 7,
+  "next_number": 9,
   "signals": {
     "XDP": {
       "number": 1,
@@ -8,12 +8,12 @@
         "base": "XDP",
         "symbol": "XDPUSDT",
         "coin_name": "Doppler Finance",
-        "market_cap": 13117530.0,
-        "ratio": 9.749151402741218,
-        "price_change": -0.0578,
-        "current_volume": 108789.469018,
-        "daily_spike": 0.9206252079211952,
-        "hourly_spike": 1.1484653668384066,
+        "market_cap": 12916985.0,
+        "ratio": 9.599857629315201,
+        "price_change": -0.0189,
+        "current_volume": 108260.538009,
+        "daily_spike": 0.9161491568426111,
+        "hourly_spike": 1.6057421661126692,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -88,16 +88,16 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 51538982.0,
-        "ratio": 2.854438122196515,
-        "price_change": 0.1494,
-        "current_volume": 4345354.831513,
-        "daily_spike": 3.1142863817881086,
-        "hourly_spike": 0.7897252457804522,
-        "onchain_volume_h1": 37985.45,
-        "onchain_buys_h1": 352,
-        "onchain_sells_h1": 326,
-        "onchain_liquidity": 118413.63,
+        "market_cap": 50740306.0,
+        "ratio": 2.6642277640186087,
+        "price_change": 0.1265,
+        "current_volume": 4089523.608435,
+        "daily_spike": 2.930933876650893,
+        "hourly_spike": 0.36209214351923635,
+        "onchain_volume_h1": 7779.72,
+        "onchain_buys_h1": 92,
+        "onchain_sells_h1": 58,
+        "onchain_liquidity": 119307.12000000001,
         "chains": [
           "ethereum",
           "bsc"
@@ -126,6 +126,50 @@
           "bsc"
         ],
         "pool_count": 4,
+        "onchain_checked": true
+      }
+    },
+    "SHELL": {
+      "number": 7,
+      "metrics": {
+        "base": "SHELL",
+        "symbol": "SHELLUSDT",
+        "coin_name": "MyShell",
+        "market_cap": 9362370.0,
+        "ratio": 2.9602155223517124,
+        "price_change": 0.4885,
+        "current_volume": 858789.312169,
+        "daily_spike": 7.5631181917927215,
+        "hourly_spike": 8.355811376219624,
+        "onchain_volume_h1": 6152.43,
+        "onchain_buys_h1": 115,
+        "onchain_sells_h1": 94,
+        "onchain_liquidity": 144612.54,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "SAPIEN": {
+      "number": 8,
+      "metrics": {
+        "base": "SAPIEN",
+        "symbol": "SAPIENUSDT",
+        "coin_name": "Sapien",
+        "market_cap": 8532293.0,
+        "ratio": 2.0606187574664863,
+        "price_change": 0.0623,
+        "current_volume": 580712.745851,
+        "daily_spike": 2.14121064209307,
+        "hourly_spike": 0.8930520737011036,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     }
@@ -176,6 +220,19 @@
         "ethereum": "0x8408d45b61f5823298f19a09b53b7339c0280489",
         "base": "0x032d86656db142138ac97d2c5c4e3766e8c0482d",
         "binance-smart-chain": "0xcce5f304fd043d6a4e8ccb5376a4a4fb583b98d5"
+      }
+    },
+    "myshell": {
+      "time": 1796923371.1993473,
+      "platforms": {
+        "ethereum": "0xf2c88757f8d03634671208935974b60a2a28bdb3",
+        "binance-smart-chain": "0xf2c88757f8d03634671208935974b60a2a28bdb3"
+      }
+    },
+    "sapien-2": {
+      "time": 1796923375.4698398,
+      "platforms": {
+        "base": "0xc729777d0470f30612b1564fd96e8dd26f5814e3"
       }
     }
   }
