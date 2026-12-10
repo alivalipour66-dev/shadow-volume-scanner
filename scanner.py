@@ -17,6 +17,7 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 RATIO_LIMIT = 2.0
 DAYS_TO_AVERAGE = 7
 MAX_ONCHAIN_CHECKS = 10
+MIN_POOL_LIQUIDITY_USD = 10000
 TIMEOUT = 25
 
 STATE_FILE = Path("scanner_state.json")
@@ -29,7 +30,7 @@ NETWORKS = {
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "ShadowVolumeScanner/2.0"
+    "User-Agent": "ShadowVolumeScanner/2.1"
 })
 
 
@@ -117,9 +118,7 @@ def send_telegram(message):
 
     response.raise_for_status()
 
-    result = response.json()
-
-    if not result.get("ok"):
+    if not response.json().get("ok"):
         raise RuntimeError("Telegram did not accept the message.")
 
 
@@ -175,7 +174,7 @@ def load_global_market_data():
         if symbol:
             by_symbol.setdefault(symbol, []).append(coin)
 
-    # Ambiguous symbols are excluded.
+    # Exclude ambiguous symbols to reduce incorrect matching.
     return {
         symbol: items[0]
         for symbol, items in by_symbol.items()
@@ -220,7 +219,6 @@ def get_volume_statistics(symbol, current_volume):
     )
 
     completed_hourly = hourly[:-1]
-
     hourly_spike = None
 
     if len(completed_hourly) >= 25:
@@ -275,14 +273,17 @@ def get_coin_platforms(coin_id, state):
 
 
 def get_onchain_data(coin_id, state):
+    result = {
+        "volume_h1": 0.0,
+        "buys_h1": 0,
+        "sells_h1": 0,
+        "liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "checked": True
+    }
+
     platforms = get_coin_platforms(coin_id, state)
-
-    total_volume = 0.0
-    total_buys = 0
-    total_sells = 0
-    total_liquidity = 0.0
-
-    found_chains = []
 
     for platform, dex_chain in NETWORKS.items():
         address = platforms.get(platform)
@@ -299,38 +300,75 @@ def get_onchain_data(coin_id, state):
             if not isinstance(pairs, list):
                 continue
 
-            # Only use pools where the exact token is baseToken.
-            valid_pairs = [
-                pair for pair in pairs
-                if (
-                    pair.get("baseToken", {})
-                    .get("address", "").lower()
-                    == address.lower()
+            seen_pairs = set()
+            chain_found = False
+
+            for pair in pairs:
+                base_token = pair.get("baseToken") or {}
+                quote_token = pair.get("quoteToken") or {}
+
+                base_address = (
+                    base_token.get("address") or ""
+                ).lower()
+
+                quote_address = (
+                    quote_token.get("address") or ""
+                ).lower()
+
+                target_address = address.lower()
+
+                target_is_base = (
+                    base_address == target_address
                 )
-            ]
 
-            if not valid_pairs:
-                continue
+                target_is_quote = (
+                    quote_address == target_address
+                )
 
-            # Choose the pool with the highest reported liquidity.
-            best_pair = max(
-                valid_pairs,
-                key=lambda pair: float(
+                if not target_is_base and not target_is_quote:
+                    continue
+
+                pair_address = pair.get("pairAddress", "")
+
+                if pair_address in seen_pairs:
+                    continue
+
+                seen_pairs.add(pair_address)
+
+                liquidity = float(
                     (pair.get("liquidity") or {}).get("usd") or 0
                 )
-            )
 
-            volume = best_pair.get("volume") or {}
-            transactions = best_pair.get("txns") or {}
-            hour = transactions.get("h1") or {}
-            liquidity = best_pair.get("liquidity") or {}
+                # Ignore pools below the minimum liquidity.
+                if liquidity < MIN_POOL_LIQUIDITY_USD:
+                    continue
 
-            total_volume += float(volume.get("h1") or 0)
-            total_buys += int(hour.get("buys") or 0)
-            total_sells += int(hour.get("sells") or 0)
-            total_liquidity += float(liquidity.get("usd") or 0)
+                volume = pair.get("volume") or {}
+                transactions = pair.get("txns") or {}
+                hour = transactions.get("h1") or {}
 
-            found_chains.append(dex_chain)
+                buys = int(hour.get("buys") or 0)
+                sells = int(hour.get("sells") or 0)
+
+                # DEX Screener buy/sell direction is based
+                # on the pair's base token.
+                # Reverse it when our token is quote token.
+                if target_is_quote:
+                    buys, sells = sells, buys
+
+                result["volume_h1"] += float(
+                    volume.get("h1") or 0
+                )
+
+                result["buys_h1"] += buys
+                result["sells_h1"] += sells
+                result["liquidity"] += liquidity
+                result["pool_count"] += 1
+
+                chain_found = True
+
+            if chain_found:
+                result["chains"].append(dex_chain)
 
         except Exception as error:
             print(
@@ -340,13 +378,7 @@ def get_onchain_data(coin_id, state):
 
         time.sleep(0.2)
 
-    return {
-        "volume_h1": total_volume,
-        "buys_h1": total_buys,
-        "sells_h1": total_sells,
-        "liquidity": total_liquidity,
-        "chains": found_chains
-    }
+    return result
 
 
 def get_metrics(ticker, coin, onchain):
@@ -381,12 +413,13 @@ def get_metrics(ticker, coin, onchain):
         "onchain_buys_h1": onchain["buys_h1"],
         "onchain_sells_h1": onchain["sells_h1"],
         "onchain_liquidity": onchain["liquidity"],
-        "chains": onchain["chains"]
+        "chains": onchain["chains"],
+        "pool_count": onchain["pool_count"],
+        "onchain_checked": onchain["checked"]
     }
 
 
 def materially_improved(old, new):
-    # Compare against the last alert, not the last scan.
     thresholds = {
         "ratio": 1.20,
         "current_volume": 1.25,
@@ -430,10 +463,22 @@ def materially_improved(old, new):
 def format_message(number, metrics, update=False):
     label = "SIGNAL UPDATE" if update else "NEW SIGNAL"
 
+    if not metrics["onchain_checked"]:
+        onchain_status = "Not checked (API request limit)"
+    elif metrics["pool_count"] == 0:
+        onchain_status = (
+            "No eligible pool with liquidity >= "
+            f"${MIN_POOL_LIQUIDITY_USD:,.0f}"
+        )
+    else:
+        onchain_status = (
+            f"{metrics['pool_count']} eligible pool(s)"
+        )
+
     chains = (
         ", ".join(metrics["chains"])
         if metrics["chains"]
-        else "No verified DEX pool found"
+        else "No eligible network found"
     )
 
     daily_spike = metrics["daily_spike"]
@@ -461,15 +506,22 @@ def format_message(number, metrics, update=False):
         f"Volume / Market Cap: {metrics['ratio']:.2f}x\n"
         f"24h Price Change: {metrics['price_change']:.2f}%\n\n"
         f"📊 TOOBIT SPOT\n"
-        f"24h Quote Volume: {metrics['current_volume']:,.2f} USDT\n"
+        f"24h Quote Volume: "
+        f"{metrics['current_volume']:,.2f} USDT\n"
         f"24h Volume / 7-day average: {daily_text}\n"
-        f"Last completed hour / prior hourly average: {hourly_text}\n\n"
+        f"Last completed hour / prior hourly average: "
+        f"{hourly_text}\n\n"
         f"🔗 ON-CHAIN DEX ACTIVITY\n"
         f"Networks: {chains}\n"
-        f"DEX Volume (1h): ${metrics['onchain_volume_h1']:,.2f}\n"
-        f"Buy transactions (1h): {metrics['onchain_buys_h1']}\n"
-        f"Sell transactions (1h): {metrics['onchain_sells_h1']}\n"
-        f"Selected pool liquidity: ${metrics['onchain_liquidity']:,.2f}\n\n"
+        f"Pool status: {onchain_status}\n"
+        f"DEX Volume (1h): "
+        f"${metrics['onchain_volume_h1']:,.2f}\n"
+        f"Buy transactions (1h): "
+        f"{metrics['onchain_buys_h1']}\n"
+        f"Sell transactions (1h): "
+        f"{metrics['onchain_sells_h1']}\n"
+        f"Total eligible pool liquidity: "
+        f"${metrics['onchain_liquidity']:,.2f}\n\n"
         f"⚠️ Volume activity is not a guaranteed buy signal."
     )
 
@@ -513,9 +565,11 @@ def main():
         if ratio >= RATIO_LIMIT:
             candidates.append((ratio, ticker, coin))
 
-    candidates.sort(key=lambda item: item[0], reverse=True)
+    candidates.sort(
+        key=lambda item: item[0],
+        reverse=True
+    )
 
-    # Limit extra on-chain API requests to keep the scanner free and efficient.
     onchain_checked = 0
     sent = 0
 
@@ -531,7 +585,9 @@ def main():
                 "buys_h1": 0,
                 "sells_h1": 0,
                 "liquidity": 0.0,
-                "chains": []
+                "chains": [],
+                "pool_count": 0,
+                "checked": False
             }
 
             if onchain_checked < MAX_ONCHAIN_CHECKS:
@@ -597,6 +653,7 @@ def main():
 
     print("Candidates:", len(candidates))
     print("Messages sent:", sent)
+    print("On-chain checks:", onchain_checked)
     print("Scan completed.")
 
 
