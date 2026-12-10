@@ -5,20 +5,25 @@ import requests
 from datetime import datetime, timezone
 from bisect import bisect_right
 
-# =========================================================
-# HYBRID EMA STRATEGY BACKTEST
+# ============================================================
+# SHADOW HYBRID EMA BACKTEST
 # 4H trend filter + 1H entry
-# =========================================================
+# ============================================================
 
 BASE_URL = "https://api.toobit.com"
-
 SYMBOL = "ADAUSDT"
 
 INTERVAL_1H = "1h"
 INTERVAL_4H = "4h"
 
+HOUR_MS = 60 * 60 * 1000
+FOUR_HOURS_MS = 4 * HOUR_MS
+
 LOOKBACK_DAYS = 1095
-LIMIT = 1000
+WARMUP_DAYS = 100
+
+# Toobit maximum is 1000. Use 900 per request.
+REQUEST_LIMIT = 900
 
 EMA_TREND = 200
 EMA_TREND_SLOPE_BARS = 5
@@ -27,30 +32,30 @@ EMA_ENTRY = 50
 VOLUME_PERIOD = 20
 ATR_PERIOD = 14
 
-PULLBACK_BAND = 0.005       # 0.5%
+PULLBACK_BAND = 0.005
 ATR_STOP_BUFFER = 0.20
-
 RISK_REWARD = 2.0
-FEE_RATE = 0.001            # 0.1% per side
+
+FEE_RATE = 0.001
+OUTPUT_FILE = "ema200_trades.csv"
 
 REQUEST_TIMEOUT = 30
 MAX_RETRIES = 5
 
-OUTPUT_FILE = "ema200_trades.csv"
-
-
-# =========================================================
-# HTTP
-# =========================================================
-
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "Shadow-EMA-Backtest/1.0"
+    "User-Agent": "Shadow-Hybrid-EMA-Backtest/2.0"
 })
 
 
+# ============================================================
+# API REQUEST
+# ============================================================
+
 def get_json(url, params=None):
+
     for attempt in range(MAX_RETRIES):
+
         try:
             response = session.get(
                 url,
@@ -59,6 +64,7 @@ def get_json(url, params=None):
             )
 
             if response.status_code == 429:
+
                 reset = response.headers.get(
                     "X-Api-Limit-Reset-Timestamp"
                 )
@@ -67,21 +73,22 @@ def get_json(url, params=None):
 
                 if reset:
                     try:
-                        reset_value = int(reset)
+                        reset_ms = int(reset)
                         now_ms = int(time.time() * 1000)
 
-                        if reset_value > now_ms:
-                            wait_seconds = max(
-                                2,
-                                min(120, (reset_value - now_ms) / 1000)
+                        if reset_ms > now_ms:
+                            wait_seconds = min(
+                                180,
+                                max(2, (reset_ms - now_ms) / 1000)
                             )
                     except ValueError:
                         pass
 
                 print(
-                    f"Rate limit received. Waiting "
+                    f"API rate limit. Waiting "
                     f"{wait_seconds:.0f} seconds..."
                 )
+
                 time.sleep(wait_seconds)
                 continue
 
@@ -89,55 +96,70 @@ def get_json(url, params=None):
             return response.json()
 
         except requests.RequestException as error:
+
             if attempt == MAX_RETRIES - 1:
                 raise RuntimeError(
                     f"API request failed: {error}"
                 )
 
             wait_seconds = 2 ** attempt
+
             print(
                 f"Request error: {error}. "
                 f"Retrying in {wait_seconds}s..."
             )
+
             time.sleep(wait_seconds)
 
     raise RuntimeError("Maximum API retries exceeded.")
 
 
-# =========================================================
-# DOWNLOAD HISTORICAL CANDLES
-# =========================================================
+# ============================================================
+# DOWNLOAD HISTORICAL CANDLES IN SMALL TIME WINDOWS
+# ============================================================
 
 def download_klines(interval, interval_ms, start_ms, end_ms):
 
     url = BASE_URL + "/quote/v1/klines"
 
     all_rows = []
+
     current_start = start_ms
+    chunk_duration = REQUEST_LIMIT * interval_ms
+
+    request_number = 0
 
     while current_start < end_ms:
+
+        chunk_end = min(
+            current_start + chunk_duration - 1,
+            end_ms
+        )
 
         params = {
             "symbol": SYMBOL,
             "interval": interval,
             "startTime": current_start,
-            "endTime": end_ms,
-            "limit": LIMIT
+            "endTime": chunk_end,
+            "limit": REQUEST_LIMIT
         }
 
         data = get_json(url, params)
 
         if not isinstance(data, list):
             raise RuntimeError(
-                f"Unexpected API response for {interval}: {data}"
+                f"Unexpected {interval} API response: {data}"
             )
 
-        if not data:
-            break
+        request_number += 1
 
-        valid_rows = []
+        if len(data) > REQUEST_LIMIT:
+            raise RuntimeError(
+                f"API returned more than {REQUEST_LIMIT} candles."
+            )
 
         for row in data:
+
             if not isinstance(row, list) or len(row) < 6:
                 continue
 
@@ -151,40 +173,41 @@ def download_klines(interval, interval_ms, start_ms, end_ms):
                     "volume": float(row[5])
                 }
 
-                if candle["close"] <= 0:
+                if (
+                    candle["time"] < start_ms
+                    or candle["time"] > end_ms
+                ):
                     continue
 
-                valid_rows.append(candle)
+                if (
+                    candle["open"] <= 0
+                    or candle["high"] <= 0
+                    or candle["low"] <= 0
+                    or candle["close"] <= 0
+                    or candle["volume"] < 0
+                ):
+                    continue
 
-            except (ValueError, TypeError):
+                if candle["high"] < candle["low"]:
+                    continue
+
+                all_rows.append(candle)
+
+            except (ValueError, TypeError, IndexError):
                 continue
 
-        if not valid_rows:
-            break
-
-        all_rows.extend(valid_rows)
-
-        last_time = max(x["time"] for x in valid_rows)
-        next_start = last_time + interval_ms
-
-        if next_start <= current_start:
-            raise RuntimeError(
-                f"Pagination did not advance for {interval}."
-            )
-
-        current_start = next_start
-
         print(
-            f"{interval}: downloaded "
-            f"{len(all_rows)} candles..."
+            f"{interval}: request {request_number}, "
+            f"received {len(data)}, "
+            f"valid total {len(all_rows)}"
         )
 
-        if len(data) < LIMIT:
-            break
+        # Move to the next non-overlapping time window.
+        current_start = chunk_end + 1
 
         time.sleep(0.15)
 
-    # Remove duplicates and sort
+    # Remove duplicate candle timestamps.
     unique = {}
 
     for candle in all_rows:
@@ -192,10 +215,10 @@ def download_klines(interval, interval_ms, start_ms, end_ms):
 
     result = sorted(
         unique.values(),
-        key=lambda x: x["time"]
+        key=lambda item: item["time"]
     )
 
-    # Only fully closed candles
+    # Remove candles that have not fully closed.
     now_ms = int(time.time() * 1000)
 
     result = [
@@ -206,9 +229,9 @@ def download_klines(interval, interval_ms, start_ms, end_ms):
     return result
 
 
-# =========================================================
+# ============================================================
 # INDICATORS
-# =========================================================
+# ============================================================
 
 def calculate_ema(values, period):
 
@@ -217,27 +240,27 @@ def calculate_ema(values, period):
     if len(values) < period:
         return result
 
-    seed = sum(values[:period]) / period
-    result[period - 1] = seed
+    # SMA seed for EMA initialization.
+    previous = sum(values[:period]) / period
+    result[period - 1] = previous
 
     multiplier = 2 / (period + 1)
-    previous = seed
 
     for i in range(period, len(values)):
 
-        current = (
+        previous = (
             values[i] * multiplier
             + previous * (1 - multiplier)
         )
 
-        result[i] = current
-        previous = current
+        result[i] = previous
 
     return result
 
 
 def calculate_atr(candles, period):
 
+    result = [None] * len(candles)
     true_ranges = [None] * len(candles)
 
     for i in range(1, len(candles)):
@@ -246,26 +269,22 @@ def calculate_atr(candles, period):
         low = candles[i]["low"]
         previous_close = candles[i - 1]["close"]
 
-        tr = max(
+        true_ranges[i] = max(
             high - low,
             abs(high - previous_close),
             abs(low - previous_close)
         )
 
-        true_ranges[i] = tr
-
-    atr = [None] * len(candles)
-
     if len(candles) <= period:
-        return atr
+        return result
 
-    first_values = true_ranges[1:period + 1]
+    initial = true_ranges[1:period + 1]
 
-    if any(x is None for x in first_values):
-        return atr
+    if any(value is None for value in initial):
+        return result
 
-    previous_atr = sum(first_values) / period
-    atr[period] = previous_atr
+    previous_atr = sum(initial) / period
+    result[period] = previous_atr
 
     for i in range(period + 1, len(candles)):
 
@@ -274,14 +293,14 @@ def calculate_atr(candles, period):
             + true_ranges[i]
         ) / period
 
-        atr[i] = previous_atr
+        result[i] = previous_atr
 
-    return atr
+    return result
 
 
-# =========================================================
-# TREND FILTER: 4H
-# =========================================================
+# ============================================================
+# 4H TREND FILTER
+# ============================================================
 
 def trend_is_bullish(index, candles_4h, ema_4h):
 
@@ -294,22 +313,22 @@ def trend_is_bullish(index, candles_4h, ema_4h):
     if current_ema is None or old_ema is None:
         return False
 
-    candle_close = candles_4h[index]["close"]
+    close_price = candles_4h[index]["close"]
 
     return (
-        candle_close > current_ema
+        close_price > current_ema
         and current_ema > old_ema
     )
 
 
-# =========================================================
-# MAP EACH 1H SIGNAL TO LAST CLOSED 4H CANDLE
-# =========================================================
+# ============================================================
+# MAP 1H CANDLES TO THE LAST FULLY CLOSED 4H CANDLE
+# ============================================================
 
 def build_4h_mapping(candles_1h, candles_4h):
 
     four_hour_close_times = [
-        candle["time"] + 4 * 60 * 60 * 1000
+        candle["time"] + FOUR_HOURS_MS
         for candle in candles_4h
     ]
 
@@ -317,13 +336,11 @@ def build_4h_mapping(candles_1h, candles_4h):
 
     for candle in candles_1h:
 
-        signal_close_time = (
-            candle["time"] + 60 * 60 * 1000
-        )
+        one_hour_close_time = candle["time"] + HOUR_MS
 
         index = bisect_right(
             four_hour_close_times,
-            signal_close_time
+            one_hour_close_time
         ) - 1
 
         mapping.append(index)
@@ -331,18 +348,22 @@ def build_4h_mapping(candles_1h, candles_4h):
     return mapping
 
 
-# =========================================================
-# BACKTEST
-# =========================================================
+# ============================================================
+# BACKTEST ENGINE
+# ============================================================
 
-def run_backtest(candles_1h, candles_4h):
+def run_backtest(candles_1h, candles_4h, test_start_ms):
 
-    closes_1h = [x["close"] for x in candles_1h]
-    closes_4h = [x["close"] for x in candles_4h]
+    closes_1h = [
+        candle["close"] for candle in candles_1h
+    ]
+
+    closes_4h = [
+        candle["close"] for candle in candles_4h
+    ]
 
     ema50 = calculate_ema(closes_1h, EMA_ENTRY)
     ema200_4h = calculate_ema(closes_4h, EMA_TREND)
-
     atr14 = calculate_atr(candles_1h, ATR_PERIOD)
 
     mapping = build_4h_mapping(
@@ -353,6 +374,7 @@ def run_backtest(candles_1h, candles_4h):
     trades = []
 
     stats = {
+        "candles_checked": 0,
         "trend_pass": 0,
         "pullback_pass": 0,
         "bullish_pass": 0,
@@ -372,9 +394,18 @@ def run_backtest(candles_1h, candles_4h):
 
         candle = candles_1h[i]
 
-        # ---------------------------------------------
-        # 1. Find the last fully closed 4H candle
-        # ---------------------------------------------
+        # Only count signals inside the requested test period.
+        signal_close_time = candle["time"] + HOUR_MS
+
+        if signal_close_time < test_start_ms:
+            i += 1
+            continue
+
+        stats["candles_checked"] += 1
+
+        # -----------------------------------------------
+        # 1. 4H trend filter
+        # -----------------------------------------------
 
         trend_index = mapping[i]
 
@@ -392,10 +423,9 @@ def run_backtest(candles_1h, candles_4h):
 
         stats["trend_pass"] += 1
 
-        # ---------------------------------------------
-        # 2. EMA50 pullback
-        # Low must be within +/- 0.5% of EMA50
-        # ---------------------------------------------
+        # -----------------------------------------------
+        # 2. Pullback near 1H EMA50
+        # -----------------------------------------------
 
         current_ema50 = ema50[i]
 
@@ -417,9 +447,9 @@ def run_backtest(candles_1h, candles_4h):
 
         stats["pullback_pass"] += 1
 
-        # ---------------------------------------------
-        # 3. Bullish confirmation
-        # ---------------------------------------------
+        # -----------------------------------------------
+        # 3. Bullish confirmation candle
+        # -----------------------------------------------
 
         bullish_ok = (
             candle["close"] > candle["open"]
@@ -432,10 +462,9 @@ def run_backtest(candles_1h, candles_4h):
 
         stats["bullish_pass"] += 1
 
-        # ---------------------------------------------
-        # 4. Volume confirmation
-        # Compare with previous 20 candles only
-        # ---------------------------------------------
+        # -----------------------------------------------
+        # 4. Volume greater than previous 20-bar average
+        # -----------------------------------------------
 
         previous_volumes = [
             candles_1h[j]["volume"]
@@ -450,19 +479,15 @@ def run_backtest(candles_1h, candles_4h):
             i += 1
             continue
 
-        volume_ok = (
-            candle["volume"] > average_volume
-        )
-
-        if not volume_ok:
+        if candle["volume"] <= average_volume:
             i += 1
             continue
 
         stats["volume_pass"] += 1
 
-        # ---------------------------------------------
+        # -----------------------------------------------
         # 5. Entry at next candle open
-        # ---------------------------------------------
+        # -----------------------------------------------
 
         entry_index = i + 1
         entry_candle = candles_1h[entry_index]
@@ -494,18 +519,15 @@ def run_backtest(candles_1h, candles_4h):
 
         risk = entry - stop
 
-        target = (
-            entry + risk * RISK_REWARD
-        )
+        target = entry + risk * RISK_REWARD
 
         stats["valid_entries"] += 1
 
-        # ---------------------------------------------
-        # 6. Simulate trade
-        # ---------------------------------------------
+        # -----------------------------------------------
+        # 6. Simulate trade until stop or target
+        # -----------------------------------------------
 
         exit_price = None
-        exit_time = None
         exit_reason = None
         exit_index = None
 
@@ -513,7 +535,7 @@ def run_backtest(candles_1h, candles_4h):
 
             future = candles_1h[j]
 
-            # Gap below stop: execute at candle open
+            # Gap below stop: assume execution at open.
             if future["open"] <= stop:
 
                 exit_price = future["open"]
@@ -521,11 +543,10 @@ def run_backtest(candles_1h, candles_4h):
                 exit_index = j
                 break
 
-            # Stop and target both touched:
-            # conservative assumption = stop first
             stop_hit = future["low"] <= stop
             target_hit = future["high"] >= target
 
+            # Conservative handling when both are touched.
             if stop_hit and target_hit:
 
                 exit_price = stop
@@ -547,13 +568,13 @@ def run_backtest(candles_1h, candles_4h):
                 exit_index = j
                 break
 
-        # No completed exit before end of data
+        # Ignore unfinished trades at the end of history.
         if exit_price is None:
             break
 
-        # ---------------------------------------------
-        # 7. Fees and net return
-        # ---------------------------------------------
+        # -----------------------------------------------
+        # 7. Fees and returns
+        # -----------------------------------------------
 
         gross_return = (
             exit_price / entry - 1
@@ -598,28 +619,37 @@ def run_backtest(candles_1h, candles_4h):
         trades.append(trade)
 
         print(
-            f"Trade {len(trades)}: "
+            f"Trade {len(trades)} | "
             f"{exit_reason} | "
             f"Net: {net_return:.2f}%"
         )
 
-        # No overlapping trades
+        # Do not open overlapping trades.
         i = exit_index + 1
 
     return trades, stats
 
 
-# =========================================================
+# ============================================================
 # SAVE CSV
-# =========================================================
+# ============================================================
+
+CSV_FIELDS = [
+    "entry_time",
+    "exit_time",
+    "entry",
+    "stop",
+    "target",
+    "exit",
+    "result",
+    "gross_return_percent",
+    "net_return_percent",
+    "risk_percent",
+    "bars_held"
+]
+
 
 def save_trades(trades):
-
-    if not trades:
-        print("No completed trades. CSV will not be created.")
-        return
-
-    fieldnames = list(trades[0].keys())
 
     with open(
         OUTPUT_FILE,
@@ -630,7 +660,7 @@ def save_trades(trades):
 
         writer = csv.DictWriter(
             file,
-            fieldnames=fieldnames
+            fieldnames=CSV_FIELDS
         )
 
         writer.writeheader()
@@ -639,62 +669,83 @@ def save_trades(trades):
     print(f"\nCSV saved: {OUTPUT_FILE}")
 
 
-# =========================================================
+# ============================================================
 # PERFORMANCE REPORT
-# =========================================================
+# ============================================================
 
-def print_report(trades, stats):
+def print_report(trades, stats, candles_1h):
 
-    print("\n" + "=" * 55)
+    print("\n" + "=" * 60)
     print("SHADOW HYBRID EMA BACKTEST REPORT")
-    print("=" * 55)
+    print("=" * 60)
 
     print(f"Symbol: {SYMBOL}")
-    print(f"Strategy: 4H trend + 1H entry")
+    print("Strategy: 4H trend + 1H entry")
     print(f"Completed trades: {len(trades)}")
 
+    if candles_1h:
+        first_time = datetime.fromtimestamp(
+            candles_1h[0]["time"] / 1000,
+            timezone.utc
+        )
+
+        last_time = datetime.fromtimestamp(
+            candles_1h[-1]["time"] / 1000,
+            timezone.utc
+        )
+
+        print(f"Downloaded data: {first_time} to {last_time}")
+
     print("\nSignal diagnostics:")
+
     for key, value in stats.items():
         print(f"{key}: {value}")
 
     if not trades:
         print("\nNo completed trades.")
+        print("=" * 60)
         return
 
     wins = [
-        x for x in trades
-        if x["net_return_percent"] > 0
+        trade for trade in trades
+        if trade["net_return_percent"] > 0
     ]
 
     losses = [
-        x for x in trades
-        if x["net_return_percent"] <= 0
+        trade for trade in trades
+        if trade["net_return_percent"] <= 0
     ]
 
-    win_rate = (
-        len(wins) / len(trades)
-    ) * 100
-
-    total_net = sum(
-        x["net_return_percent"]
-        for x in trades
-    )
+    win_rate = len(wins) / len(trades) * 100
 
     gross_profit = sum(
-        x["net_return_percent"]
-        for x in wins
+        trade["net_return_percent"]
+        for trade in wins
     )
 
     gross_loss = abs(sum(
-        x["net_return_percent"]
-        for x in losses
+        trade["net_return_percent"]
+        for trade in losses
     ))
 
     if gross_loss > 0:
         profit_factor = gross_profit / gross_loss
-    else:
+    elif gross_profit > 0:
         profit_factor = float("inf")
+    else:
+        profit_factor = 0
 
+    average_win = (
+        sum(x["net_return_percent"] for x in wins) / len(wins)
+        if wins else 0
+    )
+
+    average_loss = (
+        sum(x["net_return_percent"] for x in losses) / len(losses)
+        if losses else 0
+    )
+
+    # Compound returns and calculate drawdown.
     equity = 1.0
     peak = 1.0
     max_drawdown = 0.0
@@ -716,20 +767,11 @@ def print_report(trades, stats):
             drawdown
         )
 
-    compounded_return = (
-        equity - 1
-    ) * 100
+    compounded_return = (equity - 1) * 100
 
-    average_win = (
-        sum(x["net_return_percent"] for x in wins)
-        / len(wins)
-        if wins else 0
-    )
-
-    average_loss = (
-        sum(x["net_return_percent"] for x in losses)
-        / len(losses)
-        if losses else 0
+    sum_returns = sum(
+        trade["net_return_percent"]
+        for trade in trades
     )
 
     print("\nPerformance:")
@@ -739,62 +781,69 @@ def print_report(trades, stats):
     print(f"Average win: {average_win:.2f}%")
     print(f"Average loss: {average_loss:.2f}%")
     print(f"Profit factor: {profit_factor:.3f}")
-    print(f"Sum of net trade returns: {total_net:.2f}%")
-    print(f"Compounded net return: {compounded_return:.2f}%")
+    print(f"Sum of net trade returns: {sum_returns:.2f}%")
+    print(f"Compounded return: {compounded_return:.2f}%")
     print(f"Maximum drawdown: {max_drawdown:.2f}%")
 
-    print("\nImportant:")
-    print("Returns assume full capital per trade.")
-    print("No slippage is included.")
-    print("Fees are estimated at 0.1% per side.")
-    print("=" * 55)
+    print("\nAssumptions:")
+    print(f"Fee per side: {FEE_RATE * 100:.2f}%")
+    print("Slippage: not included")
+    print("Position sizing: 100% of equity per trade")
+    print("Same-candle stop/target: stop counted first")
+    print("=" * 60)
 
 
-# =========================================================
+# ============================================================
 # MAIN
-# =========================================================
+# ============================================================
 
 def main():
 
-    print("=" * 55)
+    print("=" * 60)
     print("SHADOW HYBRID EMA BACKTEST")
-    print("=" * 55)
+    print("=" * 60)
 
     now_ms = int(time.time() * 1000)
 
-    start_ms = (
-        now_ms - LOOKBACK_DAYS * 24 * 60 * 60 * 1000
+    test_start_ms = (
+        now_ms - LOOKBACK_DAYS * 24 * HOUR_MS
+    )
+
+    download_start_ms = (
+        test_start_ms - WARMUP_DAYS * 24 * HOUR_MS
     )
 
     print("\nDownloading 1H candles...")
 
     candles_1h = download_klines(
         INTERVAL_1H,
-        60 * 60 * 1000,
-        start_ms,
+        HOUR_MS,
+        download_start_ms,
         now_ms
     )
 
     print(
-        f"1H candles received: {len(candles_1h)}"
+        f"\nTotal 1H candles: {len(candles_1h)}"
     )
 
     print("\nDownloading 4H candles...")
 
     candles_4h = download_klines(
         INTERVAL_4H,
-        4 * 60 * 60 * 1000,
-        start_ms,
+        FOUR_HOURS_MS,
+        download_start_ms,
         now_ms
     )
 
     print(
-        f"4H candles received: {len(candles_4h)}"
+        f"\nTotal 4H candles: {len(candles_4h)}"
     )
 
+    # Minimum data checks.
     if len(candles_1h) < 1000:
         raise RuntimeError(
-            "Not enough 1H candles for a reliable test."
+            "Not enough 1H candles. "
+            "Check API history availability and pagination."
         )
 
     if len(candles_4h) < 300:
@@ -802,27 +851,44 @@ def main():
             "Not enough 4H candles for EMA200."
         )
 
-    print("\nData period:")
-    print(
-        datetime.fromtimestamp(
-            candles_1h[0]["time"] / 1000,
-            timezone.utc
-        )
-    )
-    print(
-        datetime.fromtimestamp(
-            candles_1h[-1]["time"] / 1000,
-            timezone.utc
-        )
-    )
+    # Detect major gaps in downloaded data.
+    gaps_1h = 0
+
+    for i in range(1, len(candles_1h)):
+        if (
+            candles_1h[i]["time"]
+            - candles_1h[i - 1]["time"]
+        ) > HOUR_MS:
+            gaps_1h += 1
+
+    gaps_4h = 0
+
+    for i in range(1, len(candles_4h)):
+        if (
+            candles_4h[i]["time"]
+            - candles_4h[i - 1]["time"]
+        ) > FOUR_HOURS_MS:
+            gaps_4h += 1
+
+    print("\nData quality:")
+    print(f"1H gaps: {gaps_1h}")
+    print(f"4H gaps: {gaps_4h}")
+
+    print("\nRunning backtest...")
 
     trades, stats = run_backtest(
         candles_1h,
-        candles_4h
+        candles_4h,
+        test_start_ms
     )
 
     save_trades(trades)
-    print_report(trades, stats)
+
+    print_report(
+        trades,
+        stats,
+        candles_1h
+    )
 
 
 if __name__ == "__main__":
