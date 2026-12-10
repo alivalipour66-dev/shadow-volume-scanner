@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "next_number": 3,
+  "next_number": 4,
   "signals": {
     "XDP": {
       "number": 1,
@@ -35,6 +35,25 @@
         "onchain_liquidity": 0.0,
         "chains": []
       }
+    },
+    "NOM": {
+      "number": 3,
+      "metrics": {
+        "base": "NOM",
+        "symbol": "NOMUSDT",
+        "ratio": 4.629567999418049,
+        "price_change": -0.0276,
+        "current_volume": 284488.705032,
+        "daily_spike": 2.582238132017686,
+        "hourly_spike": 1.523957171772797,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 4504.6,
+        "chains": [
+          "ethereum"
+        ]
+      }
     }
   },
   "platform_cache": {
@@ -48,6 +67,12 @@
       "time": 1796897651.2049675,
       "platforms": {
         "base": "0xb145b8e9c02193d55454f534f917cabe704fa042"
+      }
+    },
+    "nomina": {
+      "time": 1796898096.8365097,
+      "platforms": {
+        "ethereum": "0x6e6f6d696e61decd6605bd4a57836c5db6923340"
       }
     }
   }
