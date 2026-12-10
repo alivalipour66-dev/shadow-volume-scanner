@@ -7,16 +7,20 @@
       "metrics": {
         "base": "XDP",
         "symbol": "XDPUSDT",
-        "ratio": 11.357341463980594,
-        "price_change": -0.0293,
-        "current_volume": 130247.638023,
-        "daily_spike": 1.1022138440286815,
-        "hourly_spike": 0.8392066230541735,
+        "coin_name": "Doppler Finance",
+        "market_cap": 13117530.0,
+        "ratio": 9.749151402741218,
+        "price_change": -0.0578,
+        "current_volume": 108789.469018,
+        "daily_spike": 0.9206252079211952,
+        "hourly_spike": 1.1484653668384066,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
-        "chains": []
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": true
       }
     },
     "AUXR": {
