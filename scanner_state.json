@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "next_number": 5,
+  "next_number": 6,
   "signals": {
     "XDP": {
       "number": 1,
@@ -73,6 +73,28 @@
         "pool_count": 0,
         "onchain_checked": true
       }
+    },
+    "EDEN": {
+      "number": 5,
+      "metrics": {
+        "base": "EDEN",
+        "symbol": "EDENUSDT",
+        "ratio": 3.801717162697375,
+        "price_change": 0.3437,
+        "current_volume": 5524292.690316,
+        "daily_spike": 3.9592231616381968,
+        "hourly_spike": 0.8073311423069381,
+        "onchain_volume_h1": 31403.39,
+        "onchain_buys_h1": 384,
+        "onchain_sells_h1": 275,
+        "onchain_liquidity": 123297.23999999999,
+        "chains": [
+          "ethereum",
+          "bsc"
+        ],
+        "pool_count": 3,
+        "onchain_checked": true
+      }
     }
   },
   "platform_cache": {
@@ -99,6 +121,13 @@
       "platforms": {
         "ethereum": "0xf8f173e20e15f3b6cb686fb64724d370689de083",
         "binance-smart-chain": "0xf8f173e20e15f3b6cb686fb64724d370689de083"
+      }
+    },
+    "openeden": {
+      "time": 1796898754.503781,
+      "platforms": {
+        "binance-smart-chain": "0x235b6fe22b4642ada16d311855c49ce7de260841",
+        "ethereum": "0x24a3d725c37a8d1a66eb87f0e5d07fe67c120035"
       }
     }
   }
