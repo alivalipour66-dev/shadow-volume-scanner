@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-10",
+  "next_number": 2,
+  "signals": {
+    "XDP": {
+      "number": 1,
+      "metrics": {
+        "base": "XDP",
+        "symbol": "XDPUSDT",
+        "ratio": 11.357341463980594,
+        "price_change": -0.0293,
+        "current_volume": 130247.638023,
+        "daily_spike": 1.1022138440286815,
+        "hourly_spike": 0.8392066230541735,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": []
+      }
+    }
+  },
+  "platform_cache": {
+    "doppler-finance": {
+      "time": 1796897353.0513072,
+      "platforms": {
+        "base": "0x07b3d902783c3c12b077508c3b5c00113d1291d0"
+      }
+    }
+  }
+}
