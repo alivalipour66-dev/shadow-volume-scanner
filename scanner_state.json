@@ -157,6 +157,14 @@
         "the-open-network": "EQBKMfjX_a_dsOLm-juxyVZytFP7_KKnzGv6J01kGc72gVBp",
         "binance-smart-chain": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1"
       }
+    },
+    "allora": {
+      "time": 1796899937.964723,
+      "platforms": {
+        "ethereum": "0x8408d45b61f5823298f19a09b53b7339c0280489",
+        "base": "0x032d86656db142138ac97d2c5c4e3766e8c0482d",
+        "binance-smart-chain": "0xcce5f304fd043d6a4e8ccb5376a4a4fb583b98d5"
+      }
     }
   }
 }
