@@ -49,14 +49,78 @@ session.headers.update({
 # GENERAL FUNCTIONS
 # ==========================================
 
+
 def get_json(url, params=None):
-    response = session.get(
-        url,
-        params=params,
-        timeout=TIMEOUT
+    max_attempts = 6
+
+    for attempt in range(max_attempts):
+        try:
+            response = session.get(
+                url,
+                params=params,
+                timeout=TIMEOUT
+            )
+
+            if response.status_code == 429:
+                retry_after = response.headers.get(
+                    "Retry-After"
+                )
+
+                try:
+                    wait_time = float(retry_after)
+                except (TypeError, ValueError):
+                    wait_time = min(
+                        15 * (2 ** attempt),
+                        120
+                    )
+
+                print(
+                    f"Rate limit (429). "
+                    f"Waiting {wait_time:.0f} seconds..."
+                )
+
+                time.sleep(wait_time)
+                continue
+
+            if response.status_code >= 500:
+                wait_time = min(
+                    10 * (2 ** attempt),
+                    120
+                )
+
+                print(
+                    f"Server error "
+                    f"{response.status_code}. "
+                    f"Retrying in {wait_time} seconds..."
+                )
+
+                time.sleep(wait_time)
+                continue
+
+            response.raise_for_status()
+            return response.json()
+
+        except requests.exceptions.RequestException as exc:
+
+            if attempt == max_attempts - 1:
+                raise
+
+            wait_time = min(
+                10 * (2 ** attempt),
+                120
+            )
+
+            print(
+                f"Request failed: {exc}. "
+                f"Retrying in {wait_time} seconds..."
+            )
+
+            time.sleep(wait_time)
+
+    raise RuntimeError(
+        f"Could not retrieve data after "
+        f"{max_attempts} attempts: {url}"
     )
-    response.raise_for_status()
-    return response.json()
 
 
 def today_utc():
