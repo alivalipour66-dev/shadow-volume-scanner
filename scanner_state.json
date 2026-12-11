@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "next_number": 13,
+  "next_number": 14,
   "signals": {
     "XDP": {
       "number": 1,
@@ -264,6 +264,27 @@
         "pool_count": 0,
         "onchain_checked": true
       }
+    },
+    "BARD": {
+      "number": 13,
+      "metrics": {
+        "base": "BARD",
+        "symbol": "BARDUSDT",
+        "coin_name": "Lombard",
+        "market_cap": 36221525.0,
+        "ratio": 2.233618407838985,
+        "price_change": 50.2954,
+        "current_volume": 1408726.07758,
+        "daily_spike": 14.008247298537109,
+        "hourly_spike": 0.9058299992239999,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": true
+      }
     }
   },
   "platform_cache": {
@@ -360,6 +381,13 @@
       "platforms": {
         "binance-smart-chain": "0x15247e6e23d3923a853ccf15940a20ccdf16e94a",
         "ethereum": "0x000006c2a22ff4a44ff1f5d0f2ed65f781f55555"
+      }
+    },
+    "lombard-protocol": {
+      "time": 1797015870.3046706,
+      "platforms": {
+        "ethereum": "0xf0db65d17e30a966c2ae6a21f6bba71cea6e9754",
+        "binance-smart-chain": "0xd23a186a78c0b3b805505e5f8ea4083295ef9f3a"
       }
     }
   }
