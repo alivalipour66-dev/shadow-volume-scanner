@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "next_number": 10,
+  "next_number": 12,
   "signals": {
     "XDP": {
       "number": 1,
@@ -183,20 +183,64 @@
         "base": "EVAA",
         "symbol": "EVAAUSDT",
         "coin_name": "EVAA Protocol",
-        "market_cap": 11172881.0,
-        "ratio": 3.334912991555177,
-        "price_change": 0.541,
-        "current_volume": 619954.41745,
-        "daily_spike": 0.8261305699364478,
-        "hourly_spike": 4.161318463616396,
-        "onchain_volume_h1": 1409727.87,
-        "onchain_buys_h1": 11918,
-        "onchain_sells_h1": 12813,
-        "onchain_liquidity": 389382.12,
+        "market_cap": 11982008.0,
+        "ratio": 4.472244551998296,
+        "price_change": 0.6153,
+        "current_volume": 849124.5505,
+        "daily_spike": 1.1315150422461033,
+        "hourly_spike": 4.084349184469705,
+        "onchain_volume_h1": 1279579.67,
+        "onchain_buys_h1": 10695,
+        "onchain_sells_h1": 11353,
+        "onchain_liquidity": 395576.36999999994,
         "chains": [
           "bsc"
         ],
-        "pool_count": 5,
+        "pool_count": 4,
+        "onchain_checked": true
+      }
+    },
+    "AT": {
+      "number": 10,
+      "metrics": {
+        "base": "AT",
+        "symbol": "ATUSDT",
+        "coin_name": "Apro",
+        "market_cap": 47477412.0,
+        "ratio": 2.223181204569449,
+        "price_change": 2.4965,
+        "current_volume": 2711022.38032,
+        "daily_spike": 26.72261411481837,
+        "hourly_spike": 2.777914404489917,
+        "onchain_volume_h1": 1894122.42,
+        "onchain_buys_h1": 3636,
+        "onchain_sells_h1": 4468,
+        "onchain_liquidity": 1293245.62,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "BLUR": {
+      "number": 11,
+      "metrics": {
+        "base": "BLUR",
+        "symbol": "BLURUSDT",
+        "coin_name": "Blur",
+        "market_cap": 10894209.0,
+        "ratio": 2.0607058300423646,
+        "price_change": 0.1084,
+        "current_volume": 407611.333166,
+        "daily_spike": 4.158863031796873,
+        "hourly_spike": 4.830660005092291,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     }
@@ -275,6 +319,19 @@
         "avalanche": "0x1f1e7c893855525b303f99bdf5c3c05be09ca251",
         "hyperliquid": "0xf5f05eb8b9aa92365465f06daf5889c9",
         "hyperevm": "0x6cd6c5fde1621053ed4bc7c09adc76612d8c663f"
+      }
+    },
+    "apro": {
+      "time": 1796988322.691685,
+      "platforms": {
+        "binance-smart-chain": "0x9be61a38725b265bc3eb7bfdf17afdfc9d26c130",
+        "ethereum": "0x0581ccdf2d9bca21baeff8b32b2551fd49cf70aa"
+      }
+    },
+    "blur": {
+      "time": 1796988324.7247145,
+      "platforms": {
+        "ethereum": "0x5283d291dbcf85356a21ba090e6db59121208b44"
       }
     }
   }
