@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "next_number": 8,
+  "next_number": 9,
   "signals": {
     "XDP": {
       "number": 1,
@@ -29,16 +29,16 @@
         "base": "SHELL",
         "symbol": "SHELLUSDT",
         "coin_name": "MyShell",
-        "market_cap": 9985544.0,
-        "ratio": 6.120740041804432,
-        "price_change": 0.5103,
-        "current_volume": 1720083.6254,
-        "daily_spike": 5.4022266927480205,
-        "hourly_spike": 1.266203353627636,
-        "onchain_volume_h1": 3473.14,
-        "onchain_buys_h1": 28,
-        "onchain_sells_h1": 66,
-        "onchain_liquidity": 148575.62,
+        "market_cap": 9905738.0,
+        "ratio": 6.295183862121126,
+        "price_change": 0.5092,
+        "current_volume": 1821502.14613,
+        "daily_spike": 5.720749485324001,
+        "hourly_spike": 0.6117144514770723,
+        "onchain_volume_h1": 3880.1,
+        "onchain_buys_h1": 51,
+        "onchain_sells_h1": 39,
+        "onchain_liquidity": 147264.09,
         "chains": [
           "bsc"
         ],
@@ -73,12 +73,12 @@
         "base": "NOM",
         "symbol": "NOMUSDT",
         "coin_name": "Nomina",
-        "market_cap": 2774581.0,
-        "ratio": 5.140772246331968,
-        "price_change": -0.0372,
-        "current_volume": 299947.918694,
-        "daily_spike": 2.22707267794043,
-        "hourly_spike": 0.23560825257104015,
+        "market_cap": 2758036.0,
+        "ratio": 5.170180882338012,
+        "price_change": -0.0353,
+        "current_volume": 303106.017503,
+        "daily_spike": 2.25052113393367,
+        "hourly_spike": 0.34953717656760214,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -94,16 +94,16 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 46474961.0,
-        "ratio": 2.9000919441331,
-        "price_change": 0.1103,
-        "current_volume": 3731561.781273,
-        "daily_spike": 1.9464608777410213,
-        "hourly_spike": 0.24948431210632607,
-        "onchain_volume_h1": 9748.83,
-        "onchain_buys_h1": 73,
-        "onchain_sells_h1": 143,
-        "onchain_liquidity": 115084.58,
+        "market_cap": 46195510.0,
+        "ratio": 2.7133649352502007,
+        "price_change": -0.079,
+        "current_volume": 3275694.344073,
+        "daily_spike": 1.7086708627400757,
+        "hourly_spike": 0.49118807423951505,
+        "onchain_volume_h1": 35884.33,
+        "onchain_buys_h1": 398,
+        "onchain_sells_h1": 373,
+        "onchain_liquidity": 112765.56000000001,
         "chains": [
           "ethereum",
           "bsc"
@@ -151,6 +151,29 @@
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "SYN": {
+      "number": 8,
+      "metrics": {
+        "base": "SYN",
+        "symbol": "SYNUSDT",
+        "coin_name": "Synapse",
+        "market_cap": 15229423.0,
+        "ratio": 2.072133330330374,
+        "price_change": 0.0821,
+        "current_volume": 1196667.18988,
+        "daily_spike": 4.127184358693108,
+        "hourly_spike": 0.5584152284699466,
+        "onchain_volume_h1": 1650.39,
+        "onchain_buys_h1": 19,
+        "onchain_sells_h1": 10,
+        "onchain_liquidity": 59838.7,
+        "chains": [
+          "ethereum"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     }
@@ -214,6 +237,21 @@
       "time": 1796923375.4698398,
       "platforms": {
         "base": "0xc729777d0470f30612b1564fd96e8dd26f5814e3"
+      }
+    },
+    "synapse-2": {
+      "time": 1796959783.635545,
+      "platforms": {
+        "ethereum": "0x0f2d719407fdbeff09d87557abb7232601fd9f29",
+        "base": "0x432036208d2717394d2614d6697c46df3ed69540",
+        "fantom": "0xe55e19fb4f2d85af758950957714292dac1e25b2",
+        "polygon-pos": "0xf8f9efc0db77d8881500bb06ff5d6abc3070e695",
+        "binance-smart-chain": "0xa4080f1778e69467e905b8d6f72f6e441f9e9484",
+        "arbitrum-one": "0x080f6aed32fc474dd5717105dba5ea57268f46eb",
+        "optimistic-ethereum": "0x5a5fff6f753d7c11a56a52fe47a177a87e431655",
+        "avalanche": "0x1f1e7c893855525b303f99bdf5c3c05be09ca251",
+        "hyperliquid": "0xf5f05eb8b9aa92365465f06daf5889c9",
+        "hyperevm": "0x6cd6c5fde1621053ed4bc7c09adc76612d8c663f"
       }
     }
   }
