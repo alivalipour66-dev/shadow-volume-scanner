@@ -7,7 +7,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 # ==========================================
-# SHADOW VOLUME SCANNER 3.1
+# SHADOW VOLUME SCANNER 3.2
 # ==========================================
 
 TOOBIT = "https://api.toobit.com"
@@ -41,14 +41,13 @@ COINGECKO_ID_OVERRIDES = {}
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "ShadowVolumeScanner/3.1"
+    "User-Agent": "ShadowVolumeScanner/3.2"
 })
 
 
 # ==========================================
 # GENERAL FUNCTIONS
 # ==========================================
-
 
 def get_json(url, params=None):
     max_attempts = 6
@@ -121,6 +120,22 @@ def get_json(url, params=None):
         f"Could not retrieve data after "
         f"{max_attempts} attempts: {url}"
     )
+
+
+def safe_float(value):
+    try:
+        if value is None:
+            return None
+
+        number = float(value)
+
+        if number != number:
+            return None
+
+        return number
+
+    except (TypeError, ValueError):
+        return None
 
 
 def today_utc():
@@ -215,6 +230,7 @@ def send_telegram(message):
 # ==========================================
 
 def load_spot_tickers():
+
     info = get_json(
         f"{TOOBIT}/api/v1/exchangeInfo"
     )
@@ -245,9 +261,11 @@ def load_spot_tickers():
 # ==========================================
 
 def load_global_market_data():
+
     coins = []
 
     for page in range(1, 5):
+
         data = get_json(
             f"{COINGECKO}/coins/markets",
             params={
@@ -256,6 +274,9 @@ def load_global_market_data():
                 "per_page": 250,
                 "page": page,
                 "sparkline": "false",
+
+                # Explicitly request global 24h price change.
+                "price_change_percentage": "24h",
             },
         )
 
@@ -265,6 +286,7 @@ def load_global_market_data():
     grouped = {}
 
     for coin in coins:
+
         symbol = str(
             coin.get("symbol", "")
         ).upper()
@@ -281,7 +303,7 @@ def load_global_market_data():
         if len(items) == 1
     }
 
-    # Optional manually verified mappings.
+    # Optional manually verified CoinGecko IDs.
     for symbol, coin_id in COINGECKO_ID_OVERRIDES.items():
 
         data = get_json(
@@ -302,12 +324,18 @@ def load_global_market_data():
             "id": data.get("id"),
             "name": data.get("name"),
             "symbol": data.get("symbol"),
+
             "market_cap": (
                 md.get("market_cap") or {}
             ).get("usd"),
+
             "total_volume": (
                 md.get("total_volume") or {}
             ).get("usd"),
+
+            "price_change_percentage_24h": (
+                md.get("price_change_percentage_24h")
+            ),
         }
 
         time.sleep(1)
@@ -348,6 +376,7 @@ def get_volume_statistics(symbol, current_volume):
         ]
 
         if volumes:
+
             daily_average = (
                 sum(volumes) / len(volumes)
             )
@@ -385,6 +414,7 @@ def get_volume_statistics(symbol, current_volume):
         ]
 
         if previous:
+
             average_hour = (
                 sum(previous) / len(previous)
             )
@@ -468,6 +498,7 @@ def get_onchain_data(coin_id, state):
             continue
 
         try:
+
             pairs = get_json(
                 f"{DEXSCREENER}/token-pairs/v1/"
                 f"{dex_chain}/{address}"
@@ -530,6 +561,7 @@ def get_onchain_data(coin_id, state):
                     continue
 
                 volume = pair.get("volume") or {}
+
                 hour = (
                     pair.get("txns") or {}
                 ).get("h1") or {}
@@ -557,6 +589,7 @@ def get_onchain_data(coin_id, state):
                 )
 
         except Exception as exc:
+
             print(
                 f"DEX error for {coin_id} "
                 f"on {dex_chain}: {exc}"
@@ -585,8 +618,10 @@ def get_metrics(ticker, coin, onchain):
         ticker.get("qv") or 0
     )
 
-    price_change = float(
-        ticker.get("pcp") or 0
+    # Price change is read ONLY from CoinGecko.
+    # No Toobit price-change field is used.
+    price_change = safe_float(
+        coin.get("price_change_percentage_24h")
     )
 
     market_cap = float(
@@ -603,12 +638,14 @@ def get_metrics(ticker, coin, onchain):
     # Statistics are informational only.
     # Their failure must not block a signal.
     try:
+
         stats = get_volume_statistics(
             symbol,
             current_volume
         )
 
     except Exception as exc:
+
         print(
             f"Volume statistics unavailable "
             f"for {symbol}: {exc}"
@@ -620,16 +657,25 @@ def get_metrics(ticker, coin, onchain):
             "hourly_spike": None,
         }
 
+    print(
+        f"PRICE CHECK {base}: "
+        f"CoinGecko 24h change = {price_change}"
+    )
+
     return {
         "base": base,
         "symbol": symbol,
         "coin_name": coin.get("name", base),
         "market_cap": market_cap,
         "ratio": global_volume / market_cap,
+
+        # CoinGecko only
         "price_change": price_change,
+
         "current_volume": current_volume,
         "daily_spike": stats["daily_spike"],
         "hourly_spike": stats["hourly_spike"],
+
         "onchain_volume_h1": onchain["volume_h1"],
         "onchain_buys_h1": onchain["buys_h1"],
         "onchain_sells_h1": onchain["sells_h1"],
@@ -800,8 +846,16 @@ def format_message(number, metrics, update=False):
         else "N/A"
     )
 
+    price_change = metrics.get("price_change")
+
+    global_price_text = (
+        f"{price_change:+.2f}%"
+        if price_change is not None
+        else "N/A"
+    )
+
     return (
-        f"🔔 Shadow Volume Scanner 3.1\n"
+        f"🔔 Shadow Volume Scanner 3.2\n"
         f"{label} #{number:03d}\n\n"
 
         f"Coin: {metrics['base']} "
@@ -817,8 +871,8 @@ def format_message(number, metrics, update=False):
         f"Volume / Market Cap: "
         f"{metrics['ratio']:.2f}x\n"
 
-        f"24h Price Change: "
-        f"{metrics['price_change']:+.2f}%\n\n"
+        f"24h Price Change (CoinGecko): "
+        f"{global_price_text}\n\n"
 
         f"📊 TOOBIT SPOT\n"
         f"24h Quote Volume: "
@@ -886,13 +940,13 @@ def main():
         if not coin:
             continue
 
-        market_cap = float(
-            coin.get("market_cap") or 0
-        )
+        market_cap = safe_float(
+            coin.get("market_cap")
+        ) or 0
 
-        global_volume = float(
-            coin.get("total_volume") or 0
-        )
+        global_volume = safe_float(
+            coin.get("total_volume")
+        ) or 0
 
         if market_cap <= 0:
             continue
