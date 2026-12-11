@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "next_number": 9,
+  "next_number": 10,
   "signals": {
     "XDP": {
       "number": 1,
@@ -94,16 +94,16 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 46195510.0,
-        "ratio": 2.7133649352502007,
-        "price_change": -0.079,
-        "current_volume": 3275694.344073,
-        "daily_spike": 1.7086708627400757,
-        "hourly_spike": 0.49118807423951505,
-        "onchain_volume_h1": 35884.33,
-        "onchain_buys_h1": 398,
-        "onchain_sells_h1": 373,
-        "onchain_liquidity": 112765.56000000001,
+        "market_cap": 40283584.0,
+        "ratio": 2.3142926905411394,
+        "price_change": -0.2498,
+        "current_volume": 2806203.334681,
+        "daily_spike": 1.463774506790981,
+        "hourly_spike": 0.9355916174174075,
+        "onchain_volume_h1": 71934.66,
+        "onchain_buys_h1": 465,
+        "onchain_sells_h1": 656,
+        "onchain_liquidity": 108571.07999999999,
         "chains": [
           "ethereum",
           "bsc"
@@ -160,20 +160,43 @@
         "base": "SYN",
         "symbol": "SYNUSDT",
         "coin_name": "Synapse",
-        "market_cap": 15229423.0,
-        "ratio": 2.072133330330374,
-        "price_change": 0.0821,
-        "current_volume": 1196667.18988,
-        "daily_spike": 4.127184358693108,
-        "hourly_spike": 0.5584152284699466,
-        "onchain_volume_h1": 1650.39,
-        "onchain_buys_h1": 19,
-        "onchain_sells_h1": 10,
-        "onchain_liquidity": 59838.7,
+        "market_cap": 14254090.0,
+        "ratio": 2.234584459618257,
+        "price_change": -0.0026,
+        "current_volume": 1296730.405607,
+        "daily_spike": 4.4722922903899915,
+        "hourly_spike": 1.639054535697781,
+        "onchain_volume_h1": 3769.16,
+        "onchain_buys_h1": 28,
+        "onchain_sells_h1": 35,
+        "onchain_liquidity": 57711.72,
         "chains": [
           "ethereum"
         ],
         "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "EVAA": {
+      "number": 9,
+      "metrics": {
+        "base": "EVAA",
+        "symbol": "EVAAUSDT",
+        "coin_name": "EVAA Protocol",
+        "market_cap": 11385291.0,
+        "ratio": 2.218151121477703,
+        "price_change": 0.5285,
+        "current_volume": 456177.81368,
+        "daily_spike": 0.6078873326815443,
+        "hourly_spike": 3.8980450254687917,
+        "onchain_volume_h1": 1810994.7,
+        "onchain_buys_h1": 13011,
+        "onchain_sells_h1": 13694,
+        "onchain_liquidity": 400132.48000000004,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 5,
         "onchain_checked": true
       }
     }
