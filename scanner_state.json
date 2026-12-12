@@ -269,16 +269,16 @@
         "base": "PORTO",
         "symbol": "PORTOUSDT",
         "coin_name": "FC Porto",
-        "market_cap": 5296129.0,
-        "ratio": 4.531523306928514,
-        "price_change": 105.08099,
-        "current_volume": 526878.91075,
-        "daily_spike": 5.246254859036098,
-        "hourly_spike": 5.826887649852717,
-        "onchain_volume_h1": 5215.18,
-        "onchain_buys_h1": 106,
-        "onchain_sells_h1": 96,
-        "onchain_liquidity": 14839.31,
+        "market_cap": 5088794.0,
+        "ratio": 5.50197158698112,
+        "price_change": 95.73444,
+        "current_volume": 666939.68948,
+        "daily_spike": 6.640872343206566,
+        "hourly_spike": 1.582311098470269,
+        "onchain_volume_h1": 4582.85,
+        "onchain_buys_h1": 90,
+        "onchain_sells_h1": 80,
+        "onchain_liquidity": 14319.54,
         "chains": [
           "bsc"
         ],
@@ -292,16 +292,16 @@
         "base": "ZETA",
         "symbol": "ZETAUSDT",
         "coin_name": "ZetaChain",
-        "market_cap": 45268072.0,
-        "ratio": 2.4935607595569786,
-        "price_change": -7.53207,
-        "current_volume": 4921737.62334336,
-        "daily_spike": 5.107359225585211,
-        "hourly_spike": 0.39463463229014945,
-        "onchain_volume_h1": 4238.69,
-        "onchain_buys_h1": 37,
-        "onchain_sells_h1": 43,
-        "onchain_liquidity": 66040.45000000001,
+        "market_cap": 45411005.0,
+        "ratio": 2.487213771199294,
+        "price_change": -6.09749,
+        "current_volume": 4925756.55166271,
+        "daily_spike": 5.11152972637165,
+        "hourly_spike": 3.8290207204554774,
+        "onchain_volume_h1": 994.21,
+        "onchain_buys_h1": 14,
+        "onchain_sells_h1": 29,
+        "onchain_liquidity": 65832.83,
         "chains": [
           "ethereum",
           "solana"
@@ -361,19 +361,21 @@
         "base": "GIGGLE",
         "symbol": "GIGGLEUSDT",
         "coin_name": "Giggle Fund",
-        "market_cap": 20541008.0,
-        "ratio": 2.094000791003051,
-        "price_change": 24.47611,
-        "current_volume": 1479117.74659,
-        "daily_spike": 5.93721415760207,
-        "hourly_spike": 1.20202966792511,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": false
+        "market_cap": 20004747.0,
+        "ratio": 2.0636765363740914,
+        "price_change": 12.68046,
+        "current_volume": 1460984.10595,
+        "daily_spike": 5.864425288571943,
+        "hourly_spike": 2.0153780095043703,
+        "onchain_volume_h1": 1448.15,
+        "onchain_buys_h1": 16,
+        "onchain_sells_h1": 31,
+        "onchain_liquidity": 510826.71,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 2,
+        "onchain_checked": true
       }
     },
     "LAZIO": {
@@ -382,19 +384,21 @@
         "base": "LAZIO",
         "symbol": "LAZIOUSDT",
         "coin_name": "Lazio Fan Token",
-        "market_cap": 3448888.0,
-        "ratio": 2.051521823845831,
-        "price_change": 6.87901,
-        "current_volume": 253117.61101,
-        "daily_spike": 4.059238920598121,
-        "hourly_spike": 1.851508436916223,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": false
+        "market_cap": 3446016.0,
+        "ratio": 2.1936224323972957,
+        "price_change": 6.79925,
+        "current_volume": 266773.37642,
+        "daily_spike": 4.27823598769923,
+        "hourly_spike": 0.9781700735518095,
+        "onchain_volume_h1": 1772.98,
+        "onchain_buys_h1": 41,
+        "onchain_sells_h1": 41,
+        "onchain_liquidity": 19241.86,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
       }
     }
   },
@@ -533,6 +537,18 @@
       "platforms": {
         "solana": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
         "binance-smart-chain": "0x722294f6c97102fb0ddb5b907c8d16bdeab3f6d9"
+      }
+    },
+    "lazio-fan-token": {
+      "time": 1797091086.7179632,
+      "platforms": {
+        "binance-smart-chain": "0x77d547256a2cd95f32f67ae0313e450ac200648d"
+      }
+    },
+    "giggle-fund": {
+      "time": 1797091089.5180883,
+      "platforms": {
+        "binance-smart-chain": "0x20d6015660b3fe52e6690a889b5c51f69902ce0e"
       }
     }
   }
