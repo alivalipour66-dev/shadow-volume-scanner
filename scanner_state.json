@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "next_number": 12,
+  "next_number": 14,
   "signals": {
     "AUXR": {
       "number": 1,
@@ -94,16 +94,16 @@
         "base": "AT",
         "symbol": "ATUSDT",
         "coin_name": "Apro",
-        "market_cap": 48295666.0,
-        "ratio": 3.9257371665606597,
-        "price_change": 271.0121,
-        "current_volume": 5892343.1758,
-        "daily_spike": 8.812240718322316,
-        "hourly_spike": 0.19490603704479115,
-        "onchain_volume_h1": 491973.33,
-        "onchain_buys_h1": 1862,
-        "onchain_sells_h1": 1930,
-        "onchain_liquidity": 1308786.95,
+        "market_cap": 48022760.0,
+        "ratio": 3.2560733285633727,
+        "price_change": 84.5752,
+        "current_volume": 5514459.74988,
+        "daily_spike": 8.24710056722797,
+        "hourly_spike": 0.3540798569679869,
+        "onchain_volume_h1": 547165.37,
+        "onchain_buys_h1": 1898,
+        "onchain_sells_h1": 1865,
+        "onchain_liquidity": 1304107.06,
         "chains": [
           "bsc"
         ],
@@ -117,12 +117,12 @@
         "base": "HEI",
         "symbol": "HEIUSDT",
         "coin_name": "Heima",
-        "market_cap": 3503023.0,
-        "ratio": 3.0838718444041047,
-        "price_change": 1.44206,
-        "current_volume": 371909.31606,
-        "daily_spike": 0.8854000742323315,
-        "hourly_spike": 0.3220509642005214,
+        "market_cap": 3919851.0,
+        "ratio": 3.4475371640401637,
+        "price_change": 22.58862,
+        "current_volume": 513568.09366,
+        "daily_spike": 1.2226454369767985,
+        "hourly_spike": 10.046733595365323,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -138,16 +138,16 @@
         "base": "SHELL",
         "symbol": "SHELLUSDT",
         "coin_name": "MyShell",
-        "market_cap": 7903358.0,
-        "ratio": 2.5809758333103474,
-        "price_change": -24.27703,
-        "current_volume": 620441.255694,
-        "daily_spike": 1.7565563617622708,
-        "hourly_spike": 0.32622871696914346,
-        "onchain_volume_h1": 245.33,
-        "onchain_buys_h1": 8,
-        "onchain_sells_h1": 1,
-        "onchain_liquidity": 133341.61,
+        "market_cap": 8768187.0,
+        "ratio": 2.371888966327931,
+        "price_change": -4.32722,
+        "current_volume": 526209.971588,
+        "daily_spike": 1.4897743577379323,
+        "hourly_spike": 1.641865714666808,
+        "onchain_volume_h1": 6119.71,
+        "onchain_buys_h1": 82,
+        "onchain_sells_h1": 73,
+        "onchain_liquidity": 140910.7,
         "chains": [
           "bsc"
         ],
@@ -161,19 +161,19 @@
         "base": "BLUR",
         "symbol": "BLURUSDT",
         "coin_name": "Blur",
-        "market_cap": 10234853.0,
-        "ratio": 2.4414933951664963,
-        "price_change": 2.91029,
-        "current_volume": 532353.612697,
-        "daily_spike": 4.404874192994837,
-        "hourly_spike": 0.16485325897490213,
+        "market_cap": 9912302.0,
+        "ratio": 2.078736806041624,
+        "price_change": -9.46991,
+        "current_volume": 441127.461198,
+        "daily_spike": 3.650038101194146,
+        "hourly_spike": 0.29446266998834925,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
-        "onchain_checked": true
+        "onchain_checked": false
       }
     },
     "XDP": {
@@ -224,19 +224,66 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 33915149.0,
-        "ratio": 2.0174822761356586,
-        "price_change": -27.91728,
-        "current_volume": 1764606.295726,
-        "daily_spike": 0.864559053859424,
-        "hourly_spike": 0.3367391062590329,
+        "market_cap": 46464381.0,
+        "ratio": 2.102802617772956,
+        "price_change": 2.70971,
+        "current_volume": 1896217.19012,
+        "daily_spike": 0.9290410805927894,
+        "hourly_spike": 3.2655932471000693,
+        "onchain_volume_h1": 39283.88,
+        "onchain_buys_h1": 447,
+        "onchain_sells_h1": 512,
+        "onchain_liquidity": 120098.73,
+        "chains": [
+          "ethereum",
+          "bsc"
+        ],
+        "pool_count": 3,
+        "onchain_checked": true
+      }
+    },
+    "BARD": {
+      "number": 12,
+      "metrics": {
+        "base": "BARD",
+        "symbol": "BARDUSDT",
+        "coin_name": "Lombard",
+        "market_cap": 32401748.0,
+        "ratio": 2.726480219523959,
+        "price_change": 35.37612,
+        "current_volume": 1680397.30837,
+        "daily_spike": 5.660830228288085,
+        "hourly_spike": 0.40114631875007895,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
-        "onchain_checked": false
+        "onchain_checked": true
+      }
+    },
+    "PORTO": {
+      "number": 13,
+      "metrics": {
+        "base": "PORTO",
+        "symbol": "PORTOUSDT",
+        "coin_name": "FC Porto",
+        "market_cap": 2869022.0,
+        "ratio": 2.102352299842943,
+        "price_change": 12.90131,
+        "current_volume": 208007.35565,
+        "daily_spike": 2.0711772250300915,
+        "hourly_spike": 1.0653181681326902,
+        "onchain_volume_h1": 293.29,
+        "onchain_buys_h1": 7,
+        "onchain_sells_h1": 10,
+        "onchain_liquidity": 10815.85,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
       }
     }
   },
@@ -347,6 +394,12 @@
       "time": 1797038302.6622365,
       "platforms": {
         "": ""
+      }
+    },
+    "fc-porto": {
+      "time": 1797059780.1335666,
+      "platforms": {
+        "binance-smart-chain": "0x49f2145d6366099e13b10fbf80646c0f377ee7f6"
       }
     }
   }
