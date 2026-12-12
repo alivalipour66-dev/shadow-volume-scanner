@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "next_number": 19,
+  "next_number": 20,
   "signals": {
     "AUXR": {
       "number": 1,
@@ -224,16 +224,16 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 36464709.0,
-        "ratio": 2.1807693021765235,
-        "price_change": 1.5323,
-        "current_volume": 1904341.596534,
-        "daily_spike": 0.9330215883918777,
-        "hourly_spike": 0.1698142496199523,
-        "onchain_volume_h1": 1645.2099999999998,
+        "market_cap": 36104962.0,
+        "ratio": 2.1746874016928754,
+        "price_change": 3.82832,
+        "current_volume": 1896663.911756,
+        "daily_spike": 0.9292599493772284,
+        "hourly_spike": 0.2145877385833036,
+        "onchain_volume_h1": 625.98,
         "onchain_buys_h1": 3,
-        "onchain_sells_h1": 37,
-        "onchain_liquidity": 106480.29,
+        "onchain_sells_h1": 13,
+        "onchain_liquidity": 105179.97,
         "chains": [
           "ethereum",
           "bsc"
@@ -400,6 +400,29 @@
         "pool_count": 1,
         "onchain_checked": true
       }
+    },
+    "TNSR": {
+      "number": 19,
+      "metrics": {
+        "base": "TNSR",
+        "symbol": "TNSRUSDT",
+        "coin_name": "Tensor",
+        "market_cap": 11727930.0,
+        "ratio": 2.3235692061599957,
+        "price_change": 8.58926,
+        "current_volume": 411641.01872,
+        "daily_spike": 3.708800837618176,
+        "hourly_spike": 11.895015586018236,
+        "onchain_volume_h1": 85.74,
+        "onchain_buys_h1": 183,
+        "onchain_sells_h1": 64,
+        "onchain_liquidity": 22966.82,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
     }
   },
   "platform_cache": {
@@ -549,6 +572,12 @@
       "time": 1797091089.5180883,
       "platforms": {
         "binance-smart-chain": "0x20d6015660b3fe52e6690a889b5c51f69902ce0e"
+      }
+    },
+    "tensor": {
+      "time": 1797112732.953922,
+      "platforms": {
+        "solana": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6"
       }
     }
   }
