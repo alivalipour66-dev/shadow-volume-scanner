@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "next_number": 16,
+  "next_number": 17,
   "signals": {
     "AUXR": {
       "number": 1,
@@ -138,16 +138,16 @@
         "base": "SHELL",
         "symbol": "SHELLUSDT",
         "coin_name": "MyShell",
-        "market_cap": 8956475.0,
-        "ratio": 2.123963612916912,
-        "price_change": 14.41695,
-        "current_volume": 491489.019663,
-        "daily_spike": 1.3914744648301332,
-        "hourly_spike": 1.0703898879660443,
-        "onchain_volume_h1": 1635.66,
-        "onchain_buys_h1": 17,
-        "onchain_sells_h1": 30,
-        "onchain_liquidity": 142293.43,
+        "market_cap": 9062711.0,
+        "ratio": 2.15969349568799,
+        "price_change": 28.27752,
+        "current_volume": 515125.151235,
+        "daily_spike": 1.4583916739925156,
+        "hourly_spike": 1.9687987502059665,
+        "onchain_volume_h1": 6323.55,
+        "onchain_buys_h1": 80,
+        "onchain_sells_h1": 73,
+        "onchain_liquidity": 144069.9,
         "chains": [
           "bsc"
         ],
@@ -248,19 +248,19 @@
         "base": "BARD",
         "symbol": "BARDUSDT",
         "coin_name": "Lombard",
-        "market_cap": 32401748.0,
-        "ratio": 2.726480219523959,
-        "price_change": 35.37612,
-        "current_volume": 1680397.30837,
-        "daily_spike": 5.660830228288085,
-        "hourly_spike": 0.40114631875007895,
+        "market_cap": 33302067.0,
+        "ratio": 2.003900118271938,
+        "price_change": -7.79522,
+        "current_volume": 1222359.45877,
+        "daily_spike": 4.117817458747968,
+        "hourly_spike": 0.5315181468687762,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
-        "onchain_checked": true
+        "onchain_checked": false
       }
     },
     "PORTO": {
@@ -269,16 +269,16 @@
         "base": "PORTO",
         "symbol": "PORTOUSDT",
         "coin_name": "FC Porto",
-        "market_cap": 5521159.0,
-        "ratio": 3.766271357155264,
-        "price_change": 115.32968,
-        "current_volume": 407933.51236,
-        "daily_spike": 4.06188808797812,
-        "hourly_spike": 8.787716576125494,
-        "onchain_volume_h1": 8578.9,
-        "onchain_buys_h1": 150,
-        "onchain_sells_h1": 142,
-        "onchain_liquidity": 14800.74,
+        "market_cap": 5296129.0,
+        "ratio": 4.531523306928514,
+        "price_change": 105.08099,
+        "current_volume": 526878.91075,
+        "daily_spike": 5.246254859036098,
+        "hourly_spike": 5.826887649852717,
+        "onchain_volume_h1": 5215.18,
+        "onchain_buys_h1": 106,
+        "onchain_sells_h1": 96,
+        "onchain_liquidity": 14839.31,
         "chains": [
           "bsc"
         ],
@@ -292,16 +292,16 @@
         "base": "ZETA",
         "symbol": "ZETAUSDT",
         "coin_name": "ZetaChain",
-        "market_cap": 48101710.0,
-        "ratio": 2.122697010147872,
-        "price_change": -0.8533,
-        "current_volume": 4120434.68157467,
-        "daily_spike": 4.275835425389051,
-        "hourly_spike": 0.0765726923391879,
-        "onchain_volume_h1": 2123.96,
-        "onchain_buys_h1": 46,
-        "onchain_sells_h1": 39,
-        "onchain_liquidity": 67873.01999999999,
+        "market_cap": 46961446.0,
+        "ratio": 2.1741082674498564,
+        "price_change": -5.46377,
+        "current_volume": 4246008.63317105,
+        "daily_spike": 4.406145354373703,
+        "hourly_spike": 0.5185545000556123,
+        "onchain_volume_h1": 2929.78,
+        "onchain_buys_h1": 7,
+        "onchain_sells_h1": 81,
+        "onchain_liquidity": 67074.12,
         "chains": [
           "ethereum",
           "solana"
@@ -328,6 +328,30 @@
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "DOOD": {
+      "number": 16,
+      "metrics": {
+        "base": "DOOD",
+        "symbol": "DOODUSDT",
+        "coin_name": "Doodles",
+        "market_cap": 8998966.0,
+        "ratio": 2.433925853259141,
+        "price_change": 10.47583,
+        "current_volume": 133460.20206196,
+        "daily_spike": 2.0876101728252596,
+        "hourly_spike": 1.5964835688044505,
+        "onchain_volume_h1": 163543.52,
+        "onchain_buys_h1": 1111,
+        "onchain_sells_h1": 1232,
+        "onchain_liquidity": 748418.38,
+        "chains": [
+          "bsc",
+          "solana"
+        ],
+        "pool_count": 3,
         "onchain_checked": true
       }
     }
@@ -460,6 +484,13 @@
       "platforms": {
         "ethereum": "0xe1be424f442d0687129128c6c38aace44f8c8dbc",
         "binance-smart-chain": "0xd89b7dd376e671c124352267516bef1c2cc231a3"
+      }
+    },
+    "doodles": {
+      "time": 1797081290.8789396,
+      "platforms": {
+        "solana": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+        "binance-smart-chain": "0x722294f6c97102fb0ddb5b907c8d16bdeab3f6d9"
       }
     }
   }
