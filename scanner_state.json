@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "next_number": 17,
+  "next_number": 19,
   "signals": {
     "AUXR": {
       "number": 1,
@@ -50,12 +50,12 @@
         "base": "NOM",
         "symbol": "NOMUSDT",
         "coin_name": "Nomina",
-        "market_cap": 3081421.0,
-        "ratio": 5.44838728625527,
-        "price_change": 12.52786,
-        "current_volume": 286006.120331,
-        "daily_spike": 1.865403041763361,
-        "hourly_spike": 0.34552464541958583,
+        "market_cap": 2978415.0,
+        "ratio": 3.4468450501357264,
+        "price_change": -6.8128,
+        "current_volume": 206155.270808,
+        "daily_spike": 1.3445959435963515,
+        "hourly_spike": 0.4598318134368461,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -292,16 +292,16 @@
         "base": "ZETA",
         "symbol": "ZETAUSDT",
         "coin_name": "ZetaChain",
-        "market_cap": 46961446.0,
-        "ratio": 2.1741082674498564,
-        "price_change": -5.46377,
-        "current_volume": 4246008.63317105,
-        "daily_spike": 4.406145354373703,
-        "hourly_spike": 0.5185545000556123,
-        "onchain_volume_h1": 2929.78,
-        "onchain_buys_h1": 7,
-        "onchain_sells_h1": 81,
-        "onchain_liquidity": 67074.12,
+        "market_cap": 45268072.0,
+        "ratio": 2.4935607595569786,
+        "price_change": -7.53207,
+        "current_volume": 4921737.62334336,
+        "daily_spike": 5.107359225585211,
+        "hourly_spike": 0.39463463229014945,
+        "onchain_volume_h1": 4238.69,
+        "onchain_buys_h1": 37,
+        "onchain_sells_h1": 43,
+        "onchain_liquidity": 66040.45000000001,
         "chains": [
           "ethereum",
           "solana"
@@ -353,6 +353,48 @@
         ],
         "pool_count": 3,
         "onchain_checked": true
+      }
+    },
+    "GIGGLE": {
+      "number": 17,
+      "metrics": {
+        "base": "GIGGLE",
+        "symbol": "GIGGLEUSDT",
+        "coin_name": "Giggle Fund",
+        "market_cap": 20541008.0,
+        "ratio": 2.094000791003051,
+        "price_change": 24.47611,
+        "current_volume": 1479117.74659,
+        "daily_spike": 5.93721415760207,
+        "hourly_spike": 1.20202966792511,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": false
+      }
+    },
+    "LAZIO": {
+      "number": 18,
+      "metrics": {
+        "base": "LAZIO",
+        "symbol": "LAZIOUSDT",
+        "coin_name": "Lazio Fan Token",
+        "market_cap": 3448888.0,
+        "ratio": 2.051521823845831,
+        "price_change": 6.87901,
+        "current_volume": 253117.61101,
+        "daily_spike": 4.059238920598121,
+        "hourly_spike": 1.851508436916223,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": false
       }
     }
   },
