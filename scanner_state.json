@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "next_number": 10,
+  "next_number": 12,
   "signals": {
     "HEI": {
       "number": 1,
@@ -8,12 +8,12 @@
         "base": "HEI",
         "symbol": "HEIUSDT",
         "coin_name": "Heima",
-        "market_cap": 3488805.0,
-        "ratio": 4.2964507904569045,
-        "price_change": -9.95257,
-        "current_volume": 532466.57191,
-        "daily_spike": 1.0504716465818213,
-        "hourly_spike": 0.8850791141981316,
+        "market_cap": 3519914.0,
+        "ratio": 3.0155841875682188,
+        "price_change": -6.71531,
+        "current_volume": 376979.91988,
+        "daily_spike": 0.7437212738897749,
+        "hourly_spike": 0.35791585868725195,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -117,16 +117,16 @@
         "base": "TNSR",
         "symbol": "TNSRUSDT",
         "coin_name": "Tensor",
-        "market_cap": 12186457.0,
-        "ratio": 4.089622028781622,
-        "price_change": 13.43231,
-        "current_volume": 763919.27504,
-        "daily_spike": 4.905499099929163,
-        "hourly_spike": 0.3633861238310909,
-        "onchain_volume_h1": 41.08,
-        "onchain_buys_h1": 22,
-        "onchain_sells_h1": 7,
-        "onchain_liquidity": 24092.56,
+        "market_cap": 12280840.0,
+        "ratio": 4.457431739196993,
+        "price_change": 15.386,
+        "current_volume": 827588.28599,
+        "daily_spike": 5.314348943248343,
+        "hourly_spike": 0.40680357179534266,
+        "onchain_volume_h1": 48.74,
+        "onchain_buys_h1": 80,
+        "onchain_sells_h1": 141,
+        "onchain_liquidity": 24095.1,
         "chains": [
           "solana"
         ],
@@ -164,16 +164,16 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 39264453.0,
-        "ratio": 2.328388173394393,
-        "price_change": -17.79484,
-        "current_volume": 1773417.101558,
-        "daily_spike": 0.7737338104263141,
-        "hourly_spike": 1.4768515673372458,
-        "onchain_volume_h1": 42262.39,
-        "onchain_buys_h1": 419,
-        "onchain_sells_h1": 585,
-        "onchain_liquidity": 114283.29999999999,
+        "market_cap": 40964634.0,
+        "ratio": 2.7274487061205037,
+        "price_change": -9.02961,
+        "current_volume": 1737723.063167,
+        "daily_spike": 0.7581606639231543,
+        "hourly_spike": 1.711209443713352,
+        "onchain_volume_h1": 20308.75,
+        "onchain_buys_h1": 187,
+        "onchain_sells_h1": 273,
+        "onchain_liquidity": 115451.57999999999,
         "chains": [
           "ethereum",
           "bsc"
@@ -198,6 +198,52 @@
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 19071.32,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "XCX": {
+      "number": 10,
+      "metrics": {
+        "base": "XCX",
+        "symbol": "XCXUSDT",
+        "coin_name": "Xeleb Protocol",
+        "market_cap": 107332.0,
+        "ratio": 3.898706816233742,
+        "price_change": 10.33742,
+        "current_volume": 66996.0939075,
+        "daily_spike": 1.0842760693674396,
+        "hourly_spike": 1.1390592010762377,
+        "onchain_volume_h1": 1708.79,
+        "onchain_buys_h1": 29,
+        "onchain_sells_h1": 21,
+        "onchain_liquidity": 42076.270000000004,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 2,
+        "onchain_checked": true
+      }
+    },
+    "AT": {
+      "number": 11,
+      "metrics": {
+        "base": "AT",
+        "symbol": "ATUSDT",
+        "coin_name": "Apro",
+        "market_cap": 20714886.0,
+        "ratio": 2.075000461021123,
+        "price_change": -58.50706,
+        "current_volume": 2374650.4477,
+        "daily_spike": 2.466584204409237,
+        "hourly_spike": 1.4403293499516603,
+        "onchain_volume_h1": 587176.38,
+        "onchain_buys_h1": 1934,
+        "onchain_sells_h1": 2356,
+        "onchain_liquidity": 872261.6,
         "chains": [
           "bsc"
         ],
@@ -359,6 +405,13 @@
       "time": 1797112732.953922,
       "platforms": {
         "solana": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6"
+      }
+    },
+    "xeleb-protocol": {
+      "time": 1797163179.2234905,
+      "platforms": {
+        "": "",
+        "binance-smart-chain": "0xe32f9e8f7f7222fcd83ee0fc68baf12118448eaf"
       }
     }
   }
