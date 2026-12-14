@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "next_number": 11,
+  "next_number": 13,
   "signals": {
     "HEI": {
       "number": 1,
@@ -29,16 +29,16 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 60457742.0,
-        "ratio": 2.1727113791315595,
-        "price_change": 42.2113,
-        "current_volume": 2165649.539478,
-        "daily_spike": 0.829169688377946,
-        "hourly_spike": 1.3679874293359437,
-        "onchain_volume_h1": 20511.78,
-        "onchain_buys_h1": 162,
-        "onchain_sells_h1": 44,
-        "onchain_liquidity": 151809.7,
+        "market_cap": 67452020.0,
+        "ratio": 2.3616100896607692,
+        "price_change": 42.94834,
+        "current_volume": 2258353.220809,
+        "daily_spike": 0.8646634657225674,
+        "hourly_spike": 1.6502573480433198,
+        "onchain_volume_h1": 88919.06000000001,
+        "onchain_buys_h1": 257,
+        "onchain_sells_h1": 388,
+        "onchain_liquidity": 162183.44,
         "chains": [
           "ethereum",
           "bsc"
@@ -187,12 +187,12 @@
         "base": "TAIKO",
         "symbol": "TAIKOUSDT",
         "coin_name": "Taiko",
-        "market_cap": 19480292.0,
-        "ratio": 2.512913564129326,
-        "price_change": 70.96161,
-        "current_volume": 350066.45748,
-        "daily_spike": 3.812840856347987,
-        "hourly_spike": 1.5763455748196755,
+        "market_cap": 16968558.0,
+        "ratio": 3.0243737269837543,
+        "price_change": 38.88141,
+        "current_volume": 429209.84531,
+        "daily_spike": 4.674851872199908,
+        "hourly_spike": 0.958433920795066,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -208,18 +208,64 @@
         "base": "SAPIEN",
         "symbol": "SAPIENUSDT",
         "coin_name": "Sapien",
-        "market_cap": 11551367.0,
-        "ratio": 3.0467033036003444,
-        "price_change": 28.98851,
-        "current_volume": 1053726.217323,
-        "daily_spike": 3.009644235679851,
-        "hourly_spike": 2.6175991418406657,
+        "market_cap": 10710861.0,
+        "ratio": 3.7122033420095732,
+        "price_change": 18.56442,
+        "current_volume": 1282418.117022,
+        "daily_spike": 3.662832176115037,
+        "hourly_spike": 1.332105741417978,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "MIRA": {
+      "number": 11,
+      "metrics": {
+        "base": "MIRA",
+        "symbol": "MIRAUSDT",
+        "coin_name": "Mira",
+        "market_cap": 13515450.0,
+        "ratio": 2.9087975613094645,
+        "price_change": 36.40308,
+        "current_volume": 432330.420211,
+        "daily_spike": 5.085712904188531,
+        "hourly_spike": 1.3086331732970204,
+        "onchain_volume_h1": 4804.29,
+        "onchain_buys_h1": 443,
+        "onchain_sells_h1": 377,
+        "onchain_liquidity": 153438.84,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "AIA": {
+      "number": 12,
+      "metrics": {
+        "base": "AIA",
+        "symbol": "AIAUSDT",
+        "coin_name": "DeAgentAI",
+        "market_cap": 4302413.0,
+        "ratio": 2.6219644650571667,
+        "price_change": 46.043,
+        "current_volume": 185464.45906,
+        "daily_spike": 2.2780825319378897,
+        "hourly_spike": 4.07940121933634,
+        "onchain_volume_h1": 601676.57,
+        "onchain_buys_h1": 1601,
+        "onchain_sells_h1": 1558,
+        "onchain_liquidity": 537334.46,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     }
@@ -405,6 +451,20 @@
         "ethereum": "0x10dea67478c5f8c5e2d90e5e9b26dbe60c54d800",
         "binance-smart-chain": "0x30c60b20c25b2810ca524810467a0c342294fc61",
         "taiko": "0xa9d23408b9ba935c230493c40c73824df71a0975"
+      }
+    },
+    "mira-3": {
+      "time": 1797259713.4105709,
+      "platforms": {
+        "base": "0x7aafd31a321d3627b30a8e2171264b56852187fe",
+        "binance-smart-chain": "0x7839fbfd09dae4d0f15bfb36b8f16f7898fbe684"
+      }
+    },
+    "aia": {
+      "time": 1797259715.3597333,
+      "platforms": {
+        "sui": "0x99cc0e7834326ec6ac571421e9b8e042e9eb63062771c77ac592bd194180b5da::deagent_token::DEAGENT_TOKEN",
+        "binance-smart-chain": "0x53ec33cd4fa46b9eced9ca3f6db626c5ffcd55cc"
       }
     }
   }
