@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "next_number": 15,
+  "next_number": 16,
   "signals": {
     "HEI": {
       "number": 1,
@@ -252,16 +252,16 @@
         "base": "AIA",
         "symbol": "AIAUSDT",
         "coin_name": "DeAgentAI",
-        "market_cap": 4092076.0,
-        "ratio": 3.816345297594668,
-        "price_change": 40.78426,
-        "current_volume": 244894.53354,
-        "daily_spike": 3.0080693727096657,
-        "hourly_spike": 5.141616003848886,
-        "onchain_volume_h1": 1056728.02,
-        "onchain_buys_h1": 2496,
-        "onchain_sells_h1": 2464,
-        "onchain_liquidity": 532241.86,
+        "market_cap": 4108219.0,
+        "ratio": 4.607969292776262,
+        "price_change": 39.97364,
+        "current_volume": 299642.45819,
+        "daily_spike": 3.680544797042412,
+        "hourly_spike": 0.7930879388687667,
+        "onchain_volume_h1": 372093.69,
+        "onchain_buys_h1": 1009,
+        "onchain_sells_h1": 1068,
+        "onchain_liquidity": 522908.55,
         "chains": [
           "bsc"
         ],
@@ -275,16 +275,16 @@
         "base": "TOWNS",
         "symbol": "TOWNSUSDT",
         "coin_name": "Towns",
-        "market_cap": 1515639.0,
-        "ratio": 6.277393231501697,
-        "price_change": 13.8479,
-        "current_volume": 325461.467198,
-        "daily_spike": 4.886206970243885,
-        "hourly_spike": 10.025057806349789,
-        "onchain_volume_h1": 1368.05,
-        "onchain_buys_h1": 182,
-        "onchain_sells_h1": 199,
-        "onchain_liquidity": 66848.35,
+        "market_cap": 1454707.0,
+        "ratio": 8.131255984882179,
+        "price_change": 10.39695,
+        "current_volume": 356905.222689,
+        "daily_spike": 5.358277284968112,
+        "hourly_spike": 1.0859214409865217,
+        "onchain_volume_h1": 255.22,
+        "onchain_buys_h1": 35,
+        "onchain_sells_h1": 39,
+        "onchain_liquidity": 64657.32,
         "chains": [
           "bsc"
         ],
@@ -310,6 +310,29 @@
         "onchain_liquidity": 970909.53,
         "chains": [
           "solana"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "MITO": {
+      "number": 15,
+      "metrics": {
+        "base": "MITO",
+        "symbol": "MITOUSDT",
+        "coin_name": "Mitosis",
+        "market_cap": 1948058.0,
+        "ratio": 2.478487293499475,
+        "price_change": 22.96223,
+        "current_volume": 171595.942247,
+        "daily_spike": 1.6019179745449574,
+        "hourly_spike": 0.7335907500779741,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 44282.55,
+        "chains": [
+          "bsc"
         ],
         "pool_count": 1,
         "onchain_checked": true
@@ -525,6 +548,12 @@
       "time": 1797265770.7142355,
       "platforms": {
         "solana": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump"
+      }
+    },
+    "mitosis": {
+      "time": 1797279094.0860546,
+      "platforms": {
+        "binance-smart-chain": "0x8e1e6bf7e13c400269987b65ab2b5724b016caef"
       }
     }
   }
