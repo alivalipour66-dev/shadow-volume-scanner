@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "next_number": 16,
+  "next_number": 18,
   "signals": {
     "TOWNS": {
       "number": 1,
@@ -31,16 +31,16 @@
         "base": "MIRA",
         "symbol": "MIRAUSDT",
         "coin_name": "Mira",
-        "market_cap": 12901540.0,
-        "ratio": 7.2906870807671025,
-        "price_change": -1.10056,
-        "current_volume": 1310909.962248,
-        "daily_spike": 5.191689700405058,
-        "hourly_spike": 1.8847700259150595,
-        "onchain_volume_h1": 7481.78,
-        "onchain_buys_h1": 406,
-        "onchain_sells_h1": 398,
-        "onchain_liquidity": 146897.32,
+        "market_cap": 12802941.0,
+        "ratio": 3.6821260833741247,
+        "price_change": 11.10932,
+        "current_volume": 1340595.060437,
+        "daily_spike": 5.309253700192701,
+        "hourly_spike": 0.44994312692758004,
+        "onchain_volume_h1": 3424.62,
+        "onchain_buys_h1": 233,
+        "onchain_sells_h1": 267,
+        "onchain_liquidity": 147133.14,
         "chains": [
           "bsc"
         ],
@@ -54,16 +54,16 @@
         "base": "AIA",
         "symbol": "AIAUSDT",
         "coin_name": "DeAgentAI",
-        "market_cap": 4120093.0,
-        "ratio": 5.781826769444282,
-        "price_change": 23.96465,
-        "current_volume": 382039.31951,
-        "daily_spike": 3.4409753649212487,
-        "hourly_spike": 0.7629290679058444,
-        "onchain_volume_h1": 490853.26,
-        "onchain_buys_h1": 1372,
-        "onchain_sells_h1": 1364,
-        "onchain_liquidity": 528994.36,
+        "market_cap": 3994000.0,
+        "ratio": 6.177104907361041,
+        "price_change": 21.44756,
+        "current_volume": 410813.60824,
+        "daily_spike": 3.700141407804092,
+        "hourly_spike": 1.4759972129196564,
+        "onchain_volume_h1": 583399.95,
+        "onchain_buys_h1": 1757,
+        "onchain_sells_h1": 1784,
+        "onchain_liquidity": 493643.91,
         "chains": [
           "bsc"
         ],
@@ -119,19 +119,19 @@
         "base": "SAPIEN",
         "symbol": "SAPIENUSDT",
         "coin_name": "Sapien",
-        "market_cap": 11216062.0,
-        "ratio": 2.6290325427944317,
-        "price_change": -20.42751,
-        "current_volume": 962529.840467,
-        "daily_spike": 2.1510244526942564,
-        "hourly_spike": 0.6466264924448506,
+        "market_cap": 11061343.0,
+        "ratio": 2.01791301472163,
+        "price_change": -5.65285,
+        "current_volume": 765056.787906,
+        "daily_spike": 1.709719313935338,
+        "hourly_spike": 0.8252785225063923,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
-        "onchain_checked": true
+        "onchain_checked": false
       }
     },
     "MITO": {
@@ -140,16 +140,16 @@
         "base": "MITO",
         "symbol": "MITOUSDT",
         "coin_name": "Mitosis",
-        "market_cap": 1590168.0,
-        "ratio": 3.35734400390399,
-        "price_change": -0.08329,
-        "current_volume": 206628.19477,
-        "daily_spike": 1.695748255322932,
-        "hourly_spike": 0.7827040125281217,
+        "market_cap": 1615434.0,
+        "ratio": 3.463290360361364,
+        "price_change": 1.75976,
+        "current_volume": 211771.092022,
+        "daily_spike": 1.7379547850372896,
+        "hourly_spike": 0.6009662273055736,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
-        "onchain_liquidity": 44282.55,
+        "onchain_liquidity": 41751.23,
         "chains": [
           "bsc"
         ],
@@ -163,16 +163,16 @@
         "base": "ACT",
         "symbol": "ACTUSDT",
         "coin_name": "Act I The AI Prophecy",
-        "market_cap": 6960611.0,
-        "ratio": 3.384645399663909,
-        "price_change": -31.59735,
-        "current_volume": 690348.09323,
-        "daily_spike": 2.42034910145827,
-        "hourly_spike": 1.5449138221490017,
-        "onchain_volume_h1": 13346.45,
-        "onchain_buys_h1": 76,
-        "onchain_sells_h1": 211,
-        "onchain_liquidity": 928063.61,
+        "market_cap": 7377919.0,
+        "ratio": 3.6820332399962648,
+        "price_change": -28.03325,
+        "current_volume": 716152.461509,
+        "daily_spike": 2.5108187937631463,
+        "hourly_spike": 0.6552462080272253,
+        "onchain_volume_h1": 28992.06,
+        "onchain_buys_h1": 214,
+        "onchain_sells_h1": 339,
+        "onchain_liquidity": 962730.29,
         "chains": [
           "solana"
         ],
@@ -275,12 +275,12 @@
         "base": "PIXEL",
         "symbol": "PIXELUSDT",
         "coin_name": "Pixels",
-        "market_cap": 1631239.0,
-        "ratio": 2.080403913834821,
-        "price_change": -8.84869,
-        "current_volume": 87353.372284,
-        "daily_spike": 1.2196361329158876,
-        "hourly_spike": 1.4798123543804589,
+        "market_cap": 1656136.0,
+        "ratio": 2.1602573701676673,
+        "price_change": -6.64526,
+        "current_volume": 91094.953549,
+        "daily_spike": 1.2718764481517881,
+        "hourly_spike": 1.387760761191446,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -317,19 +317,65 @@
         "base": "ERA",
         "symbol": "ERAUSDT",
         "coin_name": "Caldera",
-        "market_cap": 8042184.0,
-        "ratio": 2.0398187855438272,
-        "price_change": 1.38061,
-        "current_volume": 131768.87537,
-        "daily_spike": 1.5322808884350276,
-        "hourly_spike": 0.6752502452624918,
+        "market_cap": 8620795.0,
+        "ratio": 3.198183694195257,
+        "price_change": 9.80847,
+        "current_volume": 186557.20108,
+        "daily_spike": 2.1693896454086015,
+        "hourly_spike": 6.9929299528311235,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
-        "onchain_checked": false
+        "onchain_checked": true
+      }
+    },
+    "BANK": {
+      "number": 16,
+      "metrics": {
+        "base": "BANK",
+        "symbol": "BANKUSDT",
+        "coin_name": "Lorenzo Protocol",
+        "market_cap": 10437972.0,
+        "ratio": 2.8751189407290996,
+        "price_change": 25.528,
+        "current_volume": 599207.91377,
+        "daily_spike": 7.191845894271524,
+        "hourly_spike": 0.6101051671655254,
+        "onchain_volume_h1": 704052.82,
+        "onchain_buys_h1": 2107,
+        "onchain_sells_h1": 2016,
+        "onchain_liquidity": 281764.88,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "MEME": {
+      "number": 17,
+      "metrics": {
+        "base": "MEME",
+        "symbol": "MEMEUSDT",
+        "coin_name": "Memecoin",
+        "market_cap": 27875825.0,
+        "ratio": 2.5182163039120815,
+        "price_change": 30.43165,
+        "current_volume": 462444.752509,
+        "daily_spike": 3.6575912852845565,
+        "hourly_spike": 0.4188894412482743,
+        "onchain_volume_h1": 27988.55,
+        "onchain_buys_h1": 43,
+        "onchain_sells_h1": 22,
+        "onchain_liquidity": 187789.27,
+        "chains": [
+          "ethereum"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
       }
     }
   },
@@ -555,6 +601,27 @@
       "platforms": {
         "ethereum": "0xd0ec028a3d21533fdd200838f39c85b03679285d",
         "binance-smart-chain": "0xb8a677e6d805c8d743e6f14c8bc9c19305b5defc"
+      }
+    },
+    "caldera": {
+      "time": 1797328321.2414,
+      "platforms": {
+        "ethereum": "0xe2ad0bf751834f2fbdc62a41014f84d67ca1de2a",
+        "binance-smart-chain": "0x00312400303d02c323295f6e8b7309bc30fb6bce",
+        "base": "0x00312400303d02c323295f6e8b7309bc30fb6bce",
+        "arbitrum-one": "0x00312400303d02c323295f6e8b7309bc30fb6bce"
+      }
+    },
+    "lorenzo-protocol": {
+      "time": 1797328323.5329945,
+      "platforms": {
+        "binance-smart-chain": "0x3aee7602b612de36088f3ffed8c8f10e86ebf2bf"
+      }
+    },
+    "memecoin-2": {
+      "time": 1797328326.3889976,
+      "platforms": {
+        "ethereum": "0xb131f4a55907b10d1f0a50d8ab8fa09ec342cd74"
       }
     }
   }
