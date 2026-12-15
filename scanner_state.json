@@ -1,177 +1,88 @@
 {
-  "date": "2026-12-14",
-  "next_number": 16,
+  "date": "2026-12-15",
+  "next_number": 12,
   "signals": {
-    "HEI": {
+    "TOWNS": {
       "number": 1,
       "metrics": {
-        "base": "HEI",
-        "symbol": "HEIUSDT",
-        "coin_name": "Heima",
-        "market_cap": 2391096.0,
-        "ratio": 4.648042153054499,
-        "price_change": -30.93719,
-        "current_volume": 539910.13705,
-        "daily_spike": 1.0541990031629802,
-        "hourly_spike": 1.291516174290853,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
+        "base": "TOWNS",
+        "symbol": "TOWNSUSDT",
+        "coin_name": "Towns",
+        "market_cap": 1415058.0,
+        "ratio": 8.956397546955673,
+        "price_change": 7.4521,
+        "current_volume": 392635.892868,
+        "daily_spike": 3.5050846267859015,
+        "hourly_spike": 0.6690909869985352,
+        "onchain_volume_h1": 80.4,
+        "onchain_buys_h1": 18,
+        "onchain_sells_h1": 10,
+        "onchain_liquidity": 63015.62,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     },
-    "EDEN": {
+    "MIRA": {
       "number": 2,
       "metrics": {
-        "base": "EDEN",
-        "symbol": "EDENUSDT",
-        "coin_name": "OpenEden",
-        "market_cap": 69927339.0,
-        "ratio": 2.9604683226970785,
-        "price_change": 31.03341,
-        "current_volume": 3156334.261815,
-        "daily_spike": 1.2084765556834292,
-        "hourly_spike": 3.5557250725537655,
-        "onchain_volume_h1": 98329.07,
-        "onchain_buys_h1": 553,
-        "onchain_sells_h1": 726,
-        "onchain_liquidity": 162602.04,
+        "base": "MIRA",
+        "symbol": "MIRAUSDT",
+        "coin_name": "Mira",
+        "market_cap": 12536815.0,
+        "ratio": 7.411228210673923,
+        "price_change": 22.68608,
+        "current_volume": 1286855.564286,
+        "daily_spike": 5.096425362086501,
+        "hourly_spike": 0.6373497120614743,
+        "onchain_volume_h1": 1449.84,
+        "onchain_buys_h1": 107,
+        "onchain_sells_h1": 119,
+        "onchain_liquidity": 142926.82,
         "chains": [
-          "ethereum",
           "bsc"
         ],
-        "pool_count": 3,
+        "pool_count": 1,
         "onchain_checked": true
       }
     },
-    "PROMPT": {
+    "AIA": {
       "number": 3,
       "metrics": {
-        "base": "PROMPT",
-        "symbol": "PROMPTUSDT",
-        "coin_name": "Wayfinder",
-        "market_cap": 3342291.0,
-        "ratio": 2.219927588591179,
-        "price_change": -23.74828,
-        "current_volume": 164389.776417,
-        "daily_spike": 1.8156463532952294,
-        "hourly_spike": 0.7563017166879802,
-        "onchain_volume_h1": 2988.39,
-        "onchain_buys_h1": 1,
-        "onchain_sells_h1": 17,
-        "onchain_liquidity": 151681.18,
-        "chains": [
-          "ethereum"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "AT": {
-      "number": 4,
-      "metrics": {
-        "base": "AT",
-        "symbol": "ATUSDT",
-        "coin_name": "Apro",
-        "market_cap": 18388368.0,
-        "ratio": 2.371492239006746,
-        "price_change": -52.65435,
-        "current_volume": 2272760.46769,
-        "daily_spike": 1.7532484175073313,
-        "hourly_spike": 0.20401088470406512,
-        "onchain_volume_h1": 505173.93,
-        "onchain_buys_h1": 1632,
-        "onchain_sells_h1": 1656,
-        "onchain_liquidity": 813229.64,
+        "base": "AIA",
+        "symbol": "AIAUSDT",
+        "coin_name": "DeAgentAI",
+        "market_cap": 3964059.0,
+        "ratio": 5.022739066194524,
+        "price_change": 32.51888,
+        "current_volume": 324157.46309,
+        "daily_spike": 2.919641481611587,
+        "hourly_spike": 1.0171741444598414,
+        "onchain_volume_h1": 128551.7,
+        "onchain_buys_h1": 503,
+        "onchain_sells_h1": 571,
+        "onchain_liquidity": 513049.05,
         "chains": [
           "bsc"
         ],
         "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "TNSR": {
-      "number": 5,
-      "metrics": {
-        "base": "TNSR",
-        "symbol": "TNSRUSDT",
-        "coin_name": "Tensor",
-        "market_cap": 11107382.0,
-        "ratio": 2.1323508996089267,
-        "price_change": -14.95571,
-        "current_volume": 393078.11957,
-        "daily_spike": 1.8236586607342318,
-        "hourly_spike": 0.48999572475270675,
-        "onchain_volume_h1": 1.1,
-        "onchain_buys_h1": 15,
-        "onchain_sells_h1": 5,
-        "onchain_liquidity": 21843.53,
-        "chains": [
-          "solana"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "PORTO": {
-      "number": 6,
-      "metrics": {
-        "base": "PORTO",
-        "symbol": "PORTOUSDT",
-        "coin_name": "FC Porto",
-        "market_cap": 3541411.0,
-        "ratio": 2.246914577268778,
-        "price_change": -12.57391,
-        "current_volume": 317826.47796,
-        "daily_spike": 1.3343778175244,
-        "hourly_spike": 0.46083347419178544,
-        "onchain_volume_h1": 377.15,
-        "onchain_buys_h1": 11,
-        "onchain_sells_h1": 6,
-        "onchain_liquidity": 12050.32,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "GUA": {
-      "number": 7,
-      "metrics": {
-        "base": "GUA",
-        "symbol": "GUAUSDT",
-        "coin_name": "Superfortune",
-        "market_cap": 1655865.0,
-        "ratio": 2.1239195224248353,
-        "price_change": -1.93874,
-        "current_volume": 53476.5219,
-        "daily_spike": 1.0403044181506327,
-        "hourly_spike": 1.1071320339581032,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
         "onchain_checked": true
       }
     },
     "AUXR": {
-      "number": 8,
+      "number": 4,
       "metrics": {
         "base": "AUXR",
         "symbol": "AUXRUSDT",
         "coin_name": "Auxite Reserve",
-        "market_cap": 424034.0,
-        "ratio": 4.062678936123047,
-        "price_change": -0.74707,
-        "current_volume": 429061.06550216,
-        "daily_spike": 1.4139823876858175,
-        "hourly_spike": 1.0303750998212822,
+        "market_cap": 416310.0,
+        "ratio": 4.39045182676371,
+        "price_change": -2.4776,
+        "current_volume": 388252.84300129,
+        "daily_spike": 1.1749020733013378,
+        "hourly_spike": 0.9335633488363536,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -181,18 +92,18 @@
         "onchain_checked": true
       }
     },
-    "TAIKO": {
-      "number": 9,
+    "HEI": {
+      "number": 5,
       "metrics": {
-        "base": "TAIKO",
-        "symbol": "TAIKOUSDT",
-        "coin_name": "Taiko",
-        "market_cap": 16968558.0,
-        "ratio": 3.0243737269837543,
-        "price_change": 38.88141,
-        "current_volume": 429209.84531,
-        "daily_spike": 4.674851872199908,
-        "hourly_spike": 0.958433920795066,
+        "base": "HEI",
+        "symbol": "HEIUSDT",
+        "coin_name": "Heima",
+        "market_cap": 2258518.0,
+        "ratio": 4.1701885926966265,
+        "price_change": -35.61759,
+        "current_volume": 385735.60856,
+        "daily_spike": 0.7035104313189016,
+        "hourly_spike": 0.39474274170125345,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -203,17 +114,17 @@
       }
     },
     "SAPIEN": {
-      "number": 10,
+      "number": 6,
       "metrics": {
         "base": "SAPIEN",
         "symbol": "SAPIENUSDT",
         "coin_name": "Sapien",
-        "market_cap": 10710861.0,
-        "ratio": 3.7122033420095732,
-        "price_change": 18.56442,
-        "current_volume": 1282418.117022,
-        "daily_spike": 3.662832176115037,
-        "hourly_spike": 1.332105741417978,
+        "market_cap": 10171127.0,
+        "ratio": 4.084639784755416,
+        "price_change": 2.06738,
+        "current_volume": 1446122.817682,
+        "daily_spike": 3.2317393307244147,
+        "hourly_spike": 0.20633100549857059,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -223,110 +134,18 @@
         "onchain_checked": true
       }
     },
-    "MIRA": {
-      "number": 11,
-      "metrics": {
-        "base": "MIRA",
-        "symbol": "MIRAUSDT",
-        "coin_name": "Mira",
-        "market_cap": 14087515.0,
-        "ratio": 3.1494113049746533,
-        "price_change": 40.00796,
-        "current_volume": 1197875.521602,
-        "daily_spike": 14.091192090645896,
-        "hourly_spike": 0.8281201610844905,
-        "onchain_volume_h1": 7035.85,
-        "onchain_buys_h1": 355,
-        "onchain_sells_h1": 352,
-        "onchain_liquidity": 159151.44,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "AIA": {
-      "number": 12,
-      "metrics": {
-        "base": "AIA",
-        "symbol": "AIAUSDT",
-        "coin_name": "DeAgentAI",
-        "market_cap": 4108219.0,
-        "ratio": 4.607969292776262,
-        "price_change": 39.97364,
-        "current_volume": 299642.45819,
-        "daily_spike": 3.680544797042412,
-        "hourly_spike": 0.7930879388687667,
-        "onchain_volume_h1": 372093.69,
-        "onchain_buys_h1": 1009,
-        "onchain_sells_h1": 1068,
-        "onchain_liquidity": 522908.55,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "TOWNS": {
-      "number": 13,
-      "metrics": {
-        "base": "TOWNS",
-        "symbol": "TOWNSUSDT",
-        "coin_name": "Towns",
-        "market_cap": 1454707.0,
-        "ratio": 8.131255984882179,
-        "price_change": 10.39695,
-        "current_volume": 356905.222689,
-        "daily_spike": 5.358277284968112,
-        "hourly_spike": 1.0859214409865217,
-        "onchain_volume_h1": 255.22,
-        "onchain_buys_h1": 35,
-        "onchain_sells_h1": 39,
-        "onchain_liquidity": 64657.32,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "ACT": {
-      "number": 14,
-      "metrics": {
-        "base": "ACT",
-        "symbol": "ACTUSDT",
-        "coin_name": "Act I The AI Prophecy",
-        "market_cap": 7434419.0,
-        "ratio": 2.6683840391562543,
-        "price_change": -14.14023,
-        "current_volume": 637713.561298,
-        "daily_spike": 2.937747539017572,
-        "hourly_spike": 1.1892307250427019,
-        "onchain_volume_h1": 22955.19,
-        "onchain_buys_h1": 161,
-        "onchain_sells_h1": 120,
-        "onchain_liquidity": 970909.53,
-        "chains": [
-          "solana"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
     "MITO": {
-      "number": 15,
+      "number": 7,
       "metrics": {
         "base": "MITO",
         "symbol": "MITOUSDT",
         "coin_name": "Mitosis",
-        "market_cap": 1658017.0,
-        "ratio": 3.672532911303081,
-        "price_change": 1.9366,
-        "current_volume": 226574.440532,
-        "daily_spike": 2.1151646368084434,
-        "hourly_spike": 13.773788923487885,
+        "market_cap": 1570838.0,
+        "ratio": 3.1186812389310674,
+        "price_change": -3.11798,
+        "current_volume": 194358.789834,
+        "daily_spike": 1.5950561787298427,
+        "hourly_spike": 0.7028760113227294,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -336,6 +155,95 @@
         ],
         "pool_count": 1,
         "onchain_checked": true
+      }
+    },
+    "ACT": {
+      "number": 8,
+      "metrics": {
+        "base": "ACT",
+        "symbol": "ACTUSDT",
+        "coin_name": "Act I The AI Prophecy",
+        "market_cap": 6760549.0,
+        "ratio": 3.0172883888571773,
+        "price_change": -21.80336,
+        "current_volume": 717456.807421,
+        "daily_spike": 2.515391809155032,
+        "hourly_spike": 0.25520097958903515,
+        "onchain_volume_h1": 4027.38,
+        "onchain_buys_h1": 109,
+        "onchain_sells_h1": 68,
+        "onchain_liquidity": 920356.02,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "EDEN": {
+      "number": 9,
+      "metrics": {
+        "base": "EDEN",
+        "symbol": "EDENUSDT",
+        "coin_name": "OpenEden",
+        "market_cap": 58286723.0,
+        "ratio": 2.7783948842003006,
+        "price_change": 6.88287,
+        "current_volume": 3359993.129189,
+        "daily_spike": 1.1019047913834128,
+        "hourly_spike": 1.0448860381151763,
+        "onchain_volume_h1": 95746.31,
+        "onchain_buys_h1": 281,
+        "onchain_sells_h1": 507,
+        "onchain_liquidity": 153755.8,
+        "chains": [
+          "ethereum",
+          "bsc"
+        ],
+        "pool_count": 3,
+        "onchain_checked": true
+      }
+    },
+    "TAIKO": {
+      "number": 10,
+      "metrics": {
+        "base": "TAIKO",
+        "symbol": "TAIKOUSDT",
+        "coin_name": "Taiko",
+        "market_cap": 14652949.0,
+        "ratio": 2.6944013112991794,
+        "price_change": -36.87322,
+        "current_volume": 417627.98865,
+        "daily_spike": 2.7761819509939443,
+        "hourly_spike": 0.9710801079954935,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "PROMPT": {
+      "number": 11,
+      "metrics": {
+        "base": "PROMPT",
+        "symbol": "PROMPTUSDT",
+        "coin_name": "Wayfinder",
+        "market_cap": 3276983.0,
+        "ratio": 2.0255625372484385,
+        "price_change": -21.33911,
+        "current_volume": 150357.728001,
+        "daily_spike": 1.4879714698381767,
+        "hourly_spike": 0.44669156302297525,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": false
       }
     }
   },
