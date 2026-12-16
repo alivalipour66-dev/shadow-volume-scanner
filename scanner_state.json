@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "next_number": 22,
+  "next_number": 23,
   "signals": {
     "GUA": {
       "number": 1,
@@ -52,16 +52,16 @@
         "base": "TOWNS",
         "symbol": "TOWNSUSDT",
         "coin_name": "Towns",
-        "market_cap": 1273311.0,
-        "ratio": 2.873428408299308,
-        "price_change": -14.26536,
-        "current_volume": 151337.916897,
-        "daily_spike": 1.0729505394694667,
-        "hourly_spike": 0.7616158824420945,
-        "onchain_volume_h1": 64.07,
-        "onchain_buys_h1": 10,
-        "onchain_sells_h1": 13,
-        "onchain_liquidity": 55232.37,
+        "market_cap": 1310467.0,
+        "ratio": 2.686762810509536,
+        "price_change": -5.76688,
+        "current_volume": 132248.404787,
+        "daily_spike": 0.9376103501990313,
+        "hourly_spike": 1.0498288869474228,
+        "onchain_volume_h1": 110.82,
+        "onchain_buys_h1": 22,
+        "onchain_sells_h1": 14,
+        "onchain_liquidity": 56786.84,
         "chains": [
           "bsc"
         ],
@@ -75,16 +75,16 @@
         "base": "EDEN",
         "symbol": "EDENUSDT",
         "coin_name": "OpenEden",
-        "market_cap": 23166575.0,
-        "ratio": 3.1429788822905413,
-        "price_change": -6.97448,
-        "current_volume": 1517357.95684,
-        "daily_spike": 0.5182952280692539,
-        "hourly_spike": 0.6931928906704032,
-        "onchain_volume_h1": 6908.049999999999,
-        "onchain_buys_h1": 107,
-        "onchain_sells_h1": 72,
-        "onchain_liquidity": 93091.36,
+        "market_cap": 22857123.0,
+        "ratio": 3.0883994892970565,
+        "price_change": 1.57263,
+        "current_volume": 1487150.42122,
+        "daily_spike": 0.5079770157496087,
+        "hourly_spike": 0.8594244176508805,
+        "onchain_volume_h1": 4429.84,
+        "onchain_buys_h1": 56,
+        "onchain_sells_h1": 75,
+        "onchain_liquidity": 92901.29000000001,
         "chains": [
           "ethereum",
           "bsc"
@@ -338,18 +338,20 @@
         "base": "BASED",
         "symbol": "BASEDUSDT",
         "coin_name": "Based",
-        "market_cap": 12072505.0,
-        "ratio": 3.168014757500618,
-        "price_change": 19.44551,
-        "current_volume": 827391.79656,
-        "daily_spike": 5.080594442102651,
-        "hourly_spike": 2.148478343834939,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
+        "market_cap": 14422922.0,
+        "ratio": 2.94609053560714,
+        "price_change": 21.55705,
+        "current_volume": 915966.1938229,
+        "daily_spike": 5.624485005578704,
+        "hourly_spike": 1.251668881836757,
+        "onchain_volume_h1": 1562.08,
+        "onchain_buys_h1": 79,
+        "onchain_sells_h1": 10,
+        "onchain_liquidity": 10539.44,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     },
@@ -462,6 +464,29 @@
         "chains": [],
         "pool_count": 0,
         "onchain_checked": false
+      }
+    },
+    "PORTO": {
+      "number": 22,
+      "metrics": {
+        "base": "PORTO",
+        "symbol": "PORTOUSDT",
+        "coin_name": "FC Porto",
+        "market_cap": 4087216.0,
+        "ratio": 2.352909168490239,
+        "price_change": 28.04727,
+        "current_volume": 269606.8512,
+        "daily_spike": 1.0319069889769883,
+        "hourly_spike": 3.1069420804438783,
+        "onchain_volume_h1": 1360.73,
+        "onchain_buys_h1": 32,
+        "onchain_sells_h1": 28,
+        "onchain_liquidity": 12837.55,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
       }
     }
   },
