@@ -29,16 +29,16 @@
         "base": "BANK",
         "symbol": "BANKUSDT",
         "coin_name": "Lorenzo Protocol",
-        "market_cap": 9221102.0,
-        "ratio": 4.874035554535673,
-        "price_change": 6.33355,
-        "current_volume": 821513.34861,
-        "daily_spike": 3.621202695134128,
-        "hourly_spike": 0.34397915549372915,
-        "onchain_volume_h1": 77850.27,
-        "onchain_buys_h1": 549,
-        "onchain_sells_h1": 569,
-        "onchain_liquidity": 273058.19,
+        "market_cap": 9757664.0,
+        "ratio": 5.0688271291161495,
+        "price_change": 17.88838,
+        "current_volume": 868785.83176,
+        "daily_spike": 3.8295781812757768,
+        "hourly_spike": 0.40849181925298766,
+        "onchain_volume_h1": 505250.01,
+        "onchain_buys_h1": 2042,
+        "onchain_sells_h1": 2255,
+        "onchain_liquidity": 283491.53,
         "chains": [
           "bsc"
         ],
@@ -52,16 +52,16 @@
         "base": "TOWNS",
         "symbol": "TOWNSUSDT",
         "coin_name": "Towns",
-        "market_cap": 1276761.0,
-        "ratio": 4.996039979291347,
-        "price_change": -18.97476,
-        "current_volume": 227029.059344,
-        "daily_spike": 1.6095830885803553,
-        "hourly_spike": 0.77190658922572,
-        "onchain_volume_h1": 63.9,
-        "onchain_buys_h1": 12,
-        "onchain_sells_h1": 12,
-        "onchain_liquidity": 55335.48,
+        "market_cap": 1280084.0,
+        "ratio": 4.3446734745532325,
+        "price_change": -15.59072,
+        "current_volume": 201986.566885,
+        "daily_spike": 1.4320376568440951,
+        "hourly_spike": 0.37815762264617925,
+        "onchain_volume_h1": 37.45,
+        "onchain_buys_h1": 9,
+        "onchain_sells_h1": 5,
+        "onchain_liquidity": 55662.45,
         "chains": [
           "bsc"
         ],
@@ -380,16 +380,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6512244.0,
-        "ratio": 2.4901402650146403,
-        "price_change": -1.13014,
-        "current_volume": 88508.93947775,
-        "daily_spike": 0.8597814145595082,
-        "hourly_spike": 0.6754014107711719,
-        "onchain_volume_h1": 51076.16,
-        "onchain_buys_h1": 57,
-        "onchain_sells_h1": 36,
-        "onchain_liquidity": 1109579.98,
+        "market_cap": 6466646.0,
+        "ratio": 2.5218471832229565,
+        "price_change": -2.22141,
+        "current_volume": 88432.56301628,
+        "daily_spike": 0.8590394888007181,
+        "hourly_spike": 1.000915008132809,
+        "onchain_volume_h1": 979.1600000000001,
+        "onchain_buys_h1": 13,
+        "onchain_sells_h1": 13,
+        "onchain_liquidity": 1106646.23,
         "chains": [
           "solana"
         ],
@@ -403,19 +403,21 @@
         "base": "PNUT",
         "symbol": "PNUTUSDT",
         "coin_name": "Peanut the Squirrel",
-        "market_cap": 10916190.0,
-        "ratio": 2.1258952070273605,
-        "price_change": -47.96649,
-        "current_volume": 590280.49386,
-        "daily_spike": 3.959116770915,
-        "hourly_spike": 1.0796359353125977,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": false
+        "market_cap": 10961258.0,
+        "ratio": 2.4673476347331667,
+        "price_change": -48.00375,
+        "current_volume": 629241.66935,
+        "daily_spike": 4.2204363383096934,
+        "hourly_spike": 1.6876354676322936,
+        "onchain_volume_h1": 250286.47,
+        "onchain_buys_h1": 831,
+        "onchain_sells_h1": 1082,
+        "onchain_liquidity": 1156442.68,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
       }
     }
   },
@@ -684,6 +686,12 @@
       "time": 1797403289.9816482,
       "platforms": {
         "solana": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump"
+      }
+    },
+    "peanut-the-squirrel": {
+      "time": 1797407371.382735,
+      "platforms": {
+        "solana": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump"
       }
     }
   }
