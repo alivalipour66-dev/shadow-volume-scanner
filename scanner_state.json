@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "next_number": 10,
+  "next_number": 11,
   "signals": {
     "XDP": {
       "number": 1,
@@ -8,12 +8,12 @@
         "base": "XDP",
         "symbol": "XDPUSDT",
         "coin_name": "Doppler Finance",
-        "market_cap": 10520294.0,
-        "ratio": 3.5752220422737233,
-        "price_change": 3.467,
-        "current_volume": 133433.756945,
-        "daily_spike": 1.2685934675723904,
-        "hourly_spike": 0.4986800325596145,
+        "market_cap": 10242050.0,
+        "ratio": 2.7128520169302046,
+        "price_change": -8.88062,
+        "current_volume": 111482.903926,
+        "daily_spike": 1.059900334851686,
+        "hourly_spike": 0.6664553466087592,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -29,16 +29,16 @@
         "base": "BASED",
         "symbol": "BASEDUSDT",
         "coin_name": "Based",
-        "market_cap": 13599947.0,
-        "ratio": 3.1400222368513644,
-        "price_change": 17.57023,
-        "current_volume": 933781.2784361,
-        "daily_spike": 3.2193370524491645,
-        "hourly_spike": 0.39894884482460036,
-        "onchain_volume_h1": 88.39,
-        "onchain_buys_h1": 8,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 10251.55,
+        "market_cap": 13194209.0,
+        "ratio": 3.014159545297486,
+        "price_change": 10.10041,
+        "current_volume": 870194.3371075,
+        "daily_spike": 3.0001124856277794,
+        "hourly_spike": 0.33769228603497164,
+        "onchain_volume_h1": 401.37,
+        "onchain_buys_h1": 6,
+        "onchain_sells_h1": 31,
+        "onchain_liquidity": 10079.43,
         "chains": [
           "bsc"
         ],
@@ -203,6 +203,29 @@
           "bsc"
         ],
         "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "XCX": {
+      "number": 10,
+      "metrics": {
+        "base": "XCX",
+        "symbol": "XCXUSDT",
+        "coin_name": "Xeleb Protocol",
+        "market_cap": 151613.0,
+        "ratio": 5.029324662133194,
+        "price_change": 54.83403,
+        "current_volume": 70995.0503567,
+        "daily_spike": 1.1402533709965135,
+        "hourly_spike": 0.9969201900838861,
+        "onchain_volume_h1": 49712.54,
+        "onchain_buys_h1": 660,
+        "onchain_sells_h1": 634,
+        "onchain_liquidity": 53195.340000000004,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 2,
         "onchain_checked": true
       }
     }
