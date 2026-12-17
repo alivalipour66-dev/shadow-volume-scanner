@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "next_number": 13,
+  "next_number": 14,
   "signals": {
     "XDP": {
       "number": 1,
@@ -29,16 +29,16 @@
         "base": "BASED",
         "symbol": "BASEDUSDT",
         "coin_name": "Based",
-        "market_cap": 12952515.0,
-        "ratio": 2.892346621486252,
-        "price_change": 11.51742,
-        "current_volume": 811024.6675899,
-        "daily_spike": 2.7961170598700367,
-        "hourly_spike": 0.4250930626703159,
-        "onchain_volume_h1": 1056.28,
-        "onchain_buys_h1": 2,
-        "onchain_sells_h1": 15,
-        "onchain_liquidity": 10150.55,
+        "market_cap": 13122786.0,
+        "ratio": 2.7631218706149747,
+        "price_change": 6.28209,
+        "current_volume": 774412.6241938,
+        "daily_spike": 2.6698920962807637,
+        "hourly_spike": 0.33263548732912734,
+        "onchain_volume_h1": 72.12,
+        "onchain_buys_h1": 8,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 10006.18,
         "chains": [
           "bsc"
         ],
@@ -99,16 +99,16 @@
         "base": "PORTO",
         "symbol": "PORTOUSDT",
         "coin_name": "FC Porto",
-        "market_cap": 3492419.0,
-        "ratio": 3.0286397479798386,
-        "price_change": 6.91826,
-        "current_volume": 321163.04036,
-        "daily_spike": 1.086086743778409,
-        "hourly_spike": 0.18692865680589787,
-        "onchain_volume_h1": 60.05,
-        "onchain_buys_h1": 6,
+        "market_cap": 3512773.0,
+        "ratio": 3.0357068333194315,
+        "price_change": 6.31165,
+        "current_volume": 322443.13572,
+        "daily_spike": 1.0904156808806045,
+        "hourly_spike": 0.25423767631543914,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
-        "onchain_liquidity": 11925.75,
+        "onchain_liquidity": 11861.45,
         "chains": [
           "bsc"
         ],
@@ -258,18 +258,41 @@
         "base": "NOT",
         "symbol": "NOTUSDT",
         "coin_name": "Notcoin",
-        "market_cap": 33352807.0,
-        "ratio": 2.6170347521274597,
-        "price_change": 51.70772,
-        "current_volume": 2023606.573915,
-        "daily_spike": 21.078546715879522,
-        "hourly_spike": 0.9033801143761484,
+        "market_cap": 34698299.0,
+        "ratio": 2.848024999726932,
+        "price_change": 55.76523,
+        "current_volume": 2095919.375841,
+        "daily_spike": 21.831780468527604,
+        "hourly_spike": 0.4378162879417625,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "CLANKER": {
+      "number": 13,
+      "metrics": {
+        "base": "CLANKER",
+        "symbol": "CLANKERUSDT",
+        "coin_name": "Clanker Terminal",
+        "market_cap": 196727.0,
+        "ratio": 2.966893207338088,
+        "price_change": -8.66551,
+        "current_volume": 56891.36092,
+        "daily_spike": 0.9860538058670446,
+        "hourly_spike": 0.9645311263901211,
+        "onchain_volume_h1": 29678.95,
+        "onchain_buys_h1": 207,
+        "onchain_sells_h1": 154,
+        "onchain_liquidity": 28205.58,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     }
@@ -573,6 +596,12 @@
       "time": 1797500326.990097,
       "platforms": {
         "the-open-network": "EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT"
+      }
+    },
+    "clanker-terminal": {
+      "time": 1797506890.144604,
+      "platforms": {
+        "solana": "jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY"
       }
     }
   }
