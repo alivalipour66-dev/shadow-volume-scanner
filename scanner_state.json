@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "next_number": 12,
+  "next_number": 13,
   "signals": {
     "XDP": {
       "number": 1,
@@ -8,12 +8,12 @@
         "base": "XDP",
         "symbol": "XDPUSDT",
         "coin_name": "Doppler Finance",
-        "market_cap": 10242050.0,
-        "ratio": 2.7128520169302046,
-        "price_change": -8.88062,
-        "current_volume": 111482.903926,
-        "daily_spike": 1.059900334851686,
-        "hourly_spike": 0.6664553466087592,
+        "market_cap": 10204262.0,
+        "ratio": 2.360250354214739,
+        "price_change": -6.89072,
+        "current_volume": 104341.43174,
+        "daily_spike": 0.9920042853704157,
+        "hourly_spike": 0.6361414317615612,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -29,16 +29,16 @@
         "base": "BASED",
         "symbol": "BASEDUSDT",
         "coin_name": "Based",
-        "market_cap": 13194209.0,
-        "ratio": 3.014159545297486,
-        "price_change": 10.10041,
-        "current_volume": 870194.3371075,
-        "daily_spike": 3.0001124856277794,
-        "hourly_spike": 0.33769228603497164,
-        "onchain_volume_h1": 401.37,
+        "market_cap": 13308014.0,
+        "ratio": 2.9055855366548307,
+        "price_change": 14.74812,
+        "current_volume": 823536.1824729,
+        "daily_spike": 2.8392521969468585,
+        "hourly_spike": 0.2878249594555669,
+        "onchain_volume_h1": 78.41,
         "onchain_buys_h1": 6,
-        "onchain_sells_h1": 31,
-        "onchain_liquidity": 10079.43,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 10136.16,
         "chains": [
           "bsc"
         ],
@@ -99,16 +99,16 @@
         "base": "PORTO",
         "symbol": "PORTOUSDT",
         "coin_name": "FC Porto",
-        "market_cap": 3528893.0,
-        "ratio": 2.95681280220171,
-        "price_change": 8.76939,
-        "current_volume": 317896.04113,
-        "daily_spike": 1.0750386339097893,
-        "hourly_spike": 0.38765193422761407,
-        "onchain_volume_h1": 449.98,
-        "onchain_buys_h1": 11,
-        "onchain_sells_h1": 10,
-        "onchain_liquidity": 12033.77,
+        "market_cap": 3492419.0,
+        "ratio": 3.0286397479798386,
+        "price_change": 6.91826,
+        "current_volume": 321163.04036,
+        "daily_spike": 1.086086743778409,
+        "hourly_spike": 0.18692865680589787,
+        "onchain_volume_h1": 60.05,
+        "onchain_buys_h1": 6,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 11925.75,
         "chains": [
           "bsc"
         ],
@@ -212,16 +212,16 @@
         "base": "XCX",
         "symbol": "XCXUSDT",
         "coin_name": "Xeleb Protocol",
-        "market_cap": 114724.0,
-        "ratio": 6.612766291272968,
-        "price_change": 15.93793,
-        "current_volume": 75964.331934,
-        "daily_spike": 1.2200651331049752,
-        "hourly_spike": 1.8956319678837203,
-        "onchain_volume_h1": 118025.37,
-        "onchain_buys_h1": 1050,
-        "onchain_sells_h1": 1040,
-        "onchain_liquidity": 45879.659999999996,
+        "market_cap": 108817.0,
+        "ratio": 6.744975509341371,
+        "price_change": 10.34162,
+        "current_volume": 77003.9202867,
+        "daily_spike": 1.2367619889795625,
+        "hourly_spike": 2.5456315390127,
+        "onchain_volume_h1": 13045.81,
+        "onchain_buys_h1": 147,
+        "onchain_sells_h1": 139,
+        "onchain_liquidity": 47082.740000000005,
         "chains": [
           "bsc"
         ],
@@ -249,6 +249,27 @@
           "bsc"
         ],
         "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "NOT": {
+      "number": 12,
+      "metrics": {
+        "base": "NOT",
+        "symbol": "NOTUSDT",
+        "coin_name": "Notcoin",
+        "market_cap": 33352807.0,
+        "ratio": 2.6170347521274597,
+        "price_change": 51.70772,
+        "current_volume": 2023606.573915,
+        "daily_spike": 21.078546715879522,
+        "hourly_spike": 0.9033801143761484,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     }
@@ -544,6 +565,12 @@
       "platforms": {
         "ethereum": "0xad29f2723fcdbcf665f210f25e06f97477e417cf",
         "binance-smart-chain": "0x46f2564e0fa8248d15125e7e54173cfbdef91be7"
+      }
+    },
+    "notcoin": {
+      "time": 1797500326.990097,
+      "platforms": {
+        "the-open-network": "EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT"
       }
     }
   }
