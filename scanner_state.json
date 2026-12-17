@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "next_number": 14,
+  "next_number": 15,
   "signals": {
     "XDP": {
       "number": 1,
@@ -76,16 +76,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6671646.0,
-        "ratio": 3.0695531507517035,
-        "price_change": 4.41024,
-        "current_volume": 85057.16252578,
-        "daily_spike": 0.9796606295105188,
-        "hourly_spike": 1.065017452133539,
-        "onchain_volume_h1": 2285.04,
-        "onchain_buys_h1": 19,
-        "onchain_sells_h1": 7,
-        "onchain_liquidity": 1144258.6099999999,
+        "market_cap": 6749503.0,
+        "ratio": 3.138841630265221,
+        "price_change": 6.23152,
+        "current_volume": 84865.91819766,
+        "daily_spike": 0.9774579397744301,
+        "hourly_spike": 1.1757673110864149,
+        "onchain_volume_h1": 803.92,
+        "onchain_buys_h1": 9,
+        "onchain_sells_h1": 5,
+        "onchain_liquidity": 1162437.5,
         "chains": [
           "solana"
         ],
@@ -279,20 +279,43 @@
         "base": "CLANKER",
         "symbol": "CLANKERUSDT",
         "coin_name": "Clanker Terminal",
-        "market_cap": 295106.0,
-        "ratio": 2.919032483243309,
-        "price_change": 88.91535,
-        "current_volume": 55774.40248,
-        "daily_spike": 0.9666944320896081,
-        "hourly_spike": 1.033991666261238,
-        "onchain_volume_h1": 37678.61,
-        "onchain_buys_h1": 342,
-        "onchain_sells_h1": 188,
-        "onchain_liquidity": 35739.59,
+        "market_cap": 288164.0,
+        "ratio": 2.5434474812953733,
+        "price_change": 337.17006,
+        "current_volume": 55151.49453,
+        "daily_spike": 0.9558980520264552,
+        "hourly_spike": 0.929254909105685,
+        "onchain_volume_h1": 17097.4,
+        "onchain_buys_h1": 179,
+        "onchain_sells_h1": 111,
+        "onchain_liquidity": 37966.95,
         "chains": [
           "solana"
         ],
         "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "AEON": {
+      "number": 14,
+      "metrics": {
+        "base": "AEON",
+        "symbol": "AEONUSDT",
+        "coin_name": "AEON",
+        "market_cap": 4041305.0,
+        "ratio": 3.0578709105103425,
+        "price_change": 33.7966,
+        "current_volume": 222088.304406,
+        "daily_spike": 3.3385686287315597,
+        "hourly_spike": 1.6080725751463116,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 57103.469999999994,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 3,
         "onchain_checked": true
       }
     }
@@ -602,6 +625,12 @@
       "time": 1797506890.144604,
       "platforms": {
         "solana": "jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY"
+      }
+    },
+    "aeon-3": {
+      "time": 1797528442.2004466,
+      "platforms": {
+        "binance-smart-chain": "0x277add739c6e0477616948357af9e79fe1ec9b80"
       }
     }
   }
