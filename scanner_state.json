@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "next_number": 11,
+  "next_number": 12,
   "signals": {
     "XDP": {
       "number": 1,
@@ -212,20 +212,43 @@
         "base": "XCX",
         "symbol": "XCXUSDT",
         "coin_name": "Xeleb Protocol",
-        "market_cap": 151613.0,
-        "ratio": 5.029324662133194,
-        "price_change": 54.83403,
-        "current_volume": 70995.0503567,
-        "daily_spike": 1.1402533709965135,
-        "hourly_spike": 0.9969201900838861,
-        "onchain_volume_h1": 49712.54,
-        "onchain_buys_h1": 660,
-        "onchain_sells_h1": 634,
-        "onchain_liquidity": 53195.340000000004,
+        "market_cap": 114724.0,
+        "ratio": 6.612766291272968,
+        "price_change": 15.93793,
+        "current_volume": 75964.331934,
+        "daily_spike": 1.2200651331049752,
+        "hourly_spike": 1.8956319678837203,
+        "onchain_volume_h1": 118025.37,
+        "onchain_buys_h1": 1050,
+        "onchain_sells_h1": 1040,
+        "onchain_liquidity": 45879.659999999996,
         "chains": [
           "bsc"
         ],
         "pool_count": 2,
+        "onchain_checked": true
+      }
+    },
+    "GRVT": {
+      "number": 11,
+      "metrics": {
+        "base": "GRVT",
+        "symbol": "GRVTUSDT",
+        "coin_name": "GRVT Token",
+        "market_cap": 14720765.0,
+        "ratio": 2.049737972177397,
+        "price_change": 10.12146,
+        "current_volume": 292933.05633,
+        "daily_spike": 3.2262988803828465,
+        "hourly_spike": 0.3951246371717569,
+        "onchain_volume_h1": 4353.59,
+        "onchain_buys_h1": 55,
+        "onchain_sells_h1": 58,
+        "onchain_liquidity": 22279.25,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     }
@@ -514,6 +537,13 @@
       "platforms": {
         "binance-smart-chain": "0x59264f02d301281f3393e1385c0aefd446eb0f00",
         "base": "0x59264f02d301281f3393e1385c0aefd446eb0f00"
+      }
+    },
+    "grvt": {
+      "time": 1797496901.716434,
+      "platforms": {
+        "ethereum": "0xad29f2723fcdbcf665f210f25e06f97477e417cf",
+        "binance-smart-chain": "0x46f2564e0fa8248d15125e7e54173cfbdef91be7"
       }
     }
   }
