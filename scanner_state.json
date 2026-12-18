@@ -1,227 +1,23 @@
 {
-  "date": "2026-12-17",
-  "next_number": 15,
+  "date": "2026-12-18",
+  "next_number": 5,
   "signals": {
-    "XDP": {
-      "number": 1,
-      "metrics": {
-        "base": "XDP",
-        "symbol": "XDPUSDT",
-        "coin_name": "Doppler Finance",
-        "market_cap": 10223023.0,
-        "ratio": 2.048834967895504,
-        "price_change": -5.01149,
-        "current_volume": 95816.978347,
-        "daily_spike": 0.9109598320283537,
-        "hourly_spike": 0.6230803086392382,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "BASED": {
-      "number": 2,
-      "metrics": {
-        "base": "BASED",
-        "symbol": "BASEDUSDT",
-        "coin_name": "Based",
-        "market_cap": 13682014.0,
-        "ratio": 2.268064774674255,
-        "price_change": 10.42043,
-        "current_volume": 598520.7815429,
-        "daily_spike": 2.0634812168315992,
-        "hourly_spike": 0.3982773125857076,
-        "onchain_volume_h1": 275.79,
-        "onchain_buys_h1": 23,
-        "onchain_sells_h1": 1,
-        "onchain_liquidity": 11343.22,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "EDEN": {
-      "number": 3,
-      "metrics": {
-        "base": "EDEN",
-        "symbol": "EDENUSDT",
-        "coin_name": "OpenEden",
-        "market_cap": 25350474.0,
-        "ratio": 3.658668867493365,
-        "price_change": 22.2652,
-        "current_volume": 1453418.313033,
-        "daily_spike": 0.6068220929320555,
-        "hourly_spike": 0.5019662147043255,
-        "onchain_volume_h1": 11682.77,
-        "onchain_buys_h1": 183,
-        "onchain_sells_h1": 81,
-        "onchain_liquidity": 99106.04999999999,
-        "chains": [
-          "ethereum",
-          "bsc"
-        ],
-        "pool_count": 3,
-        "onchain_checked": true
-      }
-    },
-    "VINE": {
-      "number": 4,
-      "metrics": {
-        "base": "VINE",
-        "symbol": "VINEUSDT",
-        "coin_name": "Vine",
-        "market_cap": 6870266.0,
-        "ratio": 3.0087500251081982,
-        "price_change": 6.12525,
-        "current_volume": 88032.07723875,
-        "daily_spike": 1.0139247259593624,
-        "hourly_spike": 1.3135844729498765,
-        "onchain_volume_h1": 5805.47,
-        "onchain_buys_h1": 54,
-        "onchain_sells_h1": 44,
-        "onchain_liquidity": 1152338.08,
-        "chains": [
-          "solana"
-        ],
-        "pool_count": 2,
-        "onchain_checked": true
-      }
-    },
-    "PORTO": {
-      "number": 5,
-      "metrics": {
-        "base": "PORTO",
-        "symbol": "PORTOUSDT",
-        "coin_name": "FC Porto",
-        "market_cap": 3476506.0,
-        "ratio": 2.6371647280344117,
-        "price_change": 2.79262,
-        "current_volume": 282100.84453,
-        "daily_spike": 0.9539889375480158,
-        "hourly_spike": 0.3570328322610548,
-        "onchain_volume_h1": 123.43,
-        "onchain_buys_h1": 5,
-        "onchain_sells_h1": 2,
-        "onchain_liquidity": 11961.55,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "AUXR": {
-      "number": 6,
-      "metrics": {
-        "base": "AUXR",
-        "symbol": "AUXRUSDT",
-        "coin_name": "Auxite Reserve",
-        "market_cap": 573234.0,
-        "ratio": 2.9413468147388326,
-        "price_change": 2.3176,
-        "current_volume": 412524.51960612,
-        "daily_spike": 1.0697181985341118,
-        "hourly_spike": 1.2605193828463823,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "MITO": {
-      "number": 7,
-      "metrics": {
-        "base": "MITO",
-        "symbol": "MITOUSDT",
-        "coin_name": "Mitosis",
-        "market_cap": 1753539.0,
-        "ratio": 2.35079972558352,
-        "price_change": 6.67746,
-        "current_volume": 139389.784597,
-        "daily_spike": 0.9636507769316719,
-        "hourly_spike": 0.9050223226318329,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 41546.02,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "TOWNS": {
-      "number": 8,
-      "metrics": {
-        "base": "TOWNS",
-        "symbol": "TOWNSUSDT",
-        "coin_name": "Towns",
-        "market_cap": 1355623.0,
-        "ratio": 2.0400716128304106,
-        "price_change": 7.9737,
-        "current_volume": 117267.259056,
-        "daily_spike": 0.7858748499373861,
-        "hourly_spike": 0.5713091485955208,
-        "onchain_volume_h1": 19.53,
-        "onchain_buys_h1": 5,
-        "onchain_sells_h1": 2,
-        "onchain_liquidity": 59066.31,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "PARTI": {
-      "number": 9,
-      "metrics": {
-        "base": "PARTI",
-        "symbol": "PARTIUSDT",
-        "coin_name": "Particle Network",
-        "market_cap": 7696031.0,
-        "ratio": 2.0325352119813447,
-        "price_change": 2.75921,
-        "current_volume": 362375.09038,
-        "daily_spike": 2.2994441795983684,
-        "hourly_spike": 0.19477633760232133,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 340685.74,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
     "XCX": {
-      "number": 10,
+      "number": 1,
       "metrics": {
         "base": "XCX",
         "symbol": "XCXUSDT",
         "coin_name": "Xeleb Protocol",
-        "market_cap": 108817.0,
-        "ratio": 6.744975509341371,
-        "price_change": 10.34162,
-        "current_volume": 77003.9202867,
-        "daily_spike": 1.2367619889795625,
-        "hourly_spike": 2.5456315390127,
-        "onchain_volume_h1": 13045.81,
-        "onchain_buys_h1": 147,
-        "onchain_sells_h1": 139,
-        "onchain_liquidity": 47082.740000000005,
+        "market_cap": 105221.0,
+        "ratio": 5.805780214976098,
+        "price_change": 1.76102,
+        "current_volume": 74711.2507302,
+        "daily_spike": 1.3043868547551916,
+        "hourly_spike": 0.9288256185780226,
+        "onchain_volume_h1": 462.24,
+        "onchain_buys_h1": 14,
+        "onchain_sells_h1": 17,
+        "onchain_liquidity": 45965.7,
         "chains": [
           "bsc"
         ],
@@ -229,41 +25,18 @@
         "onchain_checked": true
       }
     },
-    "GRVT": {
-      "number": 11,
+    "AUXR": {
+      "number": 2,
       "metrics": {
-        "base": "GRVT",
-        "symbol": "GRVTUSDT",
-        "coin_name": "GRVT Token",
-        "market_cap": 14720765.0,
-        "ratio": 2.049737972177397,
-        "price_change": 10.12146,
-        "current_volume": 292933.05633,
-        "daily_spike": 3.2262988803828465,
-        "hourly_spike": 0.3951246371717569,
-        "onchain_volume_h1": 4353.59,
-        "onchain_buys_h1": 55,
-        "onchain_sells_h1": 58,
-        "onchain_liquidity": 22279.25,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "NOT": {
-      "number": 12,
-      "metrics": {
-        "base": "NOT",
-        "symbol": "NOTUSDT",
-        "coin_name": "Notcoin",
-        "market_cap": 33107045.0,
-        "ratio": 3.087252244952698,
-        "price_change": 50.18388,
-        "current_volume": 2193492.493263,
-        "daily_spike": 22.8481339140566,
-        "hourly_spike": 0.325108048434257,
+        "base": "AUXR",
+        "symbol": "AUXRUSDT",
+        "coin_name": "Auxite Reserve",
+        "market_cap": 569258.0,
+        "ratio": 2.9546163602443882,
+        "price_change": 1.06064,
+        "current_volume": 420235.23053349,
+        "daily_spike": 1.1536339727689677,
+        "hourly_spike": 0.956954275911408,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -273,49 +46,47 @@
         "onchain_checked": true
       }
     },
-    "CLANKER": {
-      "number": 13,
+    "VINE": {
+      "number": 3,
       "metrics": {
-        "base": "CLANKER",
-        "symbol": "CLANKERUSDT",
-        "coin_name": "Clanker Terminal",
-        "market_cap": 288164.0,
-        "ratio": 2.5434474812953733,
-        "price_change": 337.17006,
-        "current_volume": 55151.49453,
-        "daily_spike": 0.9558980520264552,
-        "hourly_spike": 0.929254909105685,
-        "onchain_volume_h1": 17097.4,
-        "onchain_buys_h1": 179,
-        "onchain_sells_h1": 111,
-        "onchain_liquidity": 37966.95,
+        "base": "VINE",
+        "symbol": "VINEUSDT",
+        "coin_name": "Vine",
+        "market_cap": 6745116.0,
+        "ratio": 2.8946348735885343,
+        "price_change": 4.84197,
+        "current_volume": 89692.924742,
+        "daily_spike": 1.1470638864400324,
+        "hourly_spike": 0.9077483230556749,
+        "onchain_volume_h1": 692.29,
+        "onchain_buys_h1": 9,
+        "onchain_sells_h1": 7,
+        "onchain_liquidity": 1141628.95,
         "chains": [
           "solana"
         ],
-        "pool_count": 1,
+        "pool_count": 2,
         "onchain_checked": true
       }
     },
-    "AEON": {
-      "number": 14,
+    "NOT": {
+      "number": 4,
       "metrics": {
-        "base": "AEON",
-        "symbol": "AEONUSDT",
-        "coin_name": "AEON",
-        "market_cap": 4041305.0,
-        "ratio": 3.0578709105103425,
-        "price_change": 33.7966,
-        "current_volume": 222088.304406,
-        "daily_spike": 3.3385686287315597,
-        "hourly_spike": 1.6080725751463116,
+        "base": "NOT",
+        "symbol": "NOTUSDT",
+        "coin_name": "Notcoin",
+        "market_cap": 32187369.0,
+        "ratio": 2.4911641271456513,
+        "price_change": 44.58713,
+        "current_volume": 2416795.304808,
+        "daily_spike": 19.704422408284742,
+        "hourly_spike": 0.2120442297754731,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
-        "onchain_liquidity": 57103.469999999994,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 3,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     }
