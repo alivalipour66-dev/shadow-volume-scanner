@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "next_number": 7,
+  "next_number": 8,
   "signals": {
     "XCX": {
       "number": 1,
@@ -52,16 +52,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 7044328.0,
-        "ratio": 2.9581351123911324,
-        "price_change": 4.38117,
-        "current_volume": 89703.66251551,
-        "daily_spike": 1.147201209559437,
-        "hourly_spike": 2.3948111388868742,
-        "onchain_volume_h1": 5185.52,
-        "onchain_buys_h1": 33,
-        "onchain_sells_h1": 35,
-        "onchain_liquidity": 1175498.16,
+        "market_cap": 7112326.0,
+        "ratio": 2.987332132975907,
+        "price_change": 5.98176,
+        "current_volume": 93958.36070305,
+        "daily_spike": 1.2016136468020333,
+        "hourly_spike": 1.593358510879038,
+        "onchain_volume_h1": 4347.23,
+        "onchain_buys_h1": 30,
+        "onchain_sells_h1": 45,
+        "onchain_liquidity": 1182807.44,
         "chains": [
           "solana"
         ],
@@ -132,6 +132,27 @@
           "bsc"
         ],
         "pool_count": 3,
+        "onchain_checked": true
+      }
+    },
+    "MMT": {
+      "number": 7,
+      "metrics": {
+        "base": "MMT",
+        "symbol": "MMTUSDT",
+        "coin_name": "Momentum",
+        "market_cap": 32807964.0,
+        "ratio": 2.4978066606022855,
+        "price_change": 23.47437,
+        "current_volume": 948148.73206,
+        "daily_spike": 6.057597291377857,
+        "hourly_spike": 6.803587328715733,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     }
@@ -453,6 +474,13 @@
       "time": 1797576072.2069187,
       "platforms": {
         "base": "0x001aad84c21a5cd4d696c56d44866e9703c43f77"
+      }
+    },
+    "momentum-3": {
+      "time": 1797622600.4182782,
+      "platforms": {
+        "sui": "0x35169bc93e1fddfcf3a82a9eae726d349689ed59e4b065369af8789fe59f8608::mmt::MMT",
+        "binance-smart-chain": "0xac246674dd88dd08f9c6dd0ab5e2115988bff34a"
       }
     }
   }
