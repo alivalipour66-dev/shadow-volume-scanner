@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "next_number": 7,
+  "next_number": 8,
   "signals": {
     "GALA": {
       "number": 1,
@@ -97,16 +97,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6887295.0,
-        "ratio": 2.618264064483952,
-        "price_change": -1.42634,
-        "current_volume": 88228.79292713,
-        "daily_spike": 1.0582711360702055,
-        "hourly_spike": 1.3664429687158572,
-        "onchain_volume_h1": 5372.29,
-        "onchain_buys_h1": 72,
-        "onchain_sells_h1": 72,
-        "onchain_liquidity": 1188494.01,
+        "market_cap": 6911463.0,
+        "ratio": 2.6217290029621805,
+        "price_change": -1.86299,
+        "current_volume": 83255.08198586,
+        "daily_spike": 0.9986133468873719,
+        "hourly_spike": 0.7605861779310922,
+        "onchain_volume_h1": 552.26,
+        "onchain_buys_h1": 17,
+        "onchain_sells_h1": 10,
+        "onchain_liquidity": 1190698.52,
         "chains": [
           "solana"
         ],
@@ -132,6 +132,29 @@
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "HANA": {
+      "number": 7,
+      "metrics": {
+        "base": "HANA",
+        "symbol": "HANAUSDT",
+        "coin_name": "Hana Network",
+        "market_cap": 3672000.0,
+        "ratio": 2.0015743464052287,
+        "price_change": 5.95807,
+        "current_volume": 267830.183279,
+        "daily_spike": 3.1569771039211956,
+        "hourly_spike": 0.39521911914596064,
+        "onchain_volume_h1": 32219.69,
+        "onchain_buys_h1": 164,
+        "onchain_sells_h1": 163,
+        "onchain_liquidity": 911872.31,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     }
@@ -468,6 +491,12 @@
         "ethereum": "0xd1d2eb1b1e90b638588728b4130137d262c87cae",
         "solana": "eEUiUs4JWYZrp72djAGF1A8PhpR6rHphGeGN7GbVLp6",
         "galachain": "E3bVbsc7viP1A8tn3ayChk3BAt"
+      }
+    },
+    "hana-network": {
+      "time": 1797718911.4926374,
+      "platforms": {
+        "binance-smart-chain": "0x6261963ebe9ff014aad10ecc3b0238d4d04e8353"
       }
     }
   }
