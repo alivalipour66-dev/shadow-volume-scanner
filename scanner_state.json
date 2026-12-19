@@ -1,42 +1,87 @@
 {
-  "date": "2026-12-18",
-  "next_number": 9,
+  "date": "2026-12-19",
+  "next_number": 6,
   "signals": {
-    "XCX": {
+    "GALA": {
       "number": 1,
       "metrics": {
-        "base": "XCX",
-        "symbol": "XCXUSDT",
-        "coin_name": "Xeleb Protocol",
-        "market_cap": 108023.0,
-        "ratio": 5.748747951825075,
-        "price_change": 1.42581,
-        "current_volume": 73497.6032096,
-        "daily_spike": 1.283197731876046,
-        "hourly_spike": 0.882223746725066,
-        "onchain_volume_h1": 1201.15,
-        "onchain_buys_h1": 33,
-        "onchain_sells_h1": 29,
-        "onchain_liquidity": 46920.41,
+        "base": "GALA",
+        "symbol": "GALAUSDT",
+        "coin_name": "GALA",
+        "market_cap": 49869868.0,
+        "ratio": 12.239893676879193,
+        "price_change": -14.95479,
+        "current_volume": 623660.342241,
+        "daily_spike": 3.3100451045647565,
+        "hourly_spike": 0.9836011914446244,
+        "onchain_volume_h1": 14.1,
+        "onchain_buys_h1": 1,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 455247.83,
         "chains": [
+          "ethereum"
+        ],
+        "pool_count": 8,
+        "onchain_checked": true
+      }
+    },
+    "EDEN": {
+      "number": 2,
+      "metrics": {
+        "base": "EDEN",
+        "symbol": "EDENUSDT",
+        "coin_name": "OpenEden",
+        "market_cap": 30295873.0,
+        "ratio": 3.9813770014153413,
+        "price_change": 25.88948,
+        "current_volume": 1098416.242366,
+        "daily_spike": 0.5807673670377114,
+        "hourly_spike": 0.7605115275002595,
+        "onchain_volume_h1": 7104.76,
+        "onchain_buys_h1": 104,
+        "onchain_sells_h1": 74,
+        "onchain_liquidity": 117431.81,
+        "chains": [
+          "ethereum",
           "bsc"
         ],
-        "pool_count": 2,
+        "pool_count": 3,
+        "onchain_checked": true
+      }
+    },
+    "MMT": {
+      "number": 3,
+      "metrics": {
+        "base": "MMT",
+        "symbol": "MMTUSDT",
+        "coin_name": "Momentum",
+        "market_cap": 31208491.0,
+        "ratio": 3.214107308168152,
+        "price_change": 12.95001,
+        "current_volume": 1249567.70297,
+        "daily_spike": 4.186159100759102,
+        "hourly_spike": 0.43182273368607355,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     },
     "AUXR": {
-      "number": 2,
+      "number": 4,
       "metrics": {
         "base": "AUXR",
         "symbol": "AUXRUSDT",
         "coin_name": "Auxite Reserve",
-        "market_cap": 566188.0,
-        "ratio": 3.2377549506524335,
-        "price_change": -1.1202,
-        "current_volume": 426761.88816946,
-        "daily_spike": 1.1715510188194105,
-        "hourly_spike": 1.3405023551192699,
+        "market_cap": 565179.0,
+        "ratio": 3.158089737941431,
+        "price_change": -0.70923,
+        "current_volume": 407058.89072393,
+        "daily_spike": 1.0623054390773883,
+        "hourly_spike": 0.9022284383332344,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -47,135 +92,25 @@
       }
     },
     "VINE": {
-      "number": 3,
+      "number": 5,
       "metrics": {
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 7031429.0,
-        "ratio": 3.0178262484055516,
-        "price_change": 2.90658,
-        "current_volume": 98692.36679524,
-        "daily_spike": 1.2621558516878495,
-        "hourly_spike": 1.3391596204789835,
-        "onchain_volume_h1": 3268.28,
-        "onchain_buys_h1": 23,
-        "onchain_sells_h1": 12,
-        "onchain_liquidity": 1167109.39,
+        "market_cap": 6960599.0,
+        "ratio": 2.9794773409587307,
+        "price_change": 2.69239,
+        "current_volume": 100098.96614435,
+        "daily_spike": 1.2006493924100905,
+        "hourly_spike": 0.8239377997901339,
+        "onchain_volume_h1": 10108.29,
+        "onchain_buys_h1": 50,
+        "onchain_sells_h1": 91,
+        "onchain_liquidity": 1183745.3299999998,
         "chains": [
           "solana"
         ],
         "pool_count": 2,
-        "onchain_checked": true
-      }
-    },
-    "NOT": {
-      "number": 4,
-      "metrics": {
-        "base": "NOT",
-        "symbol": "NOTUSDT",
-        "coin_name": "Notcoin",
-        "market_cap": 31192799.0,
-        "ratio": 3.7638192391776064,
-        "price_change": 38.70996,
-        "current_volume": 2472684.873533,
-        "daily_spike": 20.160096775155356,
-        "hourly_spike": 0.7854331323685512,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "CP": {
-      "number": 5,
-      "metrics": {
-        "base": "CP",
-        "symbol": "CPUSDT",
-        "coin_name": "Cluster Protocol",
-        "market_cap": 6954958.0,
-        "ratio": 3.074266300385998,
-        "price_change": 19.82907,
-        "current_volume": 185573.6906405,
-        "daily_spike": 2.269898273075072,
-        "hourly_spike": 1.189046719043712,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "EDEN": {
-      "number": 6,
-      "metrics": {
-        "base": "EDEN",
-        "symbol": "EDENUSDT",
-        "coin_name": "OpenEden",
-        "market_cap": 33871877.0,
-        "ratio": 3.4759063396457184,
-        "price_change": 42.31851,
-        "current_volume": 903374.19177,
-        "daily_spike": 0.4799079510461388,
-        "hourly_spike": 4.56248693259095,
-        "onchain_volume_h1": 43850.899999999994,
-        "onchain_buys_h1": 423,
-        "onchain_sells_h1": 430,
-        "onchain_liquidity": 124295.88,
-        "chains": [
-          "ethereum",
-          "bsc"
-        ],
-        "pool_count": 3,
-        "onchain_checked": true
-      }
-    },
-    "MMT": {
-      "number": 7,
-      "metrics": {
-        "base": "MMT",
-        "symbol": "MMTUSDT",
-        "coin_name": "Momentum",
-        "market_cap": 33354375.0,
-        "ratio": 2.7703057544924765,
-        "price_change": 25.2127,
-        "current_volume": 1044693.46131,
-        "daily_spike": 6.6744088428007835,
-        "hourly_spike": 9.473763662705696,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "GALA": {
-      "number": 8,
-      "metrics": {
-        "base": "GALA",
-        "symbol": "GALAUSDT",
-        "coin_name": "GALA",
-        "market_cap": 55298452.0,
-        "ratio": 12.08768238213974,
-        "price_change": -6.69084,
-        "current_volume": 525594.871434,
-        "daily_spike": 4.739460605548735,
-        "hourly_spike": 86.55053449368712,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 459488.58999999997,
-        "chains": [
-          "ethereum"
-        ],
-        "pool_count": 8,
         "onchain_checked": true
       }
     }
