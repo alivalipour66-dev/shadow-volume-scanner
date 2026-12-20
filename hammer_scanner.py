@@ -8,9 +8,9 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 # ==========================================
-# GREEN HAMMER SCANNER 2.0
+# GREEN HAMMER SCANNER 2.1
 # MEXC DATA -> TOOBIT SPOT
-# 4H GREEN HAMMER
+# DIAGNOSTIC VERSION
 # ==========================================
 
 MEXC = "https://api.mexc.com"
@@ -33,7 +33,7 @@ STATE_FILE = Path("hammer_state.json")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "GreenHammerScanner/2.0"
+    "User-Agent": "GreenHammerScanner/2.1"
 })
 
 
@@ -50,7 +50,7 @@ def today_utc():
 
 
 # ==========================================
-# STATE / DUPLICATE CONTROL
+# STATE
 # ==========================================
 
 def load_state():
@@ -71,7 +71,9 @@ def load_state():
         if not isinstance(state, dict):
             return default
 
-        if not isinstance(state.get("last_candle_by_symbol"), dict):
+        if not isinstance(
+            state.get("last_candle_by_symbol"), dict
+        ):
             state["last_candle_by_symbol"] = {}
 
         state.setdefault("next_number", 1)
@@ -161,7 +163,7 @@ def send_telegram(message):
 
 
 # ==========================================
-# TOOBIT SPOT SYMBOLS
+# TOOBIT SYMBOLS
 # ==========================================
 
 def load_toobit_symbols():
@@ -185,7 +187,7 @@ def load_toobit_symbols():
 
 
 # ==========================================
-# MEXC SPOT SYMBOLS
+# MEXC SYMBOLS
 # ==========================================
 
 def load_mexc_symbols():
@@ -223,7 +225,9 @@ def load_common_symbols():
     print("Loading MEXC Spot markets...")
     mexc_symbols = load_mexc_symbols()
 
-    common = sorted(toobit_symbols.intersection(mexc_symbols))
+    common = sorted(
+        toobit_symbols.intersection(mexc_symbols)
+    )
 
     print("Toobit USDT pairs:", len(toobit_symbols))
     print("MEXC USDT pairs:", len(mexc_symbols))
@@ -233,7 +237,7 @@ def load_common_symbols():
 
 
 # ==========================================
-# GET MEXC 4H CANDLES
+# MEXC 4H CANDLES
 # ==========================================
 
 def get_4h_candles(symbol):
@@ -249,24 +253,40 @@ def get_4h_candles(symbol):
 
 
 # ==========================================
-# GREEN HAMMER DETECTION
+# DIAGNOSTIC CANDLE ANALYSIS
 # ==========================================
 
-def detect_green_hammer(candle):
+def analyze_candle(candle, now_ms, stats):
 
     if not isinstance(candle, list) or len(candle) < 7:
         return None
 
-    open_time = int(candle[0])
+    stats["valid"] += 1
 
-    open_price = float(candle[1])
-    high_price = float(candle[2])
-    low_price = float(candle[3])
-    close_price = float(candle[4])
+    try:
+        open_time = int(candle[0])
+        close_time = int(candle[6])
 
-    # Only green candles
+        open_price = float(candle[1])
+        high_price = float(candle[2])
+        low_price = float(candle[3])
+        close_price = float(candle[4])
+        volume = float(candle[5])
+
+    except (ValueError, TypeError):
+        return None
+
+    # Only fully closed candles
+    if close_time >= now_ms:
+        return None
+
+    stats["closed"] += 1
+
+    # Green candle
     if close_price <= open_price:
         return None
+
+    stats["green"] += 1
 
     total_range = high_price - low_price
     body = close_price - open_price
@@ -281,13 +301,19 @@ def detect_green_hammer(candle):
     if body / total_range > BODY_MAX_RATIO:
         return None
 
+    stats["small_body"] += 1
+
     # Long lower wick
     if lower_wick < body * LOWER_WICK_MIN_BODY:
         return None
 
+    stats["long_lower_wick"] += 1
+
     # Short upper wick
     if upper_wick > body * UPPER_WICK_MAX_BODY:
         return None
+
+    stats["hammer"] += 1
 
     return {
         "open_time": open_time,
@@ -295,7 +321,7 @@ def detect_green_hammer(candle):
         "high": high_price,
         "low": low_price,
         "close": close_price,
-        "volume": float(candle[5]),
+        "volume": volume,
         "body_percent": body / total_range * 100,
         "lower_body_ratio": lower_wick / body,
         "upper_body_ratio": upper_wick / body
@@ -303,7 +329,7 @@ def detect_green_hammer(candle):
 
 
 # ==========================================
-# MESSAGE
+# TELEGRAM MESSAGE
 # ==========================================
 
 def format_message(number, symbol, candle):
@@ -356,61 +382,70 @@ def main():
     if not TELEGRAM_TOKEN or not CHAT_ID:
         raise RuntimeError("Telegram secrets missing")
 
-    now = utc_now()
-    now_ms = int(now.timestamp() * 1000)
-
-    four_hours_ms = 4 * 60 * 60 * 1000
+    now_ms = int(utc_now().timestamp() * 1000)
 
     state = load_state()
-
     symbols = load_common_symbols()
 
-    sent = 0
-    detected = 0
-    errors = 0
+    stats = {
+        "requested": 0,
+        "fetched": 0,
+        "valid": 0,
+        "closed": 0,
+        "green": 0,
+        "small_body": 0,
+        "long_lower_wick": 0,
+        "hammer": 0,
+        "errors": 0,
+        "sent": 0
+    }
 
     print("--------------------------------")
-    print("GREEN HAMMER SCANNER 2.0")
+    print("GREEN HAMMER SCANNER 2.1")
     print("CANDLE SOURCE: MEXC")
     print("TRADE MARKET: TOOBIT SPOT")
     print("--------------------------------")
 
     for symbol in symbols:
 
+        stats["requested"] += 1
+
         try:
 
             candles = get_4h_candles(symbol)
 
             if not isinstance(candles, list):
+                print(f"Unexpected candle response: {symbol}")
+                stats["errors"] += 1
                 continue
 
-            # Only completed MEXC candles
+            stats["fetched"] += 1
+
             completed = [
                 c for c in candles
                 if (
                     isinstance(c, list)
                     and len(c) >= 7
-                    and (
-                        int(c[6]) < now_ms
-                        or int(c[0]) + four_hours_ms <= now_ms
-                    )
+                    and int(c[6]) < now_ms
                 )
             ]
 
             if not completed:
                 continue
 
+            # Analyze latest completed candle only
             candle = completed[-1]
 
-            pattern = detect_green_hammer(candle)
+            pattern = analyze_candle(
+                candle,
+                now_ms,
+                stats
+            )
 
             if pattern is None:
                 continue
 
-            detected += 1
-
             candle_id = str(pattern["open_time"])
-
             state_key = f"MEXC:{symbol}"
 
             previous = state[
@@ -430,13 +465,12 @@ def main():
 
             send_telegram(message)
 
-            # Save only after successful Telegram delivery
             state["last_candle_by_symbol"][state_key] = candle_id
             state["next_number"] = number + 1
 
             save_state(state)
 
-            sent += 1
+            stats["sent"] += 1
 
             print(
                 f"GREEN HAMMER SENT: "
@@ -445,21 +479,37 @@ def main():
 
         except Exception as exc:
 
-            errors += 1
-
+            stats["errors"] += 1
             print(f"Error for {symbol}: {exc}")
 
         time.sleep(REQUEST_DELAY)
 
     save_state(state)
 
+    # ======================================
+    # DIAGNOSTIC REPORT
+    # ======================================
+
+    print("")
+    print("================================")
+    print("GREEN HAMMER DIAGNOSTIC REPORT")
+    print("================================")
+
+    print("Symbols requested:", stats["requested"])
+    print("Symbols with API response:", stats["fetched"])
+    print("Valid candles:", stats["valid"])
+    print("Closed candles:", stats["closed"])
+    print("Green candles:", stats["green"])
+    print("Small body candles:", stats["small_body"])
+    print("Long lower wick candles:", stats["long_lower_wick"])
+    print("Complete hammer patterns:", stats["hammer"])
+
     print("--------------------------------")
+    print("Messages sent:", stats["sent"])
+    print("Errors:", stats["errors"])
+    print("================================")
+
     print("GREEN HAMMER SCAN COMPLETED")
-    print("Markets:", len(symbols))
-    print("Patterns detected:", detected)
-    print("Messages sent:", sent)
-    print("Errors:", errors)
-    print("--------------------------------")
 
 
 if __name__ == "__main__":
