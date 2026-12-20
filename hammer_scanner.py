@@ -8,7 +8,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 # ==========================================
-# GREEN HAMMER SCANNER 2.1
+# GREEN HAMMER SCANNER 2.2
 # MEXC DATA -> TOOBIT SPOT
 # DIAGNOSTIC VERSION
 # ==========================================
@@ -24,7 +24,6 @@ CANDLE_LIMIT = 3
 
 BODY_MAX_RATIO = 0.25
 LOWER_WICK_MIN_BODY = 2.0
-UPPER_WICK_MAX_BODY = 0.30
 
 TIMEOUT = 20
 REQUEST_DELAY = 0.15
@@ -33,7 +32,7 @@ STATE_FILE = Path("hammer_state.json")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "GreenHammerScanner/2.1"
+    "User-Agent": "GreenHammerScanner/2.2"
 })
 
 
@@ -309,8 +308,8 @@ def analyze_candle(candle, now_ms, stats):
 
     stats["long_lower_wick"] += 1
 
-    # Short upper wick
-    if upper_wick > body * UPPER_WICK_MAX_BODY:
+    # Upper wick must be at most half of lower wick
+    if upper_wick > lower_wick * 0.5:
         return None
 
     stats["hammer"] += 1
@@ -324,7 +323,8 @@ def analyze_candle(candle, now_ms, stats):
         "volume": volume,
         "body_percent": body / total_range * 100,
         "lower_body_ratio": lower_wick / body,
-        "upper_body_ratio": upper_wick / body
+        "upper_body_ratio": upper_wick / body,
+        "upper_lower_ratio": upper_wick / lower_wick
     }
 
 
@@ -363,7 +363,10 @@ def format_message(number, symbol, candle):
         f"{candle['lower_body_ratio']:.2f}x\n"
 
         f"Upper Wick / Body: "
-        f"{candle['upper_body_ratio']:.2f}x\n\n"
+        f"{candle['upper_body_ratio']:.2f}x\n"
+
+        f"Upper Wick / Lower Wick: "
+        f"{candle['upper_lower_ratio'] * 100:.2f}%\n\n"
 
         f"Candle Open (UTC): "
         f"{candle_time.strftime('%Y-%m-%d %H:%M')}\n\n"
@@ -401,7 +404,7 @@ def main():
     }
 
     print("--------------------------------")
-    print("GREEN HAMMER SCANNER 2.1")
+    print("GREEN HAMMER SCANNER 2.2")
     print("CANDLE SOURCE: MEXC")
     print("TRADE MARKET: TOOBIT SPOT")
     print("--------------------------------")
