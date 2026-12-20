@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 
 # ==========================================
-# GREEN HAMMER SCANNER 1.0
+# GREEN HAMMER SCANNER 1.1
 # TOOBIT SPOT - 4H
 # ==========================================
 
@@ -19,6 +19,7 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 INTERVAL = "4h"
+CANDLE_MS = 4 * 60 * 60 * 1000
 
 BODY_MAX_RATIO = 0.25
 LOWER_WICK_MIN_BODY = 2.0
@@ -29,25 +30,17 @@ STATE_FILE = Path("hammer_state.json")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "GreenHammerScanner/1.0"
+    "User-Agent": "GreenHammerScanner/1.1"
 })
 
 
 # ==========================================
-# TIME
+# STATE
 # ==========================================
-
-def utc_now():
-    return datetime.now(timezone.utc)
-
 
 def today_utc():
-    return utc_now().strftime("%Y-%m-%d")
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-
-# ==========================================
-# STATE / DUPLICATE CONTROL
-# ==========================================
 
 def load_state():
 
@@ -77,7 +70,7 @@ def load_state():
         return state
 
     except Exception as exc:
-        print("State error:", exc)
+        print("State loading error:", exc)
         return default
 
 
@@ -100,7 +93,6 @@ def get_json(url, params=None):
     for attempt in range(5):
 
         try:
-
             response = session.get(
                 url,
                 params=params,
@@ -114,11 +106,12 @@ def get_json(url, params=None):
             response.raise_for_status()
             return response.json()
 
-        except requests.exceptions.RequestException:
+        except requests.exceptions.RequestException as exc:
 
             if attempt == 4:
                 raise
 
+            print("API retry:", exc)
             time.sleep(3 * (attempt + 1))
 
     raise RuntimeError("API request failed")
@@ -149,12 +142,14 @@ def send_telegram(message):
 
     response.raise_for_status()
 
-    if not response.json().get("ok"):
-        raise RuntimeError("Telegram message failed")
+    result = response.json()
+
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram error: {result}")
 
 
 # ==========================================
-# TOOBIT SPOT MARKETS
+# TOOBIT SPOT SYMBOLS
 # ==========================================
 
 def load_spot_symbols():
@@ -172,14 +167,13 @@ def load_spot_symbols():
             and item.get("quoteAsset") == "USDT"
             and item.get("symbol")
         ):
-
             symbols.append(item["symbol"])
 
     return sorted(set(symbols))
 
 
 # ==========================================
-# GET 4H CANDLES
+# 4H CANDLES
 # ==========================================
 
 def get_4h_candles(symbol):
@@ -195,22 +189,26 @@ def get_4h_candles(symbol):
 
 
 # ==========================================
-# GREEN HAMMER DETECTION
+# DETECT GREEN HAMMER
 # ==========================================
 
 def detect_green_hammer(candle):
 
-    if len(candle) < 5:
+    if not isinstance(candle, list) or len(candle) < 5:
         return None
 
     open_time = int(candle[0])
+
+    # Toobit timestamps are milliseconds.
+    if open_time < 100000000000:
+        open_time *= 1000
 
     open_price = float(candle[1])
     high_price = float(candle[2])
     low_price = float(candle[3])
     close_price = float(candle[4])
 
-    # Only green candles
+    # Green candle only
     if close_price <= open_price:
         return None
 
@@ -223,15 +221,15 @@ def detect_green_hammer(candle):
     lower_wick = open_price - low_price
     upper_wick = high_price - close_price
 
-    # Body must be small
+    # Small body
     if body / total_range > BODY_MAX_RATIO:
         return None
 
-    # Lower shadow must be long
+    # Long lower shadow
     if lower_wick < body * LOWER_WICK_MIN_BODY:
         return None
 
-    # Upper shadow must be short
+    # Short upper shadow
     if upper_wick > body * UPPER_WICK_MAX_BODY:
         return None
 
@@ -266,13 +264,13 @@ def format_message(number, symbol, candle):
         f"Market: TOOBIT SPOT\n"
         f"Timeframe: 4H\n\n"
 
-        f"🕯 CANDLE DATA\n"
+        f"📊 CANDLE DATA\n"
         f"Open: {candle['open']:.12g}\n"
         f"High: {candle['high']:.12g}\n"
         f"Low: {candle['low']:.12g}\n"
         f"Close: {candle['close']:.12g}\n\n"
 
-        f"📊 PATTERN DATA\n"
+        f"📈 PATTERN DATA\n"
         f"Body / Range: "
         f"{candle['body_percent']:.2f}%\n"
 
@@ -282,7 +280,7 @@ def format_message(number, symbol, candle):
         f"Upper Wick / Body: "
         f"{candle['upper_body_ratio']:.2f}x\n\n"
 
-        f"Candle Open (UTC): "
+        f"Candle Open UTC: "
         f"{candle_time.strftime('%Y-%m-%d %H:%M')}\n\n"
 
         f"⚠️ Bullish reversal candidate. "
@@ -291,7 +289,7 @@ def format_message(number, symbol, candle):
 
 
 # ==========================================
-# MAIN
+# MAIN SCANNER
 # ==========================================
 
 def main():
@@ -299,53 +297,67 @@ def main():
     if not TELEGRAM_TOKEN or not CHAT_ID:
         raise RuntimeError("Telegram secrets missing")
 
-    now = utc_now()
-
-    # Existing workflow runs hourly.
-    # Hammer scanner only runs at 4H boundaries.
-    if now.hour % 4 != 0:
-        print("Not a 4H scan boundary. Skipping.")
-        return
-
     state = load_state()
+
+    # Always save initial state, even with zero signals.
+    save_state(state)
+
+    now_ms = int(time.time() * 1000)
+
+    print("================================")
+    print("GREEN HAMMER SCANNER 1.1")
+    print("Market: TOOBIT SPOT")
+    print("Timeframe: 4H")
+    print("================================")
 
     print("Loading Toobit Spot markets...")
 
     symbols = load_spot_symbols()
 
-    print("Spot USDT pairs:", len(symbols))
+    print("USDT Spot markets:", len(symbols))
 
-    now_ms = int(now.timestamp() * 1000)
-    four_hours_ms = 4 * 60 * 60 * 1000
-
-    sent = 0
     detected = 0
+    sent = 0
+    skipped = 0
     errors = 0
 
-    for symbol in symbols:
+    for index, symbol in enumerate(symbols, start=1):
 
         try:
 
             candles = get_4h_candles(symbol)
 
             if not isinstance(candles, list):
+                skipped += 1
                 continue
 
-            # Only completed candles
-            completed = [
-                c for c in candles
-                if len(c) >= 5
-                and int(c[0]) + four_hours_ms <= now_ms
-            ]
+            # Select only fully closed candles.
+            completed = []
+
+            for c in candles:
+
+                if not isinstance(c, list) or len(c) < 5:
+                    continue
+
+                open_time = int(c[0])
+
+                if open_time < 100000000000:
+                    open_time *= 1000
+
+                if open_time + CANDLE_MS <= now_ms:
+                    completed.append(c)
 
             if not completed:
+                skipped += 1
                 continue
 
             candle = completed[-1]
 
+            # Detect pattern
             pattern = detect_green_hammer(candle)
 
             if pattern is None:
+                skipped += 1
                 continue
 
             detected += 1
@@ -369,7 +381,7 @@ def main():
 
             send_telegram(message)
 
-            # Save only after successful Telegram delivery
+            # Save after successful delivery.
             state["last_candle_by_symbol"][symbol] = candle_id
             state["next_number"] = number + 1
 
@@ -382,27 +394,28 @@ def main():
                 f"{symbol} #{number:03d}"
             )
 
-            time.sleep(0.15)
-
         except Exception as exc:
 
             errors += 1
 
-            print(
-                f"Error for {symbol}: {exc}"
-            )
+            print(f"ERROR {symbol}: {exc}")
 
-        time.sleep(0.06)
+        # Avoid excessive API requests.
+        time.sleep(0.10)
+
+        if index % 50 == 0:
+            print(f"Progress: {index}/{len(symbols)}")
 
     save_state(state)
 
-    print("--------------------------------")
+    print("================================")
     print("GREEN HAMMER SCAN COMPLETED")
     print("Markets:", len(symbols))
-    print("Patterns detected:", detected)
+    print("Detected:", detected)
     print("Messages sent:", sent)
+    print("Skipped:", skipped)
     print("Errors:", errors)
-    print("--------------------------------")
+    print("================================")
 
 
 if __name__ == "__main__":
