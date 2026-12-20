@@ -7,40 +7,51 @@ import requests
 from pathlib import Path
 from datetime import datetime, timezone
 
-
 # ==========================================
-# GREEN HAMMER SCANNER 1.1
-# TOOBIT SPOT - 4H
+# GREEN HAMMER SCANNER 2.0
+# MEXC DATA -> TOOBIT SPOT
+# 4H GREEN HAMMER
 # ==========================================
 
+MEXC = "https://api.mexc.com"
 TOOBIT = "https://api.toobit.com"
 
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 INTERVAL = "4h"
-CANDLE_MS = 4 * 60 * 60 * 1000
+CANDLE_LIMIT = 3
 
 BODY_MAX_RATIO = 0.25
 LOWER_WICK_MIN_BODY = 2.0
 UPPER_WICK_MAX_BODY = 0.30
 
 TIMEOUT = 20
+REQUEST_DELAY = 0.15
+
 STATE_FILE = Path("hammer_state.json")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "GreenHammerScanner/1.1"
+    "User-Agent": "GreenHammerScanner/2.0"
 })
 
 
 # ==========================================
-# STATE
+# TIME
 # ==========================================
 
-def today_utc():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+def utc_now():
+    return datetime.now(timezone.utc)
 
+
+def today_utc():
+    return utc_now().strftime("%Y-%m-%d")
+
+
+# ==========================================
+# STATE / DUPLICATE CONTROL
+# ==========================================
 
 def load_state():
 
@@ -60,7 +71,9 @@ def load_state():
         if not isinstance(state, dict):
             return default
 
-        state.setdefault("last_candle_by_symbol", {})
+        if not isinstance(state.get("last_candle_by_symbol"), dict):
+            state["last_candle_by_symbol"] = {}
+
         state.setdefault("next_number", 1)
 
         if state.get("date") != today_utc():
@@ -70,7 +83,7 @@ def load_state():
         return state
 
     except Exception as exc:
-        print("State loading error:", exc)
+        print("State error:", exc)
         return default
 
 
@@ -99,19 +112,20 @@ def get_json(url, params=None):
                 timeout=TIMEOUT
             )
 
-            if response.status_code == 429:
-                time.sleep(10 * (attempt + 1))
+            if response.status_code in (418, 429):
+                wait = 10 * (attempt + 1)
+                print(f"Rate limit. Waiting {wait}s...")
+                time.sleep(wait)
                 continue
 
             response.raise_for_status()
             return response.json()
 
-        except requests.exceptions.RequestException as exc:
+        except requests.exceptions.RequestException:
 
             if attempt == 4:
                 raise
 
-            print("API retry:", exc)
             time.sleep(3 * (attempt + 1))
 
     raise RuntimeError("API request failed")
@@ -142,23 +156,21 @@ def send_telegram(message):
 
     response.raise_for_status()
 
-    result = response.json()
-
-    if not result.get("ok"):
-        raise RuntimeError(f"Telegram error: {result}")
+    if not response.json().get("ok"):
+        raise RuntimeError("Telegram message failed")
 
 
 # ==========================================
 # TOOBIT SPOT SYMBOLS
 # ==========================================
 
-def load_spot_symbols():
+def load_toobit_symbols():
 
     info = get_json(
         f"{TOOBIT}/api/v1/exchangeInfo"
     )
 
-    symbols = []
+    symbols = set()
 
     for item in info.get("symbols", []):
 
@@ -167,48 +179,92 @@ def load_spot_symbols():
             and item.get("quoteAsset") == "USDT"
             and item.get("symbol")
         ):
-            symbols.append(item["symbol"])
+            symbols.add(item["symbol"])
 
-    return sorted(set(symbols))
+    return symbols
 
 
 # ==========================================
-# 4H CANDLES
+# MEXC SPOT SYMBOLS
+# ==========================================
+
+def load_mexc_symbols():
+
+    info = get_json(
+        f"{MEXC}/api/v3/exchangeInfo"
+    )
+
+    symbols = set()
+
+    for item in info.get("symbols", []):
+
+        status = item.get("status")
+
+        if (
+            item.get("quoteAsset") == "USDT"
+            and item.get("symbol")
+            and status in ("ENABLED", "1", 1)
+            and item.get("isSpotTradingAllowed", True) is not False
+        ):
+            symbols.add(item["symbol"])
+
+    return symbols
+
+
+# ==========================================
+# COMMON SYMBOLS
+# ==========================================
+
+def load_common_symbols():
+
+    print("Loading Toobit Spot markets...")
+    toobit_symbols = load_toobit_symbols()
+
+    print("Loading MEXC Spot markets...")
+    mexc_symbols = load_mexc_symbols()
+
+    common = sorted(toobit_symbols.intersection(mexc_symbols))
+
+    print("Toobit USDT pairs:", len(toobit_symbols))
+    print("MEXC USDT pairs:", len(mexc_symbols))
+    print("Common USDT pairs:", len(common))
+
+    return common
+
+
+# ==========================================
+# GET MEXC 4H CANDLES
 # ==========================================
 
 def get_4h_candles(symbol):
 
     return get_json(
-        f"{TOOBIT}/quote/v1/klines",
+        f"{MEXC}/api/v3/klines",
         params={
             "symbol": symbol,
             "interval": INTERVAL,
-            "limit": 3
+            "limit": CANDLE_LIMIT
         }
     )
 
 
 # ==========================================
-# DETECT GREEN HAMMER
+# GREEN HAMMER DETECTION
 # ==========================================
 
 def detect_green_hammer(candle):
 
-    if not isinstance(candle, list) or len(candle) < 5:
+    if not isinstance(candle, list) or len(candle) < 7:
         return None
 
     open_time = int(candle[0])
-
-    # Toobit timestamps are milliseconds.
-    if open_time < 100000000000:
-        open_time *= 1000
 
     open_price = float(candle[1])
     high_price = float(candle[2])
     low_price = float(candle[3])
     close_price = float(candle[4])
 
-    # Green candle only
+    # Only green candles
     if close_price <= open_price:
         return None
 
@@ -225,11 +281,11 @@ def detect_green_hammer(candle):
     if body / total_range > BODY_MAX_RATIO:
         return None
 
-    # Long lower shadow
+    # Long lower wick
     if lower_wick < body * LOWER_WICK_MIN_BODY:
         return None
 
-    # Short upper shadow
+    # Short upper wick
     if upper_wick > body * UPPER_WICK_MAX_BODY:
         return None
 
@@ -239,6 +295,7 @@ def detect_green_hammer(candle):
         "high": high_price,
         "low": low_price,
         "close": close_price,
+        "volume": float(candle[5]),
         "body_percent": body / total_range * 100,
         "lower_body_ratio": lower_wick / body,
         "upper_body_ratio": upper_wick / body
@@ -261,14 +318,16 @@ def format_message(number, symbol, candle):
         f"Signal #{number:03d}\n\n"
 
         f"Pair: {symbol}\n"
-        f"Market: TOOBIT SPOT\n"
+        f"Trade Market: TOOBIT SPOT\n"
+        f"Candle Source: MEXC SPOT\n"
         f"Timeframe: 4H\n\n"
 
-        f"📊 CANDLE DATA\n"
+        f"📊 CANDLE DATA (MEXC)\n"
         f"Open: {candle['open']:.12g}\n"
         f"High: {candle['high']:.12g}\n"
         f"Low: {candle['low']:.12g}\n"
-        f"Close: {candle['close']:.12g}\n\n"
+        f"Close: {candle['close']:.12g}\n"
+        f"Volume: {candle['volume']:.12g}\n\n"
 
         f"📈 PATTERN DATA\n"
         f"Body / Range: "
@@ -280,7 +339,7 @@ def format_message(number, symbol, candle):
         f"Upper Wick / Body: "
         f"{candle['upper_body_ratio']:.2f}x\n\n"
 
-        f"Candle Open UTC: "
+        f"Candle Open (UTC): "
         f"{candle_time.strftime('%Y-%m-%d %H:%M')}\n\n"
 
         f"⚠️ Bullish reversal candidate. "
@@ -289,7 +348,7 @@ def format_message(number, symbol, candle):
 
 
 # ==========================================
-# MAIN SCANNER
+# MAIN
 # ==========================================
 
 def main():
@@ -297,76 +356,66 @@ def main():
     if not TELEGRAM_TOKEN or not CHAT_ID:
         raise RuntimeError("Telegram secrets missing")
 
+    now = utc_now()
+    now_ms = int(now.timestamp() * 1000)
+
+    four_hours_ms = 4 * 60 * 60 * 1000
+
     state = load_state()
 
-    # Always save initial state, even with zero signals.
-    save_state(state)
+    symbols = load_common_symbols()
 
-    now_ms = int(time.time() * 1000)
-
-    print("================================")
-    print("GREEN HAMMER SCANNER 1.1")
-    print("Market: TOOBIT SPOT")
-    print("Timeframe: 4H")
-    print("================================")
-
-    print("Loading Toobit Spot markets...")
-
-    symbols = load_spot_symbols()
-
-    print("USDT Spot markets:", len(symbols))
-
-    detected = 0
     sent = 0
-    skipped = 0
+    detected = 0
     errors = 0
 
-    for index, symbol in enumerate(symbols, start=1):
+    print("--------------------------------")
+    print("GREEN HAMMER SCANNER 2.0")
+    print("CANDLE SOURCE: MEXC")
+    print("TRADE MARKET: TOOBIT SPOT")
+    print("--------------------------------")
+
+    for symbol in symbols:
 
         try:
 
             candles = get_4h_candles(symbol)
 
             if not isinstance(candles, list):
-                skipped += 1
                 continue
 
-            # Select only fully closed candles.
-            completed = []
-
-            for c in candles:
-
-                if not isinstance(c, list) or len(c) < 5:
-                    continue
-
-                open_time = int(c[0])
-
-                if open_time < 100000000000:
-                    open_time *= 1000
-
-                if open_time + CANDLE_MS <= now_ms:
-                    completed.append(c)
+            # Only completed MEXC candles
+            completed = [
+                c for c in candles
+                if (
+                    isinstance(c, list)
+                    and len(c) >= 7
+                    and (
+                        int(c[6]) < now_ms
+                        or int(c[0]) + four_hours_ms <= now_ms
+                    )
+                )
+            ]
 
             if not completed:
-                skipped += 1
                 continue
 
             candle = completed[-1]
 
-            # Detect pattern
             pattern = detect_green_hammer(candle)
 
             if pattern is None:
-                skipped += 1
                 continue
 
             detected += 1
 
             candle_id = str(pattern["open_time"])
 
+            state_key = f"MEXC:{symbol}"
+
             previous = state[
                 "last_candle_by_symbol"
-            ].get(symbol)
+            ].get(state_key)
 
             if previous == candle_id:
                 continue
@@ -381,8 +430,8 @@ def main():
 
             send_telegram(message)
 
-            # Save after successful delivery.
-            state["last_candle_by_symbol"][symbol] = candle_id
+            # Save only after successful Telegram delivery
+            state["last_candle_by_symbol"][state_key] = candle_id
             state["next_number"] = number + 1
 
             save_state(state)
@@ -398,24 +447,19 @@ def main():
 
             errors += 1
 
-            print(f"ERROR {symbol}: {exc}")
+            print(f"Error for {symbol}: {exc}")
 
-        # Avoid excessive API requests.
-        time.sleep(0.10)
-
-        if index % 50 == 0:
-            print(f"Progress: {index}/{len(symbols)}")
+        time.sleep(REQUEST_DELAY)
 
     save_state(state)
 
-    print("================================")
+    print("--------------------------------")
     print("GREEN HAMMER SCAN COMPLETED")
     print("Markets:", len(symbols))
-    print("Detected:", detected)
+    print("Patterns detected:", detected)
     print("Messages sent:", sent)
-    print("Skipped:", skipped)
     print("Errors:", errors)
-    print("================================")
+    print("--------------------------------")
 
 
 if __name__ == "__main__":
