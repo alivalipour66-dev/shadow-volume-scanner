@@ -8,9 +8,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 # ==========================================
-# GREEN HAMMER SCANNER 2.2
+# GREEN HAMMER SCANNER 2.3
 # MEXC DATA -> TOOBIT SPOT
-# DIAGNOSTIC VERSION
 # ==========================================
 
 MEXC = "https://api.mexc.com"
@@ -23,7 +22,7 @@ INTERVAL = "4h"
 CANDLE_LIMIT = 3
 
 BODY_MAX_RATIO = 0.25
-LOWER_WICK_MIN_BODY = 2.0
+LOWER_WICK_MULTIPLIER = 3.0
 
 TIMEOUT = 20
 REQUEST_DELAY = 0.15
@@ -32,7 +31,7 @@ STATE_FILE = Path("hammer_state.json")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "GreenHammerScanner/2.2"
+    "User-Agent": "GreenHammerScanner/2.3"
 })
 
 
@@ -252,7 +251,7 @@ def get_4h_candles(symbol):
 
 
 # ==========================================
-# DIAGNOSTIC CANDLE ANALYSIS
+# CANDLE ANALYSIS
 # ==========================================
 
 def analyze_candle(candle, now_ms, stats):
@@ -302,14 +301,11 @@ def analyze_candle(candle, now_ms, stats):
 
     stats["small_body"] += 1
 
-    # Long lower wick
-    if lower_wick < body * LOWER_WICK_MIN_BODY:
-        return None
-
-    stats["long_lower_wick"] += 1
-
-    # Upper wick must be at most half of lower wick
-    if upper_wick > lower_wick * 0.5:
+    # Lower wick must be at least
+    # 3 times the sum of upper wick and body
+    if lower_wick < LOWER_WICK_MULTIPLIER * (
+        upper_wick + body
+    ):
         return None
 
     stats["hammer"] += 1
@@ -322,9 +318,9 @@ def analyze_candle(candle, now_ms, stats):
         "close": close_price,
         "volume": volume,
         "body_percent": body / total_range * 100,
-        "lower_body_ratio": lower_wick / body,
-        "upper_body_ratio": upper_wick / body,
-        "upper_lower_ratio": upper_wick / lower_wick
+        "lower_wick": lower_wick,
+        "upper_wick": upper_wick,
+        "body": body
     }
 
 
@@ -334,45 +330,10 @@ def analyze_candle(candle, now_ms, stats):
 
 def format_message(number, symbol, candle):
 
-    candle_time = datetime.fromtimestamp(
-        candle["open_time"] / 1000,
-        tz=timezone.utc
-    )
-
     return (
         f"🟢 GREEN HAMMER 4H\n"
         f"Signal #{number:03d}\n\n"
-
-        f"Pair: {symbol}\n"
-        f"Trade Market: TOOBIT SPOT\n"
-        f"Candle Source: MEXC SPOT\n"
-        f"Timeframe: 4H\n\n"
-
-        f"📊 CANDLE DATA (MEXC)\n"
-        f"Open: {candle['open']:.12g}\n"
-        f"High: {candle['high']:.12g}\n"
-        f"Low: {candle['low']:.12g}\n"
-        f"Close: {candle['close']:.12g}\n"
-        f"Volume: {candle['volume']:.12g}\n\n"
-
-        f"📈 PATTERN DATA\n"
-        f"Body / Range: "
-        f"{candle['body_percent']:.2f}%\n"
-
-        f"Lower Wick / Body: "
-        f"{candle['lower_body_ratio']:.2f}x\n"
-
-        f"Upper Wick / Body: "
-        f"{candle['upper_body_ratio']:.2f}x\n"
-
-        f"Upper Wick / Lower Wick: "
-        f"{candle['upper_lower_ratio'] * 100:.2f}%\n\n"
-
-        f"Candle Open (UTC): "
-        f"{candle_time.strftime('%Y-%m-%d %H:%M')}\n\n"
-
-        f"⚠️ Bullish reversal candidate. "
-        f"Not a confirmed uptrend."
+        f"Pair: {symbol}"
     )
 
 
@@ -397,16 +358,16 @@ def main():
         "closed": 0,
         "green": 0,
         "small_body": 0,
-        "long_lower_wick": 0,
         "hammer": 0,
         "errors": 0,
         "sent": 0
     }
 
     print("--------------------------------")
-    print("GREEN HAMMER SCANNER 2.2")
+    print("GREEN HAMMER SCANNER 2.3")
     print("CANDLE SOURCE: MEXC")
     print("TRADE MARKET: TOOBIT SPOT")
+    print("LOWER WICK >= 3 x (UPPER WICK + BODY)")
     print("--------------------------------")
 
     for symbol in symbols:
@@ -504,7 +465,6 @@ def main():
     print("Closed candles:", stats["closed"])
     print("Green candles:", stats["green"])
     print("Small body candles:", stats["small_body"])
-    print("Long lower wick candles:", stats["long_lower_wick"])
     print("Complete hammer patterns:", stats["hammer"])
 
     print("--------------------------------")
