@@ -1,87 +1,19 @@
 {
-  "date": "2026-12-19",
-  "next_number": 8,
+  "date": "2026-12-20",
+  "next_number": 3,
   "signals": {
-    "GALA": {
-      "number": 1,
-      "metrics": {
-        "base": "GALA",
-        "symbol": "GALAUSDT",
-        "coin_name": "GALA",
-        "market_cap": 51447522.0,
-        "ratio": 12.168163473451646,
-        "price_change": -2.20932,
-        "current_volume": 489820.171722,
-        "daily_spike": 2.599695301611703,
-        "hourly_spike": 0.27671470121095176,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 31772.47,
-        "chains": [
-          "ethereum"
-        ],
-        "pool_count": 2,
-        "onchain_checked": true
-      }
-    },
-    "EDEN": {
-      "number": 2,
-      "metrics": {
-        "base": "EDEN",
-        "symbol": "EDENUSDT",
-        "coin_name": "OpenEden",
-        "market_cap": 31486021.0,
-        "ratio": 2.332906085529194,
-        "price_change": -1.49642,
-        "current_volume": 792498.542033,
-        "daily_spike": 0.41901901472827047,
-        "hourly_spike": 0.5387904037841896,
-        "onchain_volume_h1": 1589.33,
-        "onchain_buys_h1": 43,
-        "onchain_sells_h1": 9,
-        "onchain_liquidity": 104537.08,
-        "chains": [
-          "ethereum",
-          "bsc"
-        ],
-        "pool_count": 3,
-        "onchain_checked": true
-      }
-    },
     "MMT": {
-      "number": 3,
+      "number": 1,
       "metrics": {
         "base": "MMT",
         "symbol": "MMTUSDT",
         "coin_name": "Momentum",
-        "market_cap": 37091398.0,
-        "ratio": 5.722375953583631,
-        "price_change": 19.14387,
-        "current_volume": 3202112.46674,
-        "daily_spike": 10.727351717267977,
-        "hourly_spike": 1.945627525110486,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "AUXR": {
-      "number": 4,
-      "metrics": {
-        "base": "AUXR",
-        "symbol": "AUXRUSDT",
-        "coin_name": "Auxite Reserve",
-        "market_cap": 565522.0,
-        "ratio": 2.930117661205046,
-        "price_change": -0.0569,
-        "current_volume": 403048.88829671,
-        "daily_spike": 1.0518404977968443,
-        "hourly_spike": 1.1754305424789613,
+        "market_cap": 33924284.0,
+        "ratio": 6.69750397679727,
+        "price_change": 7.33941,
+        "current_volume": 3043735.85244,
+        "daily_spike": 4.250570201787732,
+        "hourly_spike": 0.1966027979640305,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -92,69 +24,25 @@
       }
     },
     "VINE": {
-      "number": 5,
+      "number": 2,
       "metrics": {
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6949738.0,
-        "ratio": 2.633126601319359,
-        "price_change": -1.59557,
-        "current_volume": 82320.37895252,
-        "daily_spike": 0.9874019360977222,
-        "hourly_spike": 0.8356062080349919,
-        "onchain_volume_h1": 408.67,
-        "onchain_buys_h1": 13,
-        "onchain_sells_h1": 3,
-        "onchain_liquidity": 1192449.06,
+        "market_cap": 6975807.0,
+        "ratio": 2.7477215180981927,
+        "price_change": 1.10861,
+        "current_volume": 80343.96771236,
+        "daily_spike": 0.9454282007676602,
+        "hourly_spike": 0.7449968362328236,
+        "onchain_volume_h1": 983.33,
+        "onchain_buys_h1": 12,
+        "onchain_sells_h1": 10,
+        "onchain_liquidity": 1189023.6,
         "chains": [
           "solana"
         ],
         "pool_count": 2,
-        "onchain_checked": true
-      }
-    },
-    "CP": {
-      "number": 6,
-      "metrics": {
-        "base": "CP",
-        "symbol": "CPUSDT",
-        "coin_name": "Cluster Protocol",
-        "market_cap": 7580680.0,
-        "ratio": 3.789378129666468,
-        "price_change": 10.53232,
-        "current_volume": 209981.3314156,
-        "daily_spike": 2.039933275159908,
-        "hourly_spike": 1.7627170289854324,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "HANA": {
-      "number": 7,
-      "metrics": {
-        "base": "HANA",
-        "symbol": "HANAUSDT",
-        "coin_name": "Hana Network",
-        "market_cap": 3672000.0,
-        "ratio": 2.0015743464052287,
-        "price_change": 5.95807,
-        "current_volume": 267830.183279,
-        "daily_spike": 3.1569771039211956,
-        "hourly_spike": 0.39521911914596064,
-        "onchain_volume_h1": 32219.69,
-        "onchain_buys_h1": 164,
-        "onchain_sells_h1": 163,
-        "onchain_liquidity": 911872.31,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
         "onchain_checked": true
       }
     }
