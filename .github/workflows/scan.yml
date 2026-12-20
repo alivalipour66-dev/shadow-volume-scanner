@@ -45,11 +45,16 @@ jobs:
         run: python hammer_scanner.py
 
       - name: Save scanner memories
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add scanner_state.json hammer_state.json
+          git add -f scanner_state.json
+
+          if [ -f hammer_state.json ]; then
+            git add -f hammer_state.json
+          fi
 
           git diff --cached --quiet || git commit -m "Update scanner memories"
 
