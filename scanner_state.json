@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "next_number": 5,
+  "next_number": 6,
   "signals": {
     "RESOLV": {
       "number": 1,
@@ -87,6 +87,29 @@
           "ethereum"
         ],
         "pool_count": 3,
+        "onchain_checked": true
+      }
+    },
+    "HOME": {
+      "number": 5,
+      "metrics": {
+        "base": "HOME",
+        "symbol": "HOMEUSDT",
+        "coin_name": "HOME",
+        "market_cap": 28357241.0,
+        "ratio": 2.15801385614348,
+        "price_change": 110.84679,
+        "current_volume": 926666.73378,
+        "daily_spike": 12.877701792181664,
+        "hourly_spike": 13.495368266004034,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 70235.67,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 1,
         "onchain_checked": true
       }
     }
@@ -436,6 +459,14 @@
       "platforms": {
         "ethereum": "0x259338656198ec7a76c729514d3cb45dfbf768a1",
         "binance-smart-chain": "0xda6cef7f667d992a60eb823ab215493aa0c6b360"
+      }
+    },
+    "home": {
+      "time": 1797857086.326153,
+      "platforms": {
+        "base": "0x4bfaa776991e85e5f8b1255461cbbd216cfc714f",
+        "binance-smart-chain": "0x4bfaa776991e85e5f8b1255461cbbd216cfc714f",
+        "solana": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj"
       }
     }
   }
