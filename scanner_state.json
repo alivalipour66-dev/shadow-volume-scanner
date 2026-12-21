@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "next_number": 4,
+  "next_number": 5,
   "signals": {
     "RESOLV": {
       "number": 1,
@@ -8,12 +8,12 @@
         "base": "RESOLV",
         "symbol": "RESOLVUSDT",
         "coin_name": "Resolv",
-        "market_cap": 5523928.0,
-        "ratio": 9.312593683335482,
-        "price_change": -19.9012,
-        "current_volume": 1779809.728461,
-        "daily_spike": 4.921491617677091,
-        "hourly_spike": 1.094556035028674,
+        "market_cap": 5720978.0,
+        "ratio": 9.225316895118283,
+        "price_change": -11.39301,
+        "current_volume": 1723451.80681,
+        "daily_spike": 4.7656519037123095,
+        "hourly_spike": 0.6882723722431255,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -64,6 +64,29 @@
           "solana"
         ],
         "pool_count": 2,
+        "onchain_checked": true
+      }
+    },
+    "RARE": {
+      "number": 4,
+      "metrics": {
+        "base": "RARE",
+        "symbol": "RAREUSDT",
+        "coin_name": "SuperRare",
+        "market_cap": 7654052.0,
+        "ratio": 2.0449527910184044,
+        "price_change": 2.79003,
+        "current_volume": 180808.129018,
+        "daily_spike": 1.869376088595201,
+        "hourly_spike": 1.0192509586425786,
+        "onchain_volume_h1": 838.5400000000001,
+        "onchain_buys_h1": 6,
+        "onchain_sells_h1": 17,
+        "onchain_liquidity": 143855.05,
+        "chains": [
+          "ethereum"
+        ],
+        "pool_count": 3,
         "onchain_checked": true
       }
     }
