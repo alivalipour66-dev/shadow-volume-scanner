@@ -1,19 +1,40 @@
 {
-  "date": "2026-12-20",
-  "next_number": 7,
+  "date": "2026-12-21",
+  "next_number": 4,
   "signals": {
-    "MMT": {
+    "RESOLV": {
       "number": 1,
       "metrics": {
-        "base": "MMT",
-        "symbol": "MMTUSDT",
-        "coin_name": "Momentum",
-        "market_cap": 34482736.0,
-        "ratio": 6.979123611305089,
-        "price_change": 6.73342,
-        "current_volume": 3102407.69276,
-        "daily_spike": 4.332505293477215,
-        "hourly_spike": 0.6292617638415081,
+        "base": "RESOLV",
+        "symbol": "RESOLVUSDT",
+        "coin_name": "Resolv",
+        "market_cap": 5581724.0,
+        "ratio": 9.850626795592186,
+        "price_change": 17.98924,
+        "current_volume": 1928676.746835,
+        "daily_spike": 5.333135498121403,
+        "hourly_spike": 0.218837784124675,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "AUXR": {
+      "number": 2,
+      "metrics": {
+        "base": "AUXR",
+        "symbol": "AUXRUSDT",
+        "coin_name": "Auxite Reserve",
+        "market_cap": 571597.0,
+        "ratio": 3.195454139892267,
+        "price_change": 1.08153,
+        "current_volume": 426611.34225082,
+        "daily_spike": 1.1109101391366218,
+        "hourly_spike": 1.1442073895862372,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -24,114 +45,25 @@
       }
     },
     "VINE": {
-      "number": 2,
+      "number": 3,
       "metrics": {
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6849871.0,
-        "ratio": 3.2678327810844907,
-        "price_change": -1.17539,
-        "current_volume": 77446.47918644,
-        "daily_spike": 0.9113327055885733,
-        "hourly_spike": 1.1088093365598346,
-        "onchain_volume_h1": 3496.05,
-        "onchain_buys_h1": 14,
-        "onchain_sells_h1": 39,
-        "onchain_liquidity": 1177077.42,
+        "market_cap": 6913438.0,
+        "ratio": 3.1561132102435865,
+        "price_change": -1.05662,
+        "current_volume": 77564.59391189,
+        "daily_spike": 0.9450752053866763,
+        "hourly_spike": 1.0109272490426333,
+        "onchain_volume_h1": 5727.48,
+        "onchain_buys_h1": 21,
+        "onchain_sells_h1": 22,
+        "onchain_liquidity": 1177289.7,
         "chains": [
           "solana"
         ],
         "pool_count": 2,
-        "onchain_checked": true
-      }
-    },
-    "AUXR": {
-      "number": 3,
-      "metrics": {
-        "base": "AUXR",
-        "symbol": "AUXRUSDT",
-        "coin_name": "Auxite Reserve",
-        "market_cap": 565550.0,
-        "ratio": 3.3022597471487933,
-        "price_change": -0.01388,
-        "current_volume": 425759.02157609,
-        "daily_spike": 1.1055237784692402,
-        "hourly_spike": 1.3732334182841557,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
-        "onchain_checked": true
-      }
-    },
-    "EDEN": {
-      "number": 4,
-      "metrics": {
-        "base": "EDEN",
-        "symbol": "EDENUSDT",
-        "coin_name": "OpenEden",
-        "market_cap": 29341700.0,
-        "ratio": 2.0653418513583057,
-        "price_change": -2.2614,
-        "current_volume": 687766.170806,
-        "daily_spike": 0.3987937847318966,
-        "hourly_spike": 0.5235060116043759,
-        "onchain_volume_h1": 2335.61,
-        "onchain_buys_h1": 3,
-        "onchain_sells_h1": 79,
-        "onchain_liquidity": 100835.51999999999,
-        "chains": [
-          "ethereum",
-          "bsc"
-        ],
-        "pool_count": 3,
-        "onchain_checked": true
-      }
-    },
-    "HANA": {
-      "number": 5,
-      "metrics": {
-        "base": "HANA",
-        "symbol": "HANAUSDT",
-        "coin_name": "Hana Network",
-        "market_cap": 3698741.0,
-        "ratio": 2.0197483413950854,
-        "price_change": 5.43867,
-        "current_volume": 271184.256462,
-        "daily_spike": 2.403094179319441,
-        "hourly_spike": 0.3438025831903253,
-        "onchain_volume_h1": 47889.1,
-        "onchain_buys_h1": 200,
-        "onchain_sells_h1": 210,
-        "onchain_liquidity": 916356.27,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "RESOLV": {
-      "number": 6,
-      "metrics": {
-        "base": "RESOLV",
-        "symbol": "RESOLVUSDT",
-        "coin_name": "Resolv",
-        "market_cap": 6190920.0,
-        "ratio": 9.068465268489982,
-        "price_change": 32.19355,
-        "current_volume": 1783493.191437,
-        "daily_spike": 17.11482142123707,
-        "hourly_spike": 1.3981699817111655,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 0.0,
-        "chains": [],
-        "pool_count": 0,
         "onchain_checked": true
       }
     }
