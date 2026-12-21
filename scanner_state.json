@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "next_number": 7,
+  "next_number": 9,
   "signals": {
     "RESOLV": {
       "number": 1,
@@ -50,16 +50,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6832735.0,
-        "ratio": 2.8679610726890474,
-        "price_change": -1.19015,
-        "current_volume": 73451.67316887,
-        "daily_spike": 0.8949618840900518,
-        "hourly_spike": 0.8374158014553397,
-        "onchain_volume_h1": 3508.61,
-        "onchain_buys_h1": 26,
-        "onchain_sells_h1": 6,
-        "onchain_liquidity": 1160237.92,
+        "market_cap": 6766298.0,
+        "ratio": 2.7826712627791443,
+        "price_change": -2.1497,
+        "current_volume": 69455.90528819,
+        "daily_spike": 0.8462759958508785,
+        "hourly_spike": 1.0013090800958329,
+        "onchain_volume_h1": 11149.18,
+        "onchain_buys_h1": 31,
+        "onchain_sells_h1": 20,
+        "onchain_liquidity": 1152349.01,
         "chains": [
           "solana"
         ],
@@ -73,16 +73,16 @@
         "base": "RARE",
         "symbol": "RAREUSDT",
         "coin_name": "SuperRare",
-        "market_cap": 7465047.0,
-        "ratio": 2.5193948544463285,
-        "price_change": -1.35921,
-        "current_volume": 212241.966257,
-        "daily_spike": 2.194370678310413,
-        "hourly_spike": 0.910201385316712,
-        "onchain_volume_h1": 137.5,
-        "onchain_buys_h1": 5,
+        "market_cap": 7559871.0,
+        "ratio": 2.5702023222353927,
+        "price_change": 1.02838,
+        "current_volume": 216812.863539,
+        "daily_spike": 2.241629206612229,
+        "hourly_spike": 0.5410158093368138,
+        "onchain_volume_h1": 250.10000000000002,
+        "onchain_buys_h1": 6,
         "onchain_sells_h1": 0,
-        "onchain_liquidity": 142379.3,
+        "onchain_liquidity": 142926.72,
         "chains": [
           "ethereum"
         ],
@@ -96,16 +96,16 @@
         "base": "HOME",
         "symbol": "HOMEUSDT",
         "coin_name": "HOME",
-        "market_cap": 34609966.0,
-        "ratio": 5.73591389832628,
-        "price_change": 148.58114,
-        "current_volume": 1654392.95046,
-        "daily_spike": 22.99076710804795,
-        "hourly_spike": 10.713916240411585,
-        "onchain_volume_h1": 6861.06,
-        "onchain_buys_h1": 4,
-        "onchain_sells_h1": 40,
-        "onchain_liquidity": 70258.34,
+        "market_cap": 31508307.0,
+        "ratio": 6.497133279804593,
+        "price_change": 130.44556,
+        "current_volume": 1933748.64034,
+        "daily_spike": 26.872917116335497,
+        "hourly_spike": 14.161278395951932,
+        "onchain_volume_h1": 481.97,
+        "onchain_buys_h1": 2,
+        "onchain_sells_h1": 12,
+        "onchain_liquidity": 70259.78,
         "chains": [
           "solana"
         ],
@@ -119,20 +119,64 @@
         "base": "DOS",
         "symbol": "DOSUSDT",
         "coin_name": "DAPPOS",
-        "market_cap": 10734738.0,
-        "ratio": 2.4272989242960565,
-        "price_change": 3.87353,
-        "current_volume": 172941.41413,
-        "daily_spike": 2.0360969094577883,
-        "hourly_spike": 3.8907745045903566,
-        "onchain_volume_h1": 433840.81,
-        "onchain_buys_h1": 1583,
-        "onchain_sells_h1": 1698,
-        "onchain_liquidity": 458759.33,
+        "market_cap": 10756401.0,
+        "ratio": 2.5234302811879177,
+        "price_change": 6.84802,
+        "current_volume": 178205.83809,
+        "daily_spike": 2.0980767273571277,
+        "hourly_spike": 2.0181809720664017,
+        "onchain_volume_h1": 236691.2,
+        "onchain_buys_h1": 951,
+        "onchain_sells_h1": 965,
+        "onchain_liquidity": 459679.18,
         "chains": [
           "bsc"
         ],
         "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "ENSO": {
+      "number": 7,
+      "metrics": {
+        "base": "ENSO",
+        "symbol": "ENSOUSDT",
+        "coin_name": "Enso",
+        "market_cap": 6624314.0,
+        "ratio": 2.591313455249857,
+        "price_change": 1.54858,
+        "current_volume": 339490.06694,
+        "daily_spike": 4.230760436802181,
+        "hourly_spike": 7.050314270934658,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "HUMA": {
+      "number": 8,
+      "metrics": {
+        "base": "HUMA",
+        "symbol": "HUMAUSDT",
+        "coin_name": "Huma Finance",
+        "market_cap": 9311632.0,
+        "ratio": 2.148421243451202,
+        "price_change": 10.18058,
+        "current_volume": 550390.37786,
+        "daily_spike": 6.6900476094634005,
+        "hourly_spike": 8.27938063657936,
+        "onchain_volume_h1": 6832.35,
+        "onchain_buys_h1": 51,
+        "onchain_sells_h1": 58,
+        "onchain_liquidity": 405788.08,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 2,
         "onchain_checked": true
       }
     }
@@ -497,6 +541,20 @@
       "platforms": {
         "ethereum": "0x951f086a127e280724fd93ccc543f65065afeb5e",
         "binance-smart-chain": "0xb0f09ea9ae0515c3551080d4a745c8115aa30e37"
+      }
+    },
+    "enso": {
+      "time": 1797864225.6514628,
+      "platforms": {
+        "ethereum": "0x699f088b5dddcafb7c4824db5b10b57b37cb0c66",
+        "binance-smart-chain": "0xfeb339236d25d3e415f280189bc7c2fbab6ae9ef"
+      }
+    },
+    "huma-finance": {
+      "time": 1797864232.0296257,
+      "platforms": {
+        "solana": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
+        "binance-smart-chain": "0x92516e0ddf1ddbf7fab1b79cac26689fdc5ba8e6"
       }
     }
   }
