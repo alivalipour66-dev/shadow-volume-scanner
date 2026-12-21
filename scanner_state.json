@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "next_number": 6,
+  "next_number": 7,
   "signals": {
     "RESOLV": {
       "number": 1,
@@ -73,16 +73,16 @@
         "base": "RARE",
         "symbol": "RAREUSDT",
         "coin_name": "SuperRare",
-        "market_cap": 7785421.0,
-        "ratio": 2.310180785342244,
-        "price_change": 3.78944,
-        "current_volume": 199301.698576,
-        "daily_spike": 2.060581190446875,
-        "hourly_spike": 1.1494546092495317,
-        "onchain_volume_h1": 440.62,
-        "onchain_buys_h1": 11,
-        "onchain_sells_h1": 3,
-        "onchain_liquidity": 144425.19,
+        "market_cap": 7465047.0,
+        "ratio": 2.5193948544463285,
+        "price_change": -1.35921,
+        "current_volume": 212241.966257,
+        "daily_spike": 2.194370678310413,
+        "hourly_spike": 0.910201385316712,
+        "onchain_volume_h1": 137.5,
+        "onchain_buys_h1": 5,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 142379.3,
         "chains": [
           "ethereum"
         ],
@@ -96,18 +96,41 @@
         "base": "HOME",
         "symbol": "HOMEUSDT",
         "coin_name": "HOME",
-        "market_cap": 28357241.0,
-        "ratio": 2.15801385614348,
-        "price_change": 110.84679,
-        "current_volume": 926666.73378,
-        "daily_spike": 12.877701792181664,
-        "hourly_spike": 13.495368266004034,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 70235.67,
+        "market_cap": 34609966.0,
+        "ratio": 5.73591389832628,
+        "price_change": 148.58114,
+        "current_volume": 1654392.95046,
+        "daily_spike": 22.99076710804795,
+        "hourly_spike": 10.713916240411585,
+        "onchain_volume_h1": 6861.06,
+        "onchain_buys_h1": 4,
+        "onchain_sells_h1": 40,
+        "onchain_liquidity": 70258.34,
         "chains": [
           "solana"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "DOS": {
+      "number": 6,
+      "metrics": {
+        "base": "DOS",
+        "symbol": "DOSUSDT",
+        "coin_name": "DAPPOS",
+        "market_cap": 10734738.0,
+        "ratio": 2.4272989242960565,
+        "price_change": 3.87353,
+        "current_volume": 172941.41413,
+        "daily_spike": 2.0360969094577883,
+        "hourly_spike": 3.8907745045903566,
+        "onchain_volume_h1": 433840.81,
+        "onchain_buys_h1": 1583,
+        "onchain_sells_h1": 1698,
+        "onchain_liquidity": 458759.33,
+        "chains": [
+          "bsc"
         ],
         "pool_count": 1,
         "onchain_checked": true
@@ -467,6 +490,13 @@
         "base": "0x4bfaa776991e85e5f8b1255461cbbd216cfc714f",
         "binance-smart-chain": "0x4bfaa776991e85e5f8b1255461cbbd216cfc714f",
         "solana": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj"
+      }
+    },
+    "dappos": {
+      "time": 1797861168.736121,
+      "platforms": {
+        "ethereum": "0x951f086a127e280724fd93ccc543f65065afeb5e",
+        "binance-smart-chain": "0xb0f09ea9ae0515c3551080d4a745c8115aa30e37"
       }
     }
   }
