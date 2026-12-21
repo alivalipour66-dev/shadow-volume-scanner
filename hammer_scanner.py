@@ -8,8 +8,9 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 # ==========================================
-# GREEN HAMMER SCANNER 2.3
+# GREEN INVERTED HAMMER SCANNER 2.4
 # MEXC DATA -> TOOBIT SPOT
+# TIMEFRAMES: 4H + 1D
 # ==========================================
 
 MEXC = "https://api.mexc.com"
@@ -18,11 +19,15 @@ TOOBIT = "https://api.toobit.com"
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
-INTERVAL = "4h"
+TIMEFRAMES = {
+    "4h": "4H",
+    "1d": "1D"
+}
+
 CANDLE_LIMIT = 3
 
 BODY_MAX_RATIO = 0.25
-LOWER_WICK_MULTIPLIER = 3.0
+UPPER_WICK_MULTIPLIER = 5.0
 
 TIMEOUT = 20
 REQUEST_DELAY = 0.15
@@ -31,7 +36,7 @@ STATE_FILE = Path("hammer_state.json")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "GreenHammerScanner/2.3"
+    "User-Agent": "GreenInvertedHammerScanner/2.4"
 })
 
 
@@ -235,16 +240,16 @@ def load_common_symbols():
 
 
 # ==========================================
-# MEXC 4H CANDLES
+# MEXC CANDLES
 # ==========================================
 
-def get_4h_candles(symbol):
+def get_candles(symbol, interval):
 
     return get_json(
         f"{MEXC}/api/v3/klines",
         params={
             "symbol": symbol,
-            "interval": INTERVAL,
+            "interval": interval,
             "limit": CANDLE_LIMIT
         }
     )
@@ -292,8 +297,8 @@ def analyze_candle(candle, now_ms, stats):
     if total_range <= 0 or body <= 0:
         return None
 
-    lower_wick = open_price - low_price
     upper_wick = high_price - close_price
+    lower_wick = open_price - low_price
 
     # Small body
     if body / total_range > BODY_MAX_RATIO:
@@ -301,10 +306,10 @@ def analyze_candle(candle, now_ms, stats):
 
     stats["small_body"] += 1
 
-    # Lower wick must be at least
-    # 3 times the sum of upper wick and body
-    if lower_wick < LOWER_WICK_MULTIPLIER * (
-        upper_wick + body
+    # Upper wick must be at least
+    # 5 times the sum of lower wick and body
+    if upper_wick < UPPER_WICK_MULTIPLIER * (
+        lower_wick + body
     ):
         return None
 
@@ -318,8 +323,8 @@ def analyze_candle(candle, now_ms, stats):
         "close": close_price,
         "volume": volume,
         "body_percent": body / total_range * 100,
-        "lower_wick": lower_wick,
         "upper_wick": upper_wick,
+        "lower_wick": lower_wick,
         "body": body
     }
 
@@ -328,13 +333,107 @@ def analyze_candle(candle, now_ms, stats):
 # TELEGRAM MESSAGE
 # ==========================================
 
-def format_message(number, symbol, candle):
+def format_message(number, symbol, timeframe):
 
     return (
-        f"🟢 GREEN HAMMER 4H\n"
+        f"🟢 GREEN INVERTED HAMMER {timeframe}\n"
         f"Signal #{number:03d}\n\n"
         f"Pair: {symbol}"
     )
+
+
+# ==========================================
+# SCAN ONE SYMBOL / TIMEFRAME
+# ==========================================
+
+def scan_symbol(symbol, interval, timeframe, state, stats):
+
+    try:
+
+        candles = get_candles(symbol, interval)
+
+        if not isinstance(candles, list):
+            print(
+                f"Unexpected candle response: "
+                f"{symbol} {timeframe}"
+            )
+            stats["errors"] += 1
+            return
+
+        stats["fetched"] += 1
+
+        now_ms = int(utc_now().timestamp() * 1000)
+
+        completed = []
+
+        for candle in candles:
+
+            if not isinstance(candle, list) or len(candle) < 7:
+                continue
+
+            try:
+                if int(candle[6]) < now_ms:
+                    completed.append(candle)
+
+            except (ValueError, TypeError):
+                continue
+
+        if not completed:
+            return
+
+        # Analyze latest completed candle only
+        candle = completed[-1]
+
+        pattern = analyze_candle(
+            candle,
+            now_ms,
+            stats
+        )
+
+        if pattern is None:
+            return
+
+        candle_id = str(pattern["open_time"])
+
+        # Separate memory for each timeframe
+        state_key = f"MEXC:{symbol}:{interval}"
+
+        previous = state[
+            "last_candle_by_symbol"
+        ].get(state_key)
+
+        if previous == candle_id:
+            return
+
+        number = int(state["next_number"])
+
+        message = format_message(
+            number,
+            symbol,
+            timeframe
+        )
+
+        send_telegram(message)
+
+        state["last_candle_by_symbol"][state_key] = candle_id
+        state["next_number"] = number + 1
+
+        save_state(state)
+
+        stats["sent"] += 1
+
+        print(
+            f"GREEN INVERTED HAMMER SENT: "
+            f"{symbol} {timeframe} #{number:03d}"
+        )
+
+    except Exception as exc:
+
+        stats["errors"] += 1
+
+        print(
+            f"Error for {symbol} {timeframe}: {exc}"
+        )
 
 
 # ==========================================
@@ -346,107 +445,47 @@ def main():
     if not TELEGRAM_TOKEN or not CHAT_ID:
         raise RuntimeError("Telegram secrets missing")
 
-    now_ms = int(utc_now().timestamp() * 1000)
-
     state = load_state()
     symbols = load_common_symbols()
 
     stats = {
-        "requested": 0,
-        "fetched": 0,
-        "valid": 0,
-        "closed": 0,
-        "green": 0,
-        "small_body": 0,
-        "hammer": 0,
-        "errors": 0,
-        "sent": 0
+        interval: {
+            "requested": 0,
+            "fetched": 0,
+            "valid": 0,
+            "closed": 0,
+            "green": 0,
+            "small_body": 0,
+            "hammer": 0,
+            "errors": 0,
+            "sent": 0
+        }
+        for interval in TIMEFRAMES
     }
 
     print("--------------------------------")
-    print("GREEN HAMMER SCANNER 2.3")
+    print("GREEN INVERTED HAMMER SCANNER 2.4")
     print("CANDLE SOURCE: MEXC")
     print("TRADE MARKET: TOOBIT SPOT")
-    print("LOWER WICK >= 3 x (UPPER WICK + BODY)")
+    print("TIMEFRAMES: 4H + 1D")
+    print("UPPER WICK >= 5 x (LOWER WICK + BODY)")
     print("--------------------------------")
 
     for symbol in symbols:
 
-        stats["requested"] += 1
+        for interval, timeframe in TIMEFRAMES.items():
 
-        try:
+            stats[interval]["requested"] += 1
 
-            candles = get_4h_candles(symbol)
-
-            if not isinstance(candles, list):
-                print(f"Unexpected candle response: {symbol}")
-                stats["errors"] += 1
-                continue
-
-            stats["fetched"] += 1
-
-            completed = [
-                c for c in candles
-                if (
-                    isinstance(c, list)
-                    and len(c) >= 7
-                    and int(c[6]) < now_ms
-                )
-            ]
-
-            if not completed:
-                continue
-
-            # Analyze latest completed candle only
-            candle = completed[-1]
-
-            pattern = analyze_candle(
-                candle,
-                now_ms,
-                stats
-            )
-
-            if pattern is None:
-                continue
-
-            candle_id = str(pattern["open_time"])
-            state_key = f"MEXC:{symbol}"
-
-            previous = state[
-                "last_candle_by_symbol"
-            ].get(state_key)
-
-            if previous == candle_id:
-                continue
-
-            number = int(state["next_number"])
-
-            message = format_message(
-                number,
+            scan_symbol(
                 symbol,
-                pattern
+                interval,
+                timeframe,
+                state,
+                stats[interval]
             )
 
-            send_telegram(message)
-
-            state["last_candle_by_symbol"][state_key] = candle_id
-            state["next_number"] = number + 1
-
-            save_state(state)
-
-            stats["sent"] += 1
-
-            print(
-                f"GREEN HAMMER SENT: "
-                f"{symbol} #{number:03d}"
-            )
-
-        except Exception as exc:
-
-            stats["errors"] += 1
-            print(f"Error for {symbol}: {exc}")
-
-        time.sleep(REQUEST_DELAY)
+            time.sleep(REQUEST_DELAY)
 
     save_state(state)
 
@@ -456,23 +495,43 @@ def main():
 
     print("")
     print("================================")
-    print("GREEN HAMMER DIAGNOSTIC REPORT")
+    print("GREEN INVERTED HAMMER REPORT")
     print("================================")
 
-    print("Symbols requested:", stats["requested"])
-    print("Symbols with API response:", stats["fetched"])
-    print("Valid candles:", stats["valid"])
-    print("Closed candles:", stats["closed"])
-    print("Green candles:", stats["green"])
-    print("Small body candles:", stats["small_body"])
-    print("Complete hammer patterns:", stats["hammer"])
+    for interval, timeframe in TIMEFRAMES.items():
 
-    print("--------------------------------")
-    print("Messages sent:", stats["sent"])
-    print("Errors:", stats["errors"])
+        s = stats[interval]
+
+        print("")
+        print(f"TIMEFRAME: {timeframe}")
+        print("--------------------------------")
+
+        print("Symbols requested:", s["requested"])
+        print("Symbols with API response:", s["fetched"])
+        print("Valid candles:", s["valid"])
+        print("Closed candles:", s["closed"])
+        print("Green candles:", s["green"])
+        print("Small body candles:", s["small_body"])
+        print("Complete inverted hammers:", s["hammer"])
+        print("Messages sent:", s["sent"])
+        print("Errors:", s["errors"])
+
+    print("")
+    print("================================")
+    print("TOTAL REPORT")
     print("================================")
 
-    print("GREEN HAMMER SCAN COMPLETED")
+    print(
+        "Total signals sent:",
+        sum(s["sent"] for s in stats.values())
+    )
+
+    print(
+        "Total errors:",
+        sum(s["errors"] for s in stats.values())
+    )
+
+    print("GREEN INVERTED HAMMER SCAN COMPLETED")
 
 
 if __name__ == "__main__":
