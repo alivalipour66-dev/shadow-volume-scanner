@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "next_number": 10,
+  "next_number": 13,
   "signals": {
     "HOME": {
       "number": 1,
@@ -188,16 +188,85 @@
         "base": "ELIZAOS",
         "symbol": "ELIZAOSUSDT",
         "coin_name": "ElizaOS",
-        "market_cap": 1629175.0,
-        "ratio": 2.0068421133395735,
-        "price_change": 14.073,
-        "current_volume": 370426.83989218,
-        "daily_spike": 3.201363621519081,
-        "hourly_spike": 0.9499998198837409,
-        "onchain_volume_h1": 7111.17,
-        "onchain_buys_h1": 68,
-        "onchain_sells_h1": 58,
-        "onchain_liquidity": 185524.82,
+        "market_cap": 1587383.0,
+        "ratio": 2.0766406091031593,
+        "price_change": 11.31561,
+        "current_volume": 381846.29286228,
+        "daily_spike": 3.300054691871237,
+        "hourly_spike": 0.6699741766895304,
+        "onchain_volume_h1": 12989.51,
+        "onchain_buys_h1": 74,
+        "onchain_sells_h1": 124,
+        "onchain_liquidity": 184061.88,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "ZKC": {
+      "number": 10,
+      "metrics": {
+        "base": "ZKC",
+        "symbol": "ZKCUSDT",
+        "coin_name": "Boundless",
+        "market_cap": 5872738.0,
+        "ratio": 2.4162341313370357,
+        "price_change": 17.93312,
+        "current_volume": 279287.021516,
+        "daily_spike": 3.6535585828217685,
+        "hourly_spike": 1.097913700382557,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 20093.42,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "TREE": {
+      "number": 11,
+      "metrics": {
+        "base": "TREE",
+        "symbol": "TREEUSDT",
+        "coin_name": "Treehouse",
+        "market_cap": 3575516.0,
+        "ratio": 2.2063643401399964,
+        "price_change": 7.56514,
+        "current_volume": 172434.36825,
+        "daily_spike": 1.8976362210038809,
+        "hourly_spike": 0.581754466928785,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 20080.16,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "MIRA": {
+      "number": 12,
+      "metrics": {
+        "base": "MIRA",
+        "symbol": "MIRAUSDT",
+        "coin_name": "Mira",
+        "market_cap": 15212100.0,
+        "ratio": 2.026655096929418,
+        "price_change": 64.58011,
+        "current_volume": 342126.700926,
+        "daily_spike": 1.9069279600357087,
+        "hourly_spike": 8.224270279502507,
+        "onchain_volume_h1": 16120.34,
+        "onchain_buys_h1": 1246,
+        "onchain_sells_h1": 978,
+        "onchain_liquidity": 163886.22,
         "chains": [
           "bsc"
         ],
@@ -298,7 +367,7 @@
       }
     },
     "boundless": {
-      "time": 1797002797.260958,
+      "time": 1797943359.0698426,
       "platforms": {
         "binance-smart-chain": "0x15247e6e23d3923a853ccf15940a20ccdf16e94a",
         "ethereum": "0x000006c2a22ff4a44ff1f5d0f2ed65f781f55555"
@@ -392,7 +461,7 @@
       }
     },
     "mira-3": {
-      "time": 1797259713.4105709,
+      "time": 1797943426.5872793,
       "platforms": {
         "base": "0x7aafd31a321d3627b30a8e2171264b56852187fe",
         "binance-smart-chain": "0x7839fbfd09dae4d0f15bfb36b8f16f7898fbe684"
@@ -596,6 +665,16 @@
         "ethereum": "0xea17df5cf6d172224892b5477a16acb111182478",
         "base": "0xea17df5cf6d172224892b5477a16acb111182478",
         "binance-smart-chain": "0xea17df5cf6d172224892b5477a16acb111182478"
+      }
+    },
+    "treehouse": {
+      "time": 1797943361.3402827,
+      "platforms": {
+        "": "",
+        "avalanche": "0x77146784315ba81904d654466968e3a7c196d1f3",
+        "hyperevm": "0x77146784315ba81904d654466968e3a7c196d1f3",
+        "ethereum": "0x77146784315ba81904d654466968e3a7c196d1f3",
+        "binance-smart-chain": "0x77146784315ba81904d654466968e3a7c196d1f3"
       }
     }
   }
