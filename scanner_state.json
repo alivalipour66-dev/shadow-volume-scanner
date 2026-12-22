@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "next_number": 8,
+  "next_number": 9,
   "signals": {
     "HOME": {
       "number": 1,
@@ -8,16 +8,16 @@
         "base": "HOME",
         "symbol": "HOMEUSDT",
         "coin_name": "HOME",
-        "market_cap": 28891532.0,
-        "ratio": 10.279404359727272,
-        "price_change": 113.54507,
-        "current_volume": 3123470.68435,
-        "daily_spike": 6.931311386582566,
-        "hourly_spike": 0.4876341942269716,
-        "onchain_volume_h1": 2.84,
-        "onchain_buys_h1": 1,
-        "onchain_sells_h1": 3,
-        "onchain_liquidity": 70244.32,
+        "market_cap": 30930097.0,
+        "ratio": 10.954185562366648,
+        "price_change": 131.33667,
+        "current_volume": 3296568.53671,
+        "daily_spike": 7.3154338056170625,
+        "hourly_spike": 0.7117175769492108,
+        "onchain_volume_h1": 15.29,
+        "onchain_buys_h1": 3,
+        "onchain_sells_h1": 9,
+        "onchain_liquidity": 70266.98,
         "chains": [
           "solana"
         ],
@@ -31,12 +31,12 @@
         "base": "RESOLV",
         "symbol": "RESOLVUSDT",
         "coin_name": "Resolv",
-        "market_cap": 4561413.0,
-        "ratio": 2.044754333799636,
-        "price_change": -13.59555,
-        "current_volume": 276472.820068,
-        "daily_spike": 0.627660133727593,
-        "hourly_spike": 0.6576950265579747,
+        "market_cap": 4664451.0,
+        "ratio": 2.057838103562456,
+        "price_change": -10.3326,
+        "current_volume": 271205.802962,
+        "daily_spike": 0.6157027316933374,
+        "hourly_spike": 0.7987133860594963,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -97,16 +97,16 @@
         "base": "HUMA",
         "symbol": "HUMAUSDT",
         "coin_name": "Huma Finance",
-        "market_cap": 8771548.0,
-        "ratio": 2.9468810978404267,
-        "price_change": 2.8161,
-        "current_volume": 725773.44043,
-        "daily_spike": 4.357797662655687,
-        "hourly_spike": 0.2713514063333848,
-        "onchain_volume_h1": 478.36,
+        "market_cap": 8665531.0,
+        "ratio": 2.9951595580236225,
+        "price_change": 2.3241,
+        "current_volume": 735881.62965,
+        "daily_spike": 4.418490767284178,
+        "hourly_spike": 0.3332156522242957,
+        "onchain_volume_h1": 2474.29,
         "onchain_buys_h1": 0,
-        "onchain_sells_h1": 26,
-        "onchain_liquidity": 395359.23,
+        "onchain_sells_h1": 35,
+        "onchain_liquidity": 390752.22,
         "chains": [
           "solana"
         ],
@@ -120,16 +120,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6896884.0,
-        "ratio": 2.705380719756922,
-        "price_change": -0.39417,
-        "current_volume": 72991.23127456,
-        "daily_spike": 0.9586256694180817,
-        "hourly_spike": 0.853166908599642,
-        "onchain_volume_h1": 1135.99,
-        "onchain_buys_h1": 18,
-        "onchain_sells_h1": 8,
-        "onchain_liquidity": 1155874.3,
+        "market_cap": 6893000.0,
+        "ratio": 2.62413056724213,
+        "price_change": 0.2606,
+        "current_volume": 71811.49465617,
+        "daily_spike": 0.9431316739642016,
+        "hourly_spike": 0.7938155772437215,
+        "onchain_volume_h1": 1014.01,
+        "onchain_buys_h1": 10,
+        "onchain_sells_h1": 1,
+        "onchain_liquidity": 1160264.3,
         "chains": [
           "solana"
         ],
@@ -155,6 +155,30 @@
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "BMT": {
+      "number": 8,
+      "metrics": {
+        "base": "BMT",
+        "symbol": "BMTUSDT",
+        "coin_name": "Bubblemaps",
+        "market_cap": 13436920.0,
+        "ratio": 2.2664910559860445,
+        "price_change": 31.07722,
+        "current_volume": 339647.186823,
+        "daily_spike": 4.5260478440673175,
+        "hourly_spike": 2.8016267990169044,
+        "onchain_volume_h1": 70415.45000000001,
+        "onchain_buys_h1": 740,
+        "onchain_sells_h1": 669,
+        "onchain_liquidity": 652621.68,
+        "chains": [
+          "bsc",
+          "solana"
+        ],
+        "pool_count": 6,
         "onchain_checked": true
       }
     }
@@ -533,6 +557,13 @@
       "platforms": {
         "solana": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
         "binance-smart-chain": "0x92516e0ddf1ddbf7fab1b79cac26689fdc5ba8e6"
+      }
+    },
+    "bubblemaps": {
+      "time": 1797926232.9774785,
+      "platforms": {
+        "solana": "FQgtfugBdpFN7PZ6NdPrZpVLDBrPGxXesi4gVu3vErhY",
+        "binance-smart-chain": "0x7d814b9ed370ec0a502edc3267393bf62d891b62"
       }
     }
   }
