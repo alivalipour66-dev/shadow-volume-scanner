@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "next_number": 14,
+  "next_number": 16,
   "signals": {
     "HOME": {
       "number": 1,
@@ -8,12 +8,12 @@
         "base": "HOME",
         "symbol": "HOMEUSDT",
         "coin_name": "HOME",
-        "market_cap": 27321357.0,
-        "ratio": 6.957770801794362,
-        "price_change": -18.19231,
-        "current_volume": 2153695.86888,
-        "daily_spike": 4.77927863193962,
-        "hourly_spike": 0.8426460829459761,
+        "market_cap": 27140483.0,
+        "ratio": 6.401306896417429,
+        "price_change": -14.39033,
+        "current_volume": 1926767.27809,
+        "daily_spike": 4.275700118088068,
+        "hourly_spike": 1.2531225460284958,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -120,16 +120,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6919770.0,
-        "ratio": 2.8817703478583825,
-        "price_change": 2.66324,
-        "current_volume": 74047.14499983,
-        "daily_spike": 0.9724934448215017,
-        "hourly_spike": 0.9757098660821071,
-        "onchain_volume_h1": 1706.98,
-        "onchain_buys_h1": 10,
-        "onchain_sells_h1": 3,
-        "onchain_liquidity": 1160833.56,
+        "market_cap": 6948062.0,
+        "ratio": 2.9238557456741177,
+        "price_change": 2.71466,
+        "current_volume": 75380.14240328,
+        "daily_spike": 0.9900002809975917,
+        "hourly_spike": 0.8647559364786226,
+        "onchain_volume_h1": 4732.28,
+        "onchain_buys_h1": 18,
+        "onchain_sells_h1": 32,
+        "onchain_liquidity": 1166473.91,
         "chains": [
           "solana"
         ],
@@ -143,12 +143,12 @@
         "base": "ENSO",
         "symbol": "ENSOUSDT",
         "coin_name": "Enso",
-        "market_cap": 6904368.0,
-        "ratio": 3.922501668508979,
-        "price_change": -1.4135,
-        "current_volume": 433282.60261,
-        "daily_spike": 3.6333721494730313,
-        "hourly_spike": 0.3244389371033833,
+        "market_cap": 6568671.0,
+        "ratio": 2.471954676981082,
+        "price_change": -1.29673,
+        "current_volume": 299634.924,
+        "daily_spike": 2.512644591112281,
+        "hourly_spike": 0.46339802200348296,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -164,16 +164,16 @@
         "base": "BMT",
         "symbol": "BMTUSDT",
         "coin_name": "Bubblemaps",
-        "market_cap": 12830241.0,
-        "ratio": 3.846727275037156,
-        "price_change": 21.72042,
-        "current_volume": 810204.990399,
-        "daily_spike": 10.79657565943265,
-        "hourly_spike": 3.2054500428149852,
-        "onchain_volume_h1": 31854.55,
-        "onchain_buys_h1": 366,
-        "onchain_sells_h1": 421,
-        "onchain_liquidity": 639434.52,
+        "market_cap": 12443432.0,
+        "ratio": 6.297853437861837,
+        "price_change": 19.06925,
+        "current_volume": 837766.48292,
+        "daily_spike": 11.16385275944572,
+        "hourly_spike": 1.330021849660079,
+        "onchain_volume_h1": 37456.42,
+        "onchain_buys_h1": 182,
+        "onchain_sells_h1": 305,
+        "onchain_liquidity": 629732.53,
         "chains": [
           "bsc",
           "solana"
@@ -234,16 +234,16 @@
         "base": "TREE",
         "symbol": "TREEUSDT",
         "coin_name": "Treehouse",
-        "market_cap": 3575516.0,
-        "ratio": 2.2063643401399964,
-        "price_change": 7.56514,
-        "current_volume": 172434.36825,
-        "daily_spike": 1.8976362210038809,
-        "hourly_spike": 0.581754466928785,
+        "market_cap": 3492460.0,
+        "ratio": 2.6811788825068863,
+        "price_change": 1.37344,
+        "current_volume": 180293.44723,
+        "daily_spike": 1.9841252027975564,
+        "hourly_spike": 2.195755486380817,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
-        "onchain_liquidity": 20080.16,
+        "onchain_liquidity": 23508.52,
         "chains": [
           "bsc"
         ],
@@ -280,12 +280,12 @@
         "base": "BANK",
         "symbol": "BANKUSDT",
         "coin_name": "Lorenzo Protocol",
-        "market_cap": 10082422.0,
-        "ratio": 2.056680428571627,
-        "price_change": 15.18569,
-        "current_volume": 398192.20731,
-        "daily_spike": 1.3543177800896582,
-        "hourly_spike": 3.077664991724494,
+        "market_cap": 10325377.0,
+        "ratio": 2.0814126205755006,
+        "price_change": 18.54863,
+        "current_volume": 401311.2981,
+        "daily_spike": 1.364926325503311,
+        "hourly_spike": 1.1357025626551254,
         "onchain_volume_h1": 87516.22,
         "onchain_buys_h1": 553,
         "onchain_sells_h1": 681,
@@ -294,6 +294,50 @@
           "bsc"
         ],
         "pool_count": 2,
+        "onchain_checked": false
+      }
+    },
+    "LAYER": {
+      "number": 14,
+      "metrics": {
+        "base": "LAYER",
+        "symbol": "LAYERUSDT",
+        "coin_name": "Solayer",
+        "market_cap": 7718398.0,
+        "ratio": 3.0680931457538207,
+        "price_change": 8.69886,
+        "current_volume": 318257.772217,
+        "daily_spike": 5.116157844319758,
+        "hourly_spike": 10.077171099755246,
+        "onchain_volume_h1": 42858.22,
+        "onchain_buys_h1": 220,
+        "onchain_sells_h1": 141,
+        "onchain_liquidity": 18533.08,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "MITO": {
+      "number": 15,
+      "metrics": {
+        "base": "MITO",
+        "symbol": "MITOUSDT",
+        "coin_name": "Mitosis",
+        "market_cap": 1634572.0,
+        "ratio": 2.108175106388706,
+        "price_change": 2.39701,
+        "current_volume": 136407.913759,
+        "daily_spike": 1.2860201183690732,
+        "hourly_spike": 3.2448202164110715,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     }
@@ -512,7 +556,7 @@
       }
     },
     "mitosis": {
-      "time": 1797279094.0860546,
+      "time": 1797950501.368209,
       "platforms": {
         "binance-smart-chain": "0x8e1e6bf7e13c400269987b65ab2b5724b016caef"
       }
@@ -698,6 +742,12 @@
         "hyperevm": "0x77146784315ba81904d654466968e3a7c196d1f3",
         "ethereum": "0x77146784315ba81904d654466968e3a7c196d1f3",
         "binance-smart-chain": "0x77146784315ba81904d654466968e3a7c196d1f3"
+      }
+    },
+    "solayer": {
+      "time": 1797950492.916485,
+      "platforms": {
+        "solana": "LAYER4xPpTCb3QL8S9u41EAhAX7mhBn8Q6xMTwY2Yzc"
       }
     }
   }
