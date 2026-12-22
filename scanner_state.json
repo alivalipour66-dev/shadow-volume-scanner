@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "next_number": 7,
+  "next_number": 8,
   "signals": {
     "HOME": {
       "number": 1,
@@ -31,12 +31,12 @@
         "base": "RESOLV",
         "symbol": "RESOLVUSDT",
         "coin_name": "Resolv",
-        "market_cap": 4667911.0,
-        "ratio": 2.3631774470421565,
-        "price_change": -16.49487,
-        "current_volume": 315428.279758,
-        "daily_spike": 0.7160984439833044,
-        "hourly_spike": 0.6189906648214949,
+        "market_cap": 4561413.0,
+        "ratio": 2.044754333799636,
+        "price_change": -13.59555,
+        "current_volume": 276472.820068,
+        "daily_spike": 0.627660133727593,
+        "hourly_spike": 0.6576950265579747,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -97,16 +97,16 @@
         "base": "HUMA",
         "symbol": "HUMAUSDT",
         "coin_name": "Huma Finance",
-        "market_cap": 8863083.0,
-        "ratio": 2.925373935909209,
-        "price_change": 3.71436,
-        "current_volume": 720139.93921,
-        "daily_spike": 4.323972150338044,
-        "hourly_spike": 0.3390932806936083,
-        "onchain_volume_h1": 0.84,
+        "market_cap": 8771548.0,
+        "ratio": 2.9468810978404267,
+        "price_change": 2.8161,
+        "current_volume": 725773.44043,
+        "daily_spike": 4.357797662655687,
+        "hourly_spike": 0.2713514063333848,
+        "onchain_volume_h1": 478.36,
         "onchain_buys_h1": 0,
-        "onchain_sells_h1": 1,
-        "onchain_liquidity": 396271.85,
+        "onchain_sells_h1": 26,
+        "onchain_liquidity": 395359.23,
         "chains": [
           "solana"
         ],
@@ -134,6 +134,27 @@
           "solana"
         ],
         "pool_count": 2,
+        "onchain_checked": true
+      }
+    },
+    "ENSO": {
+      "number": 7,
+      "metrics": {
+        "base": "ENSO",
+        "symbol": "ENSOUSDT",
+        "coin_name": "Enso",
+        "market_cap": 7077248.0,
+        "ratio": 2.118585077137328,
+        "price_change": 9.19545,
+        "current_volume": 477497.7051,
+        "daily_spike": 4.004146145487507,
+        "hourly_spike": 3.2656781016301997,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
         "onchain_checked": true
       }
     }
