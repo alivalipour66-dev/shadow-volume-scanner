@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "next_number": 17,
+  "next_number": 18,
   "signals": {
     "HOME": {
       "number": 1,
@@ -120,16 +120,16 @@
         "base": "VINE",
         "symbol": "VINEUSDT",
         "coin_name": "Vine",
-        "market_cap": 6940161.0,
-        "ratio": 2.9755815463070667,
-        "price_change": 1.38881,
-        "current_volume": 73654.65919767,
-        "daily_spike": 0.9673387576315097,
-        "hourly_spike": 0.7011634998156494,
-        "onchain_volume_h1": 711.38,
-        "onchain_buys_h1": 8,
+        "market_cap": 6952541.0,
+        "ratio": 2.8405037812793914,
+        "price_change": 1.84797,
+        "current_volume": 72927.79013192,
+        "daily_spike": 0.9577924692271826,
+        "hourly_spike": 0.8343402109712121,
+        "onchain_volume_h1": 2198.4700000000003,
+        "onchain_buys_h1": 6,
         "onchain_sells_h1": 9,
-        "onchain_liquidity": 1158269.0899999999,
+        "onchain_liquidity": 1159991.76,
         "chains": [
           "solana"
         ],
@@ -280,16 +280,16 @@
         "base": "BANK",
         "symbol": "BANKUSDT",
         "coin_name": "Lorenzo Protocol",
-        "market_cap": 10667973.0,
-        "ratio": 2.0352022825704563,
-        "price_change": 19.40654,
-        "current_volume": 460634.01998,
-        "daily_spike": 1.566692747674527,
-        "hourly_spike": 1.3773183378752543,
-        "onchain_volume_h1": 144961.71,
-        "onchain_buys_h1": 856,
-        "onchain_sells_h1": 1171,
-        "onchain_liquidity": 323389.38,
+        "market_cap": 11035001.0,
+        "ratio": 2.364222894044142,
+        "price_change": 23.35509,
+        "current_volume": 478090.38352,
+        "daily_spike": 1.6260647370904964,
+        "hourly_spike": 1.6289939872182366,
+        "onchain_volume_h1": 104213.06,
+        "onchain_buys_h1": 716,
+        "onchain_sells_h1": 788,
+        "onchain_liquidity": 326766.02,
         "chains": [
           "bsc"
         ],
@@ -362,6 +362,27 @@
         ],
         "pool_count": 1,
         "onchain_checked": true
+      }
+    },
+    "STO": {
+      "number": 17,
+      "metrics": {
+        "base": "STO",
+        "symbol": "STOUSDT",
+        "coin_name": "StakeStone",
+        "market_cap": 3483369.0,
+        "ratio": 2.0136792857719064,
+        "price_change": 0.92547,
+        "current_volume": 270627.0765,
+        "daily_spike": 3.7023754110991156,
+        "hourly_spike": 0.3203877644529872,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 0.0,
+        "chains": [],
+        "pool_count": 0,
+        "onchain_checked": false
       }
     }
   },
