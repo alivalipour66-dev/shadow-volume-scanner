@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "next_number": 2,
+  "next_number": 3,
   "last_candle_by_symbol": {
     "DFDVXUSDT": "1797753600000",
     "MEXC:ADAUSDT": "1797753600000",
@@ -52,6 +52,7 @@
     "MEXC:MITOUSDT:4h": "1797940800000",
     "MEXC:XNYUSDT:4h": "1797940800000",
     "MEXC:CGNUSDT:4h": "1797955200000",
-    "MEXC:CGNUSDT:1d": "1797897600000"
+    "MEXC:CGNUSDT:1d": "1797897600000",
+    "MEXC:WETUSDT:4h": "1797998400000"
   }
 }
