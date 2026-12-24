@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "next_number": 5,
+  "next_number": 6,
   "signals": {
     "TOWNS": {
       "number": 1,
@@ -8,16 +8,16 @@
         "base": "TOWNS",
         "symbol": "TOWNSUSDT",
         "coin_name": "Towns",
-        "market_cap": 1376985.0,
-        "ratio": 16.144751758370642,
-        "price_change": -14.44559,
-        "current_volume": 430965.543473,
-        "daily_spike": 1.8681648919011808,
-        "hourly_spike": 0.3017907304066509,
-        "onchain_volume_h1": 103.24,
-        "onchain_buys_h1": 17,
-        "onchain_sells_h1": 16,
-        "onchain_liquidity": 59044.66,
+        "market_cap": 1324351.0,
+        "ratio": 11.257150105976438,
+        "price_change": -19.84219,
+        "current_volume": 256293.084023,
+        "daily_spike": 1.110988451072875,
+        "hourly_spike": 0.9020270546512089,
+        "onchain_volume_h1": 9.12,
+        "onchain_buys_h1": 1,
+        "onchain_sells_h1": 3,
+        "onchain_liquidity": 56605.55,
         "chains": [
           "bsc"
         ],
@@ -31,16 +31,16 @@
         "base": "TLM",
         "symbol": "TLMUSDT",
         "coin_name": "Alien Worlds",
-        "market_cap": 5177628.0,
-        "ratio": 4.853320864303114,
-        "price_change": 5.81131,
-        "current_volume": 463008.16643,
-        "daily_spike": 4.214012046147308,
-        "hourly_spike": 0.6503838820512862,
-        "onchain_volume_h1": 184.33,
-        "onchain_buys_h1": 5,
-        "onchain_sells_h1": 3,
-        "onchain_liquidity": 20164.15,
+        "market_cap": 5268224.0,
+        "ratio": 3.8310189543952573,
+        "price_change": 7.47628,
+        "current_volume": 469502.104963,
+        "daily_spike": 4.2731158313267406,
+        "hourly_spike": 0.42737542607649515,
+        "onchain_volume_h1": 259.16,
+        "onchain_buys_h1": 8,
+        "onchain_sells_h1": 6,
+        "onchain_liquidity": 20459.79,
         "chains": [
           "bsc"
         ],
@@ -89,6 +89,30 @@
         "onchain_liquidity": 0.0,
         "chains": [],
         "pool_count": 0,
+        "onchain_checked": true
+      }
+    },
+    "BMT": {
+      "number": 5,
+      "metrics": {
+        "base": "BMT",
+        "symbol": "BMTUSDT",
+        "coin_name": "Bubblemaps",
+        "market_cap": 14587585.0,
+        "ratio": 2.4569075690047395,
+        "price_change": 25.91581,
+        "current_volume": 355870.780156,
+        "daily_spike": 1.6708686716255357,
+        "hourly_spike": 12.029058423797927,
+        "onchain_volume_h1": 118812.58,
+        "onchain_buys_h1": 1268,
+        "onchain_sells_h1": 901,
+        "onchain_liquidity": 702580.9,
+        "chains": [
+          "bsc",
+          "solana"
+        ],
+        "pool_count": 6,
         "onchain_checked": true
       }
     }
