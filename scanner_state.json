@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "next_number": 6,
   "signals": {
     "TOWNS": {
@@ -8,81 +8,35 @@
         "base": "TOWNS",
         "symbol": "TOWNSUSDT",
         "coin_name": "Towns",
-        "market_cap": 1323566.0,
-        "ratio": 3.4955219460155367,
-        "price_change": -4.5342,
-        "current_volume": 122743.124858,
-        "daily_spike": 0.5320712990975451,
-        "hourly_spike": 0.5561057928336146,
-        "onchain_volume_h1": 69.17,
+        "market_cap": 1328931.0,
+        "ratio": 4.299269111789852,
+        "price_change": -1.94835,
+        "current_volume": 118986.012182,
+        "daily_spike": 0.49130316849490874,
+        "hourly_spike": 0.5352807706710461,
+        "onchain_volume_h1": 20.92,
         "onchain_buys_h1": 4,
         "onchain_sells_h1": 4,
-        "onchain_liquidity": 56468.77,
+        "onchain_liquidity": 56791.25,
         "chains": [
           "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "TLM": {
-      "number": 2,
-      "metrics": {
-        "base": "TLM",
-        "symbol": "TLMUSDT",
-        "coin_name": "Alien Worlds",
-        "market_cap": 5227991.0,
-        "ratio": 2.669866302371217,
-        "price_change": -3.93568,
-        "current_volume": 192956.610116,
-        "daily_spike": 1.7561709238999035,
-        "hourly_spike": 0.42048521843522346,
-        "onchain_volume_h1": 7.46,
-        "onchain_buys_h1": 1,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 20369.89,
-        "chains": [
-          "bsc"
-        ],
-        "pool_count": 1,
-        "onchain_checked": true
-      }
-    },
-    "HOME": {
-      "number": 3,
-      "metrics": {
-        "base": "HOME",
-        "symbol": "HOMEUSDT",
-        "coin_name": "HOME",
-        "market_cap": 35880721.0,
-        "ratio": 2.58210758919811,
-        "price_change": 12.47386,
-        "current_volume": 1019166.23377,
-        "daily_spike": 1.226448620233622,
-        "hourly_spike": 0.6964515174646705,
-        "onchain_volume_h1": 0.0,
-        "onchain_buys_h1": 0,
-        "onchain_sells_h1": 0,
-        "onchain_liquidity": 64568.27,
-        "chains": [
-          "solana"
         ],
         "pool_count": 1,
         "onchain_checked": true
       }
     },
     "AUXR": {
-      "number": 4,
+      "number": 2,
       "metrics": {
         "base": "AUXR",
         "symbol": "AUXRUSDT",
         "coin_name": "Auxite Reserve",
-        "market_cap": 564728.0,
-        "ratio": 2.8349789633239366,
-        "price_change": 2.16622,
-        "current_volume": 429519.79436407,
-        "daily_spike": 1.105508899767081,
-        "hourly_spike": 1.4722015611377977,
+        "market_cap": 565701.0,
+        "ratio": 2.943213817900269,
+        "price_change": 1.06583,
+        "current_volume": 433640.01347194,
+        "daily_spike": 1.029649163954592,
+        "hourly_spike": 1.191876170117794,
         "onchain_volume_h1": 0.0,
         "onchain_buys_h1": 0,
         "onchain_sells_h1": 0,
@@ -93,26 +47,72 @@
       }
     },
     "BMT": {
-      "number": 5,
+      "number": 3,
       "metrics": {
         "base": "BMT",
         "symbol": "BMTUSDT",
         "coin_name": "Bubblemaps",
-        "market_cap": 12772049.0,
-        "ratio": 3.8410773400571827,
-        "price_change": 12.63663,
-        "current_volume": 554422.779511,
-        "daily_spike": 2.603101195086593,
-        "hourly_spike": 0.7070130469971525,
-        "onchain_volume_h1": 32042.73,
-        "onchain_buys_h1": 303,
-        "onchain_sells_h1": 320,
-        "onchain_liquidity": 612187.99,
+        "market_cap": 12742527.0,
+        "ratio": 2.7832401689241073,
+        "price_change": 9.54119,
+        "current_volume": 568224.913938,
+        "daily_spike": 1.9743476117295506,
+        "hourly_spike": 0.2772159740483213,
+        "onchain_volume_h1": 15491.869999999999,
+        "onchain_buys_h1": 189,
+        "onchain_sells_h1": 193,
+        "onchain_liquidity": 609494.19,
         "chains": [
           "bsc",
           "solana"
         ],
         "pool_count": 6,
+        "onchain_checked": true
+      }
+    },
+    "TLM": {
+      "number": 4,
+      "metrics": {
+        "base": "TLM",
+        "symbol": "TLMUSDT",
+        "coin_name": "Alien Worlds",
+        "market_cap": 5243061.0,
+        "ratio": 2.44758300542374,
+        "price_change": -1.89725,
+        "current_volume": 171711.52698,
+        "daily_spike": 1.2977659783401274,
+        "hourly_spike": 0.3435834647714237,
+        "onchain_volume_h1": 0.0,
+        "onchain_buys_h1": 0,
+        "onchain_sells_h1": 0,
+        "onchain_liquidity": 20354.47,
+        "chains": [
+          "bsc"
+        ],
+        "pool_count": 1,
+        "onchain_checked": true
+      }
+    },
+    "VINE": {
+      "number": 5,
+      "metrics": {
+        "base": "VINE",
+        "symbol": "VINEUSDT",
+        "coin_name": "Vine",
+        "market_cap": 7321004.0,
+        "ratio": 2.023131526768733,
+        "price_change": 6.00735,
+        "current_volume": 68774.12799772,
+        "daily_spike": 0.9000072106090536,
+        "hourly_spike": 0.952383756864845,
+        "onchain_volume_h1": 4333.17,
+        "onchain_buys_h1": 7,
+        "onchain_sells_h1": 20,
+        "onchain_liquidity": 1237648.07,
+        "chains": [
+          "solana"
+        ],
+        "pool_count": 2,
         "onchain_checked": true
       }
     }
