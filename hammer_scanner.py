@@ -8,13 +8,14 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 # ==========================================
-# GREEN INVERTED HAMMER SCANNER 2.4
+# GREEN INVERTED HAMMER SCANNER 2.5
 # MEXC DATA -> TOOBIT SPOT
 # TIMEFRAMES: 4H + 1D
 # ==========================================
 
 MEXC = "https://api.mexc.com"
 TOOBIT = "https://api.toobit.com"
+COINGECKO = "https://api.coingecko.com/api/v3"
 
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
@@ -26,6 +27,7 @@ TIMEFRAMES = {
 
 CANDLE_LIMIT = 3
 
+# ORIGINAL HAMMER FILTERS - UNCHANGED
 BODY_MAX_RATIO = 0.25
 UPPER_WICK_MULTIPLIER = 5.0
 
@@ -36,8 +38,11 @@ STATE_FILE = Path("hammer_state.json")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "GreenInvertedHammerScanner/2.4"
+    "User-Agent": "GreenInvertedHammerScanner/2.5"
 })
+
+_coin_list_cache = None
+_market_data_cache = {}
 
 
 # ==========================================
@@ -134,6 +139,124 @@ def get_json(url, params=None):
             time.sleep(3 * (attempt + 1))
 
     raise RuntimeError("API request failed")
+
+
+# ==========================================
+# COINGECKO MARKET DATA
+# ==========================================
+
+def get_coingecko_coin_list():
+
+    global _coin_list_cache
+
+    if _coin_list_cache is not None:
+        return _coin_list_cache
+
+    print("Loading CoinGecko coin list...")
+
+    data = get_json(
+        f"{COINGECKO}/coins/list",
+        params={
+            "include_platform": "false"
+        }
+    )
+
+    if not isinstance(data, list):
+        raise ValueError("Invalid CoinGecko coin list")
+
+    _coin_list_cache = data
+
+    print("CoinGecko coin list loaded:", len(data))
+
+    return _coin_list_cache
+
+
+def get_market_data(symbol):
+
+    base_symbol = symbol[:-4].upper()
+
+    if base_symbol in _market_data_cache:
+        return _market_data_cache[base_symbol]
+
+    coins = get_coingecko_coin_list()
+
+    matches = [
+        coin for coin in coins
+        if coin.get("symbol", "").upper() == base_symbol
+    ]
+
+    # Skip ambiguous symbols to avoid incorrect coin data
+    if len(matches) != 1:
+
+        print(
+            f"Ambiguous or missing CoinGecko symbol: "
+            f"{base_symbol} ({len(matches)} matches)"
+        )
+
+        _market_data_cache[base_symbol] = None
+        return None
+
+    coin_id = matches[0].get("id")
+
+    if not coin_id:
+        return None
+
+    data = get_json(
+        f"{COINGECKO}/coins/markets",
+        params={
+            "vs_currency": "usd",
+            "ids": coin_id,
+            "per_page": 1,
+            "page": 1
+        }
+    )
+
+    if not isinstance(data, list) or len(data) != 1:
+        return None
+
+    coin = data[0]
+
+    price = coin.get("current_price")
+    market_cap = coin.get("market_cap")
+
+    if price is None or market_cap is None:
+        return None
+
+    if price <= 0 or market_cap <= 0:
+        return None
+
+    result = {
+        "price": float(price),
+        "market_cap": float(market_cap)
+    }
+
+    _market_data_cache[base_symbol] = result
+
+    return result
+
+
+# ==========================================
+# FORMAT USD
+# ==========================================
+
+def format_usd(value):
+
+    if value >= 1_000_000_000_000:
+        return f"${value / 1_000_000_000_000:.2f}T"
+
+    if value >= 1_000_000_000:
+        return f"${value / 1_000_000_000:.2f}B"
+
+    if value >= 1_000_000:
+        return f"${value / 1_000_000:.2f}M"
+
+    if value >= 1_000:
+        return f"${value:,.2f}"
+
+    if value >= 1:
+        return f"${value:,.4f}"
+
+    return f"${value:.8f}"
 
 
 # ==========================================
@@ -257,6 +380,7 @@ def get_candles(symbol, interval):
 
 # ==========================================
 # CANDLE ANALYSIS
+# ORIGINAL FILTERS - UNCHANGED
 # ==========================================
 
 def analyze_candle(candle, now_ms, stats):
@@ -306,8 +430,7 @@ def analyze_candle(candle, now_ms, stats):
 
     stats["small_body"] += 1
 
-    # Upper wick must be at least
-    # 5 times the sum of lower wick and body
+    # Original upper wick condition
     if upper_wick < UPPER_WICK_MULTIPLIER * (
         lower_wick + body
     ):
@@ -333,12 +456,18 @@ def analyze_candle(candle, now_ms, stats):
 # TELEGRAM MESSAGE
 # ==========================================
 
-def format_message(number, symbol, timeframe):
+def format_message(number, symbol, timeframe, market_data):
+
+    base_symbol = symbol[:-4].upper()
+
+    price = format_usd(market_data["price"])
+    market_cap = format_usd(market_data["market_cap"])
 
     return (
-        f"🟢 GREEN INVERTED HAMMER {timeframe}\n"
-        f"Signal #{number:03d}\n\n"
-        f"Pair: {symbol}"
+        f"🟢 GREEN INVERTED HAMMER {timeframe}\n\n"
+        f"Coin: {base_symbol}\n"
+        f"Market Cap: {market_cap}\n"
+        f"Price: {price}"
     )
 
 
@@ -405,12 +534,27 @@ def scan_symbol(symbol, interval, timeframe, state, stats):
         if previous == candle_id:
             return
 
+        # Get market data only after hammer confirmation
+        market_data = get_market_data(symbol)
+
+        if market_data is None:
+
+            stats["market_data_skipped"] += 1
+
+            print(
+                f"Signal skipped: missing or ambiguous "
+                f"market data for {symbol}"
+            )
+
+            return
+
         number = int(state["next_number"])
 
         message = format_message(
             number,
             symbol,
-            timeframe
+            timeframe,
+            market_data
         )
 
         send_telegram(message)
@@ -458,13 +602,14 @@ def main():
             "small_body": 0,
             "hammer": 0,
             "errors": 0,
-            "sent": 0
+            "sent": 0,
+            "market_data_skipped": 0
         }
         for interval in TIMEFRAMES
     }
 
     print("--------------------------------")
-    print("GREEN INVERTED HAMMER SCANNER 2.4")
+    print("GREEN INVERTED HAMMER SCANNER 2.5")
     print("CANDLE SOURCE: MEXC")
     print("TRADE MARKET: TOOBIT SPOT")
     print("TIMEFRAMES: 4H + 1D")
@@ -514,6 +659,7 @@ def main():
         print("Small body candles:", s["small_body"])
         print("Complete inverted hammers:", s["hammer"])
         print("Messages sent:", s["sent"])
+        print("Market data skipped:", s["market_data_skipped"])
         print("Errors:", s["errors"])
 
     print("")
