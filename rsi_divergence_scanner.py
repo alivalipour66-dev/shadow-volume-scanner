@@ -1,7 +1,6 @@
 
 import os
 import json
-import time
 import logging
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -16,6 +15,7 @@ from urllib3.util.retry import Retry
 # =========================================================
 
 BASE_URL = "https://api.toobit.com"
+COINGECKO_URL = "https://api.coingecko.com/api/v3"
 
 TIMEFRAME = "4h"
 CANDLE_INTERVAL_MS = 4 * 60 * 60 * 1000
@@ -29,7 +29,7 @@ PIVOT_RIGHT = 3
 MIN_GAP = 5
 MAX_GAP = 30
 
-MIN_PRICE_LOWER_LOW = 1.0       # percent
+MIN_PRICE_LOWER_LOW = 1.0
 MIN_RSI_HIGHER_LOW = 5.0
 
 MAX_PIVOT_AGE = 6
@@ -73,17 +73,16 @@ session.mount("https://", adapter)
 session.mount("http://", adapter)
 
 session.headers.update({
-    "User-Agent": "RSI-Divergence-Scanner/1.0"
+    "User-Agent": "RSI-Divergence-Scanner/2.0"
 })
 
 
-def api_get(path, params=None):
-    url = BASE_URL + path
+def api_get(url, params=None):
 
     response = session.get(
         url,
         params=params,
-        timeout=20
+        timeout=30
     )
 
     response.raise_for_status()
@@ -92,23 +91,31 @@ def api_get(path, params=None):
 
 
 # =========================================================
-# SERVER TIME
+# TOOBIT API
 # =========================================================
+
+def toobit_get(path, params=None):
+
+    return api_get(
+        BASE_URL + path,
+        params
+    )
+
 
 def get_server_time():
 
-    data = api_get("/api/v1/time")
+    data = toobit_get("/api/v1/time")
 
     return int(data["serverTime"])
 
 
 # =========================================================
-# GET ALL ACTIVE SPOT USDT SYMBOLS
+# GET ACTIVE SPOT USDT SYMBOLS
 # =========================================================
 
 def get_symbols():
 
-    data = api_get("/api/v1/exchangeInfo")
+    data = toobit_get("/api/v1/exchangeInfo")
 
     symbols = []
 
@@ -123,6 +130,7 @@ def get_symbols():
             and quote_asset == "USDT"
             and symbol.endswith("USDT")
         ):
+
             symbols.append(symbol)
 
     symbols = sorted(set(symbols))
@@ -153,9 +161,9 @@ def get_candles(symbol, server_time):
         "limit": CANDLE_LIMIT
     }
 
-    data = api_get(
+    data = toobit_get(
         "/quote/v1/klines",
-        params=params
+        params
     )
 
     if not isinstance(data, list):
@@ -278,7 +286,6 @@ def find_pivot_lows(candles, rsi_values):
             for j in range(i + 1, i + PIVOT_RIGHT + 1)
         ]
 
-        # Strict pivot: no equal or lower neighboring low
         if not all(current_low < value for value in left_lows):
             continue
 
@@ -322,7 +329,6 @@ def detect_divergence(candles):
     if len(pivots) < 2:
         return None
 
-    # Use the latest two confirmed pivot lows
     first = pivots[-2]
     second = pivots[-1]
 
@@ -338,7 +344,6 @@ def detect_divergence(candles):
     if pivot_age > MAX_PIVOT_AGE:
         return None
 
-    # Price must make a lower low
     price_drop_percent = (
         (first["price"] - second["price"])
         / first["price"]
@@ -347,7 +352,6 @@ def detect_divergence(candles):
     if price_drop_percent < MIN_PRICE_LOWER_LOW:
         return None
 
-    # RSI must make a higher low
     rsi_difference = second["rsi"] - first["rsi"]
 
     if rsi_difference < MIN_RSI_HIGHER_LOW:
@@ -361,6 +365,133 @@ def detect_divergence(candles):
         "rsi_difference": rsi_difference,
         "pivot_age": pivot_age
     }
+
+
+# =========================================================
+# COINGECKO MARKET DATA
+# =========================================================
+
+_coin_list_cache = None
+_market_data_cache = {}
+
+
+def get_coingecko_coin_list():
+
+    global _coin_list_cache
+
+    if _coin_list_cache is not None:
+        return _coin_list_cache
+
+    logger.info("Downloading CoinGecko coin list")
+
+    data = api_get(
+        COINGECKO_URL + "/coins/list",
+        params={
+            "include_platform": "false"
+        }
+    )
+
+    if not isinstance(data, list):
+        raise ValueError("Invalid CoinGecko coin list")
+
+    _coin_list_cache = data
+
+    logger.info(
+        "CoinGecko coin list loaded: %s",
+        len(data)
+    )
+
+    return _coin_list_cache
+
+
+def get_market_data(symbol):
+
+    base_symbol = symbol[:-4].upper()
+
+    if base_symbol in _market_data_cache:
+        return _market_data_cache[base_symbol]
+
+    coins = get_coingecko_coin_list()
+
+    matches = [
+        coin for coin in coins
+        if coin.get("symbol", "").upper() == base_symbol
+    ]
+
+    # Avoid incorrect data when multiple coins share a symbol
+    if len(matches) != 1:
+
+        logger.warning(
+            "CoinGecko symbol is missing or ambiguous: %s (%s matches)",
+            base_symbol,
+            len(matches)
+        )
+
+        _market_data_cache[base_symbol] = None
+
+        return None
+
+    coin_id = matches[0].get("id")
+
+    if not coin_id:
+        return None
+
+    data = api_get(
+        COINGECKO_URL + "/coins/markets",
+        params={
+            "vs_currency": "usd",
+            "ids": coin_id,
+            "per_page": 1,
+            "page": 1
+        }
+    )
+
+    if not isinstance(data, list) or len(data) != 1:
+        return None
+
+    coin = data[0]
+
+    price = coin.get("current_price")
+    market_cap = coin.get("market_cap")
+
+    if price is None or market_cap is None:
+        return None
+
+    if price <= 0 or market_cap <= 0:
+        return None
+
+    result = {
+        "price": float(price),
+        "market_cap": float(market_cap)
+    }
+
+    _market_data_cache[base_symbol] = result
+
+    return result
+
+
+# =========================================================
+# FORMATTING MARKET VALUES
+# =========================================================
+
+def format_usd(value):
+
+    if value >= 1_000_000_000_000:
+        return f"${value / 1_000_000_000_000:.2f}T"
+
+    if value >= 1_000_000_000:
+        return f"${value / 1_000_000_000:.2f}B"
+
+    if value >= 1_000_000:
+        return f"${value / 1_000_000:.2f}M"
+
+    if value >= 1_000:
+        return f"${value:,.2f}"
+
+    if value >= 1:
+        return f"${value:,.4f}"
+
+    return f"${value:.8f}"
 
 
 # =========================================================
@@ -445,42 +576,19 @@ def save_state(state):
 # FORMAT SIGNAL
 # =========================================================
 
-def format_signal(symbol, signal, number):
+def format_signal(symbol, market_data):
 
-    first = signal["first"]
-    second = signal["second"]
+    base_symbol = symbol[:-4].upper()
 
-    first_date = datetime.fromtimestamp(
-        first["time"] / 1000,
-        tz=timezone.utc
-    ).strftime("%Y-%m-%d %H:%M UTC")
+    price = format_usd(market_data["price"])
 
-    second_date = datetime.fromtimestamp(
-        second["time"] / 1000,
-        tz=timezone.utc
-    ).strftime("%Y-%m-%d %H:%M UTC")
+    market_cap = format_usd(market_data["market_cap"])
 
     return (
-        "🟢 <b>RSI BULLISH DIVERGENCE 4H</b>\n"
-        f"Signal #{number:03d}\n\n"
-        f"Pair: <b>{symbol}</b>\n"
-        "Market: TOOBIT SPOT\n"
-        "Timeframe: 4H\n\n"
-        "📉 <b>PRICE LOWS</b>\n"
-        f"First: {first['price']:.10g}\n"
-        f"Second: {second['price']:.10g}\n"
-        f"Lower low: {signal['price_drop']:.2f}%\n\n"
-        "📊 <b>RSI LOWS</b>\n"
-        f"First RSI: {first['rsi']:.2f}\n"
-        f"Second RSI: {second['rsi']:.2f}\n"
-        f"Higher low: +{signal['rsi_difference']:.2f}\n\n"
-        "📌 <b>CONFIRMATION</b>\n"
-        f"First pivot: {first_date}\n"
-        f"Second pivot: {second_date}\n"
-        f"Distance: {signal['gap']} candles\n"
-        f"Pivot age: {signal['pivot_age']} candles\n\n"
-        "⚠️ Screening alert only. "
-        "Not a guaranteed buy signal."
+        "🟢 <b>RSI BULLISH DIVERGENCE 4H</b>\n\n"
+        f"Coin: <b>{base_symbol}</b>\n"
+        f"Market Cap: <b>{market_cap}</b>\n"
+        f"Price: <b>{price}</b>"
     )
 
 
@@ -530,6 +638,7 @@ def main():
     found = 0
     errors = 0
     checked = 0
+    skipped_market_data = 0
 
     with ThreadPoolExecutor(
         max_workers=MAX_WORKERS
@@ -570,12 +679,22 @@ def main():
                 if signal_id in sent_signals:
                     continue
 
-                number = len(sent_signals) + 1
+                market_data = get_market_data(result_symbol)
+
+                if market_data is None:
+
+                    skipped_market_data += 1
+
+                    logger.warning(
+                        "Signal skipped due to missing or ambiguous market data: %s",
+                        result_symbol
+                    )
+
+                    continue
 
                 message = format_signal(
                     result_symbol,
-                    signal,
-                    number
+                    market_data
                 )
 
                 send_telegram(message)
@@ -591,7 +710,7 @@ def main():
                 found += 1
 
                 logger.info(
-                    "New bullish divergence: %s",
+                    "New RSI bullish divergence sent: %s",
                     result_symbol
                 )
 
@@ -610,7 +729,8 @@ def main():
     logger.info("Total symbols: %s", len(symbols))
     logger.info("Successfully checked: %s", checked)
     logger.info("Errors: %s", errors)
-    logger.info("New signals: %s", found)
+    logger.info("Skipped market data: %s", skipped_market_data)
+    logger.info("New signals sent: %s", found)
     logger.info("--------------------------------")
 
     if errors:
